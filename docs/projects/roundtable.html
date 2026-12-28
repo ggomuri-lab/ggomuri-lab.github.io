@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Telegram과 웹 상황판에서 포트폴리오·뉴스·작업 상태를 보여 주고, 산업·기술 관계를 탐색하는 운영 계층.">
+<title>RoundTable · research-notes</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html" aria-current="page">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<h1>RoundTable</h1><p class="lead">RoundTable 운영·화면·리서치 엔진 · 운영 중</p><h2>문제</h2><p>여러 프로젝트의 결과를 한 화면에서 같은 계산으로 확인하는 것.</p><h2>구조</h2><ol class="chain"><li><b>입력</b><span>금융 DB, 뉴스 DB(읽기 전용), 사용자 입력</span></li><li><b>계산</b><span>포트폴리오·리서치 관계</span></li><li><b>상태</b><span>작업 감시, 요구사항 원장</span></li><li><b>화면</b><span>웹 상황판, Telegram</span></li></ol><details id="layer-research" class="stack" open><summary>Research &amp; Modeling</summary><ul><li>산업·기술 관계 리서치</li><li>포트폴리오 계산</li><li>포트폴리오 최적화</li></ul></details><details id="layer-apps" class="stack" open><summary>Applications</summary><ul><li>웹 상황판</li><li>Telegram 봇</li></ul></details><details id="layer-infra" class="stack" open><summary>Infrastructure</summary><ul><li>작업 감시</li><li>요구사항 원장</li><li>시스템 Ontology</li></ul></details><h2>데이터 흐름</h2><div class="scroll"><table><thead><tr><th>보내는 곳</th><th>받는 곳</th><th>내용</th></tr></thead><tbody><tr><td>financial_data</td><td>RoundTable</td><td>가격·재무(읽기 전용)</td></tr><tr><td>news_intelligence</td><td>RoundTable</td><td>사건(읽기 전용)</td></tr><tr><td>RoundTable</td><td>news_intelligence</td><td>보유·관심 목록(읽기 전용)</td></tr></tbody></table></div><h2>방법</h2><ul><li>요구사항 원장으로 검증 상태 관리</li><li>Ontology 노드·관계 레지스트리</li><li>배포 전 화면 검사와 원복</li><li>PC 공통 자원 대기열</li></ul><h2>구현 범위</h2><ul><li>두 화면의 같은 계산값</li><li>산업·기술·기업 관계와 근거 등급</li><li>배포 전 화면 검사와 원복</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·프로세스 차단 상태)</td><td>556 통과, 6 실패(차단 영향 포함)</td><td>2026-12-28</td></tr><tr><td>빈 데이터로 대시보드 기동</td><td>응답 확인</td><td>2026-12-28</td></tr></tbody></table></div><h2>한계</h2><ul><li>포트폴리오 성과의 시간가중·금액가중 구분이 미구현</li><li>일부 조회가 두 모듈에서 각각 계산된다</li><li>Windows 전용 운영 스크립트가 많다</li></ul><h2>남은 과제</h2><ul><li>리서치 관계의 확보율·검증률 향상</li><li>PF 성과 구분(TWR·MWR)</li></ul><h2>타임라인</h2><ul class="list"><li><time>2026-12-28</time><a href="../projects/roundtable.html">산업·기술 관계 리서치 진행</a><span>RoundTable</span></li><li><time>2026-12-28</time><a href="../notes/restore-drill-hidden-paths.html">빈 폴더에 복원해 보니 옛 PC를 읽고 있었다</a><span>RoundTable</span></li><li><time>2026-12-26</time><a href="../projects/roundtable.html">전수 감사</a><span>RoundTable</span></li><li><time>2026-12-09</time><a href="../projects/roundtable.html">오케스트레이터 시작</a><span>RoundTable</span></li></ul><h2>글</h2><ul class="list"><li data-find="빈 폴더에 복원해 보니 옛 PC를 읽고 있었다 RoundTable 시스템 구조 점검"><time>2026-12-28</time><a href="../notes/restore-drill-hidden-paths.html">빈 폴더에 복원해 보니 옛 PC를 읽고 있었다</a><span>RoundTable</span></li></ul>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js"></script>
+</body>
+</html>

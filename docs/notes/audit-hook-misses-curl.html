@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="네트워크를 막았는데 데이터가 들어왔다">
+<title>네트워크를 막았는데 데이터가 들어왔다 · research-notes</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<article><h1>네트워크를 막았는데 데이터가 들어왔다</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/financial_data.html">financial_data</a> · 방법의 한계<br>검증: 차단 상태에서 81행이 수집됨</p><p>수집 실패 뒤 복구를 시험하려고 <code>socket.connect</code>를 감사 훅에서 막고 수집기를 돌렸다. 실패해야 하는데 81행이 들어왔다.</p>
+<p><code>yfinance</code>는 curl 기반 C 확장으로 통신한다. <code>sys.addaudithook</code>은 Python의 소켓 호출만 본다. C 안에서 여는 연결은 보이지 않는다.</p>
+<div class="scroll"><table><thead><tr><th>방법</th><th>C 확장 통신 차단</th></tr></thead><tbody><tr><td>Python 감사 훅</td><td>못 함</td></tr><tr><td>방화벽 규칙·격리 VM·컨테이너</td><td>가능</td></tr></tbody></table></div>
+<p>그래서 이 실패·복구 시험은 <strong>미실행</strong>으로 남겼다. 통과도 실패도 아니다. 같은 훅에 기대던 다른 &quot;네트워크 차단&quot; 설명에도 단서를 붙였다.</p><nav class="series" aria-label="시리즈"><p>복원 시험 기록</p><ol><li><a href="audit-hook-misses-curl.html" aria-current="page">네트워크를 막았는데 데이터가 들어왔다</a></li><li><a href="exit-zero-did-nothing.html">종료 코드 0, 한 일은 없음</a></li><li><a href="queue-bypass-by-env.html">직렬 대기열에서 두 작업이 겹친 이유</a></li><li><a href="restore-drill-hidden-paths.html">빈 폴더에 복원해 보니 옛 PC를 읽고 있었다</a></li><li><a href="tests-touching-live-db.html">테스트가 운영 DB를 열고 있었다</a></li></ol></nav></article>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js"></script>
+</body>
+</html>

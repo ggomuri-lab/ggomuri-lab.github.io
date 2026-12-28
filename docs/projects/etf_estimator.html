@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가격 시계열만으로 테마 ETF 구성 비중을 추정하는 연구 도구. 원천 DB는 읽기 전용.">
+<title>ETFWeightEstimator · research-notes</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html" aria-current="page">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<h1>ETFWeightEstimator</h1><p class="lead">ETF 편입비중 추정 · 연구 및 검증 중</p><h2>문제</h2><p>공시 비중이 없거나 늦을 때 수익률로 노출을 추정하는 것.</p><h2>구조</h2><ol class="chain"><li><b>입력</b><span>후보 종목과 가격(읽기 전용)</span></li><li><b>정렬</b><span>결측을 채우지 않는 수익률 정렬</span></li><li><b>추정</b><span>제약 최적화(3개 모형)</span></li><li><b>출력</b><span>XLSX 보고서, Streamlit</span></li></ol><details id="layer-data" class="stack" open><summary>Data Engineering</summary><ul><li>원천 DB 읽기 전용 접근</li></ul></details><details id="layer-research" class="stack" open><summary>Research &amp; Modeling</summary><ul><li>수익률 정렬</li><li>제약 최적화</li><li>롤링 추정</li></ul></details><details id="layer-apps" class="stack" open><summary>Applications</summary><ul><li>Streamlit·XLSX</li></ul></details><h2>데이터 흐름</h2><div class="scroll"><table><thead><tr><th>보내는 곳</th><th>받는 곳</th><th>내용</th></tr></thead><tbody><tr><td>financial_data</td><td>ETFWeightEstimator</td><td>가격(읽기 전용)</td></tr><tr><td>market_data</td><td>ETFWeightEstimator</td><td>지표(읽기 전용)</td></tr></tbody></table></div><h2>방법</h2><ul><li>수익률 정렬(결측 채우기 없음)</li><li>모형 A~D 비교</li><li>제약 최소제곱 계열 추정</li></ul><h3>추정 모형</h3><div class="scroll"><table><thead><tr><th>모형</th><th>가정</th><th>필요 자료</th></tr></thead><tbody><tr><td>제약 최소제곱</td><td>기간 내 비중 고정</td><td>가격</td></tr><tr><td>PDF 고정 릿지</td><td>공시 비중 근처</td><td>가격 + 과거 보유내역</td></tr><tr><td>동적 롤링</td><td>비중이 천천히 변함</td><td>가격</td></tr></tbody></table></div><h2>구현 범위</h2><ul><li>XLSX 입력 양식과 결과 파일</li><li>롱온리·합계 제약</li><li>롤링 추정</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트</td><td>24 통과</td><td>2026-12-28</td></tr><tr><td>SPY·후보 3종목 입력으로 실행</td><td>결과 파일 생성</td><td>2026-12-28</td></tr><tr><td>실제 편입비중 정확도</td><td>UNVERIFIED</td><td>-</td></tr></tbody></table></div><h2>한계</h2><ul><li>보유내역·NAV 이력이 없다</li><li>한국 조정가격 확보율이 약 0.6%(최근 1년, 당시 점검)</li></ul><h2>채택하지 않은 방법</h2><div class="scroll"><table><thead><tr><th>방법</th><th>이유</th></tr></thead><tbody><tr><td>수익률 복제 오차를 비중 정확도로 해석</td><td>복제가 잘 돼도 실제 보유와 다를 수 있다</td></tr></tbody></table></div><h2>남은 과제</h2><ul><li>확인된 보유내역 확보 후 정확도 비교</li></ul><h2>타임라인</h2><ul class="list"><li><time>2026-12-28</time><a href="../notes/exit-zero-did-nothing.html">종료 코드 0, 한 일은 없음</a><span>ETFWeightEstimator</span></li><li><time>2026-12-28</time><a href="../notes/etf-weight-estimation.html">수익률을 따라간다고 비중을 맞힌 것은 아니다</a><span>ETFWeightEstimator</span></li><li><time>2026-12-16</time><a href="../projects/etf_estimator.html">Phase 0~2 구현과 점검</a><span>ETFWeightEstimator</span></li></ul><h2>글</h2><ul class="list"><li data-find="종료 코드 0, 한 일은 없음 ETFWeightEstimator 개발 실패 사례"><time>2026-12-28</time><a href="../notes/exit-zero-did-nothing.html">종료 코드 0, 한 일은 없음</a><span>ETFWeightEstimator</span></li><li data-find="수익률을 따라간다고 비중을 맞힌 것은 아니다 ETFWeightEstimator 모형 구현"><time>2026-12-28</time><a href="../notes/etf-weight-estimation.html">수익률을 따라간다고 비중을 맞힌 것은 아니다</a><span>ETFWeightEstimator</span></li></ul>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js"></script>
+</body>
+</html>
