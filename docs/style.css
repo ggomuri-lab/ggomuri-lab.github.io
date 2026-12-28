@@ -35,4 +35,11 @@ a.card:hover{border-color:var(--acc)}
 .graph circle{fill:var(--card);stroke:var(--acc);stroke-width:2;cursor:pointer}
 .graph text{fill:var(--fg);font-size:13px;text-anchor:middle}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tools{margin-left:auto;display:flex;gap:6px}
+nav a{white-space:nowrap}
+@media(max-width:640px){
+  header{padding:8px 16px;gap:8px}
+  nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .graph{overflow-x:auto}.graph svg{min-width:620px}
+}
 footer{max-width:1080px;margin:0 auto;padding:24px 16px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
