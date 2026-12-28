@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="겹치지 않는 시스템 지도 만들기">
+<title>겹치지 않는 시스템 지도 만들기 · research-notes</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<article><h1>겹치지 않는 시스템 지도 만들기</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/roundtable.html">RoundTable</a> · 구조 변경<br>검증: 빌드 시 선·노드 겹침 검사, 360·768·1280px 화면 확인</p><p>프로젝트를 나열하는 대신 연구 시스템이 어떤 층으로 되어 있는지 보이게 하고 싶었다. 노드를 선으로 모두 잇는 그림은 모듈이 수십 개가 되면 읽을 수 없어서 두 가지로 나눴다.</p>
+<ul><li><strong>레이어 지도</strong>: 층을 행, 프로젝트를 열로 둔 격자. 연결선이 없으니 겹칠 것도 없고 좁은 화면에서는 그대로 세로로 쌓인다.</li><li><strong>데이터 흐름</strong>: 프로젝트 단위의 작은 SVG. 선마다 자기 세로 통로와 연결 지점을 갖는 직각 경로다.</li></ul>
+<p>겹침은 눈으로 보지 않고 빌드에서 검사한다.</p>
+<pre><code data-lang="python">if seg_left &lt; box_right and seg_right &gt; box_left and seg_top &lt; box_bottom and seg_bottom &gt; box_top:
+    problems.append(&quot;line crosses a box&quot;)</code></pre>
+<p>첫 빌드에서 두 선이 4.6px 간격으로 나란히 가는 것이 걸려 노드 위치를 옮겼다.</p>
+<h2>없는 것은 그리지 않는다</h2>
+<p>격자의 칸은 해당 소스 파일이 있을 때만 나온다. 이 규칙에는 함정이 있었다. 내보내기가 중간에 실패한 상태에서 칸 13개가 조용히 빠졌는데 사이트 검사는 정상이라고 했다. 지금은 빠진 칸이 하나라도 있으면 배포를 막고 확인을 요청한다.</p></article>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js"></script>
+</body>
+</html>

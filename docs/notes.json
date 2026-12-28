@@ -15,6 +15,21 @@
   "hash": "b08a235208b972fe0e19c8158b7afa0065c61c08778b4ebede1027546b84da9b"
  },
  {
+  "id": "system-map-without-overlap",
+  "project": "roundtable",
+  "title": "겹치지 않는 시스템 지도 만들기",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "stage": "구조 변경",
+  "verification": "빌드 시 선·노드 겹침 검사, 360·768·1280px 화면 확인",
+  "public": "yes",
+  "series": "",
+  "follows": "",
+  "version": "2026-12-28",
+  "commit": "0006a099c6",
+  "hash": "72687e4f0cfad0bad816e2dbe28fdc2a9663a3310405e693de64d0f5c58dec1e"
+ },
+ {
   "id": "restore-drill-hidden-paths",
   "project": "roundtable",
   "title": "빈 폴더에 복원해 보니 옛 PC를 읽고 있었다",
