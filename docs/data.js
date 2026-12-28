@@ -1,5 +1,5 @@
 window.DATA = {
- "generated_at": "2026-12-28T21:20:32+09:00",
+ "generated_at": "2026-12-28T21:22:37+09:00",
  "projects": [
   {
    "project_id": "financial_data",
@@ -69,14 +69,9 @@ window.DATA = {
    "pending_tasks": 30,
    "test_results": [
     {
-     "check": "compile",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
-    },
-    {
-     "check": "unit",
-     "status": "FAIL",
-     "at": "2026-12-28T11:11:08+09:00"
+     "check": "자동 테스트(원본 코드, 쓰기·네트워크 차단 상태)",
+     "status": "통과 147 · 실패 4",
+     "at": "2026-12-28"
     }
    ],
    "known_issues": [
@@ -149,14 +144,9 @@ window.DATA = {
    "pending_tasks": 1,
    "test_results": [
     {
-     "check": "compile",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
-    },
-    {
-     "check": "unit",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
+     "check": "자동 테스트(원본 코드, 쓰기·네트워크 차단 상태)",
+     "status": "통과 8 · 실패 0",
+     "at": "2026-12-28"
     }
    ],
    "known_issues": [
@@ -237,14 +227,9 @@ window.DATA = {
    "pending_tasks": 52,
    "test_results": [
     {
-     "check": "compile",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
-    },
-    {
-     "check": "unit",
-     "status": "FAIL",
-     "at": "2026-12-28T11:11:08+09:00"
+     "check": "자동 테스트(원본 코드, 쓰기·네트워크 차단 상태)",
+     "status": "통과 281 · 실패 5",
+     "at": "2026-12-28"
     }
    ],
    "known_issues": [
@@ -323,22 +308,17 @@ window.DATA = {
    "last_updated": "2026-12-28",
    "repository_url": "https://github.com/qusrud0113/research-notes/tree/main/projects/roundtable",
    "metrics": {
-    "python_lines": 84168,
+    "python_lines": 84223,
     "test_files": 67,
-    "files": 314
+    "files": 317
    },
    "completed_tasks": 39,
    "pending_tasks": 82,
    "test_results": [
     {
-     "check": "compile",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
-    },
-    {
-     "check": "unit",
-     "status": "FAIL",
-     "at": "2026-12-28T11:11:08+09:00"
+     "check": "자동 테스트(원본 코드, 쓰기·네트워크 차단 상태)",
+     "status": "통과 556 · 실패 6",
+     "at": "2026-12-28"
     }
    ],
    "known_issues": [
@@ -416,14 +396,9 @@ window.DATA = {
    "pending_tasks": null,
    "test_results": [
     {
-     "check": "compile",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
-    },
-    {
-     "check": "unit",
-     "status": "PASS",
-     "at": "2026-12-28T11:11:08+09:00"
+     "check": "자동 테스트(원본 코드, 쓰기·네트워크 차단 상태)",
+     "status": "통과 24 · 실패 0",
+     "at": "2026-12-28"
     }
    ],
    "known_issues": [

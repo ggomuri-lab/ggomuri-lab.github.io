@@ -63,7 +63,7 @@ const views = {
       <h2>구조</h2><table><tbody>${D.relations.filter((r) => r.from === id || r.to === id).map((r) => `<tr><td><a href="#/project/${r.from}">${r.from}</a> → <a href="#/project/${r.to}">${r.to}</a></td><td>${r.type === "data" ? "" : "(개념) "}${esc(r.note)}</td></tr>`).join("")}</tbody></table>
       <h2>방법론</h2>${list(p.methods)}<h2>검증 결과</h2>${list(p.validation)}
       <h2>개발 현황</h2><p>${esc(p.current_phase)}<br>${counts}<br><span class="sub">코드 마지막 변경 ${esc(p.last_updated)} · Python ${p.metrics.python_lines.toLocaleString()}줄 · 테스트 파일 ${p.metrics.test_files}</span></p>
-      <h2>격리 복원 시험</h2>${list(p.test_results.map((r) => `${r.check}: ${r.status} (${r.at.slice(0, 10)})`))}
+      <h2>테스트 결과</h2>${list(p.test_results.map((r) => `${r.check}: ${r.status} (${r.at.slice(0, 10)})`))}
       <h2>알려진 한계</h2>${list(p.limits)}<h2>향후 개선</h2>${list(p.next)}<h2>타임라인</h2>${timeline(milestones().filter((m) => m.p === p))}
       <h2>GitHub</h2><p>${p.repository_url ? `<a href="${esc(p.repository_url)}">${esc(p.repository_url)}</a>` : "저장소 미생성(승인 대기)"}</p>`;
   },
