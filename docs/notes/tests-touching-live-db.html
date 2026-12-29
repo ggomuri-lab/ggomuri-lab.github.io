@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="테스트가 운영 DB를 열고 있었다">
-<title>테스트가 운영 DB를 열고 있었다 · research-notes</title>
+<title>테스트가 운영 DB를 열고 있었다 · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <article><h1>테스트가 운영 DB를 열고 있었다</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/financial_data.html">financial_data</a> · 오류 발견<br>검증: 쓰기 차단 상태의 원본 실행에서 재현</p><p>원본과 복원본의 테스트 결과를 비교하려고, 원본 폴더는 읽기만 되도록 막고 테스트를 돌렸다. 테스트 하나가 운영 DB를 쓰기 모드로 열려다 차단됐다.</p>
 <pre><code data-lang="python"># 막는 조건: 원본 아래의 DB는 읽기 전용 URI로만 열 수 있다

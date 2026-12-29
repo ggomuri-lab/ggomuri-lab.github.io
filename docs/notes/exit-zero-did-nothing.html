@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="종료 코드 0, 한 일은 없음">
-<title>종료 코드 0, 한 일은 없음 · research-notes</title>
+<title>종료 코드 0, 한 일은 없음 · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <article><h1>종료 코드 0, 한 일은 없음</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/etf_estimator.html">ETFWeightEstimator</a> · 개발 실패 사례<br>검증: 결과 파일 유무로 확인</p><p>복원한 ETF 추정기를 실행하는 시험이 세 단계 모두 통과로 나왔다. 그런데 결과 파일이 없었다.</p>
 <pre><code data-lang="bash">python -m etf_estimator.cli run --input input.xlsx   # 아무 일도 안 하고 0

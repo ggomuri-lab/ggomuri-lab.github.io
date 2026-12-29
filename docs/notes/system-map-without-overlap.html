@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="겹치지 않는 시스템 지도 만들기">
-<title>겹치지 않는 시스템 지도 만들기 · research-notes</title>
+<title>겹치지 않는 시스템 지도 만들기 · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <article><h1>겹치지 않는 시스템 지도 만들기</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/roundtable.html">RoundTable</a> · 구조 변경<br>검증: 빌드 시 선·노드 겹침 검사, 360·768·1280px 화면 확인</p><p>프로젝트를 나열하는 대신 연구 시스템이 어떤 층으로 되어 있는지 보이게 하고 싶었다. 노드를 선으로 모두 잇는 그림은 모듈이 수십 개가 되면 읽을 수 없어서 두 가지로 나눴다.</p>
 <ul><li><strong>레이어 지도</strong>: 층을 행, 프로젝트를 열로 둔 격자. 연결선이 없으니 겹칠 것도 없고 좁은 화면에서는 그대로 세로로 쌓인다.</li><li><strong>데이터 흐름</strong>: 프로젝트 단위의 작은 SVG. 선마다 자기 세로 통로와 연결 지점을 갖는 직각 경로다.</li></ul>

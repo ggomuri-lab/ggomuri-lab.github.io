@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="테스트가 통과한다고 오류를 잡는 것은 아니다">
-<title>테스트가 통과한다고 오류를 잡는 것은 아니다 · research-notes</title>
+<title>테스트가 통과한다고 오류를 잡는 것은 아니다 · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <article><h1>테스트가 통과한다고 오류를 잡는 것은 아니다</h1><p class="meta"><time>2026-12-29</time> · <a href="../projects/news_intelligence.html">news_intelligence</a> · 검증 실험<br>검증: 격리 사본에서 오류 31건 삽입, 기존 테스트 22건 탐지</p><p>통과한 테스트 수는 검증력을 말해 주지 않는다. 그래서 핵심 계산 네 곳에 오류를 일부러 넣고 테스트가 실패하는지 봤다. 시점 조회, 수익률 정렬, 편입비중 추정, 선정 이후 성과 계산이다.</p>
 <div class="scroll"><table><thead><tr><th>놓친 오류</th><th>의미</th></tr></thead><tbody><tr><td>이미 열린 장에도 진입한 것으로 계산</td><td>미래 참조</td></tr><tr><td>분할 조정 계수를 1로 고정</td><td>분할이 손실로 보인다</td></tr><tr><td>정규화 벌점의 부호 반전</td><td>공시 비중에서 오히려 멀어진다</td></tr><tr><td>날짜 정렬·중복 검사 제거</td><td>수익률이 잘못 이어진다</td></tr></tbody></table></div>
