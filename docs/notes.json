@@ -1,5 +1,35 @@
 [
  {
+  "id": "unseen-errors-mostly-missed",
+  "project": "financial_data",
+  "title": "새로 넣은 오류는 10건 중 6건을 놓쳤다",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "stage": "검증 실험",
+  "verification": "실행 전에 고정한 오류 26건 중 10건 탐지, 대조 시험으로 장치 확인",
+  "public": "yes",
+  "series": "",
+  "follows": "tests-that-miss-planted-errors",
+  "version": "2026-12-29",
+  "commit": "7956b46d8c",
+  "hash": "1f4daa35941e6862ff1e2b262e291e2f3a6c4d3b959659319f3653e608b1ec6c"
+ },
+ {
+  "id": "tests-that-miss-planted-errors",
+  "project": "news_intelligence",
+  "title": "테스트가 통과한다고 오류를 잡는 것은 아니다",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "stage": "검증 실험",
+  "verification": "격리 사본에서 오류 31건 삽입, 기존 테스트 22건 탐지",
+  "public": "yes",
+  "series": "",
+  "follows": "",
+  "version": "2026-12-29",
+  "commit": "7956b46d8c",
+  "hash": "40d478f9265ae7001e96091504ba5c58ab5cc0114c7f5e929d77c04eeea5e218"
+ },
+ {
   "id": "tests-touching-live-db",
   "project": "financial_data",
   "title": "테스트가 운영 DB를 열고 있었다",

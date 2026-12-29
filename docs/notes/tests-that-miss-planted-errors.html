@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="테스트가 통과한다고 오류를 잡는 것은 아니다">
+<title>테스트가 통과한다고 오류를 잡는 것은 아니다 · research-notes</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="../index.html">research-notes</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<article><h1>테스트가 통과한다고 오류를 잡는 것은 아니다</h1><p class="meta"><time>2026-12-29</time> · <a href="../projects/news_intelligence.html">news_intelligence</a> · 검증 실험<br>검증: 격리 사본에서 오류 31건 삽입, 기존 테스트 22건 탐지</p><p>통과한 테스트 수는 검증력을 말해 주지 않는다. 그래서 핵심 계산 네 곳에 오류를 일부러 넣고 테스트가 실패하는지 봤다. 시점 조회, 수익률 정렬, 편입비중 추정, 선정 이후 성과 계산이다.</p>
+<div class="scroll"><table><thead><tr><th>놓친 오류</th><th>의미</th></tr></thead><tbody><tr><td>이미 열린 장에도 진입한 것으로 계산</td><td>미래 참조</td></tr><tr><td>분할 조정 계수를 1로 고정</td><td>분할이 손실로 보인다</td></tr><tr><td>정규화 벌점의 부호 반전</td><td>공시 비중에서 오히려 멀어진다</td></tr><tr><td>날짜 정렬·중복 검사 제거</td><td>수익률이 잘못 이어진다</td></tr></tbody></table></div>
+<pre><code data-lang="python"># 고치기 전 코드에는 이 상황을 확인하는 테스트가 없었다
+path = performance.forward(db, 1, &quot;2026-03-02T16:00:00Z&quot;)   # 뉴욕 11시, 장이 열려 있다
+assert [d for d, _, _ in path] == [&quot;2026-03-03&quot;]            # 당일은 진입할 수 없다</code></pre>
+<p>코드 자체는 맞게 동작하고 있었다. 그 규칙이 깨지면 알려 줄 장치가 없었을 뿐이다. 놓친 항목에 테스트를 더하자 탐지는 31건 중 29건이 됐다.</p>
+<h2>읽을 때 주의할 점</h2>
+<p>추가한 테스트는 놓친 오류를 보고 나서 썼다. 따라서 29건은 새로운 오류를 그만큼 잘 잡는다는 증거가 아니다. 남은 2건은 오류를 잘못 설계한 경우였다. 하나는 최적화에 영향이 없는 절반짜리 변경이었고, 하나는 다른 검사와 결과가 완전히 같았다. 결과를 본 뒤 분모에서 빼지 않고 그대로 적었다.</p><p>이어지는 글: <a href="unseen-errors-mostly-missed.html">새로 넣은 오류는 10건 중 6건을 놓쳤다</a></p></article>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js"></script>
+</body>
+</html>
