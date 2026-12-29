@@ -14,37 +14,52 @@
 <header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <h1>RoundTable</h1><p class="lead">RoundTable 운영·화면·리서치 엔진 · 운영 중</p><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시작</td><td>2026-12-09 (OpenCode 첫 작업)</td></tr><tr><td>상태</td><td>운영 중</td></tr><tr><td>지금 하는 일</td><td>산업·기술 관계 기반 리서치 품질 개선</td></tr><tr><td>사용 기술</td><td>Python, SQLite, Telegram Bot API, HTML·JavaScript, 로컬 LLM(선택)</td></tr></tbody></table></div><h2>중요성</h2>
-<p>프로젝트마다 같은 값을 따로 계산하면 화면끼리 어긋나고, 무엇이 실제로 동작하는지 알 수 없다.</p>
+<p>프로젝트가 늘면 같은 수익률을 화면마다 다르게 계산하거나, 고쳤다고 생각한 기능이 실제로는 안 도는 일이 생긴다. 계산을 한곳에 모으고 요구사항마다 근거를 남겨야 무엇을 믿을 수 있는지 알 수 있다.</p>
 <h2>목적</h2>
-<p>여러 프로젝트의 결과를 Telegram과 웹 상황판에서 같은 계산으로 확인하고, 요구사항과 검증 상태를 원장으로 관리하는 것.</p>
+<p>운영 화면이자 분석 계층이다.</p>
+<ul><li><strong>보기:</strong> Telegram과 웹 상황판에서 포트폴리오, 시세, 뉴스, 예약 작업 상태를 확인한다.</li><li><strong>분석:</strong> 보유·가상 포트폴리오의 성과와 위험을 계산하고, 비중 결정 방법을 비교한다.</li><li><strong>리서치:</strong> 산업·기술 관계를 따라 관련 기업을 찾는다.</li><li><strong>관리:</strong> 요청한 일을 원장에 쌓아 구현, 시험, 배포, 운영 확인 상태를 구분한다.</li></ul>
+<div class="dg"><div class="chain-row"><span class="bx"><b>financial_data·news</b><small>읽기 전용</small></span><i aria-hidden="true"></i><span class="bx"><b>공통 계산</b><small>성과·위험·모멘텀</small></span><i aria-hidden="true"></i><span class="bx"><b>화면</b><small>Telegram·웹</small></span></div></div>
 <h2>방향성</h2>
-<p>산업·기술 관계 리서치의 확보율과 검증률을 높이고, 포트폴리오 수익률을 시간가중과 금액가중으로 나눈다.</p>
+<p>산업·기술 관계 리서치에서 근거가 확인된 기업의 비율을 높인다. 포트폴리오 수익률을 시간가중(운용 성과)과 금액가중(내 돈의 성과)으로 나누고, 두 모듈에서 따로 계산하는 값을 하나로 합친다.</p>
 <h2>개선한 점</h2>
 <div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-12-09</td><td>오케스트레이터 시작</td></tr><tr><td>2026-12-26</td><td>전수 감사에서 결함 38건 수정</td></tr><tr><td>2026-12-28</td><td>산업·기술 관계 리서치 진행</td></tr><tr><td>2026-12-29</td><td>위험 지표 계산과 거래 캘린더 읽기 테스트 추가</td></tr></tbody></table></div>
 <h2>부족한 점</h2>
 <div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-12-26</td><td>감사 후 33건이 남았다</td></tr><tr><td>2026-12-28</td><td>시간가중·금액가중 수익률을 구분하지 않는다. 일부 값을 두 모듈이 각각 계산한다</td></tr><tr><td>2026-12-29</td><td>오늘 변경 뒤의 전체 회귀시험은 실행하지 않았다</td></tr></tbody></table></div><h2>구조</h2><ol class="chain"><li><b>입력</b><span>금융 DB, 뉴스 DB(읽기 전용), 사용자 입력</span></li><li><b>계산</b><span>포트폴리오·리서치 관계</span></li><li><b>상태</b><span>작업 감시, 요구사항 원장</span></li><li><b>화면</b><span>웹 상황판, Telegram</span></li></ol><details id="layer-research" class="stack" open><summary>Research &amp; Modeling</summary><ul><li>산업·기술 관계 리서치</li><li>포트폴리오 계산</li><li>포트폴리오 최적화</li></ul></details><details id="layer-apps" class="stack" open><summary>Applications</summary><ul><li>웹 상황판</li><li>Telegram 봇</li></ul></details><details id="layer-infra" class="stack" open><summary>Infrastructure</summary><ul><li>작업 감시</li><li>요구사항 원장</li><li>시스템 Ontology</li></ul></details><h2>데이터 흐름</h2><div class="scroll"><table><thead><tr><th>보내는 곳</th><th>받는 곳</th><th>내용</th></tr></thead><tbody><tr><td>financial_data</td><td>RoundTable</td><td>가격·재무(읽기 전용)</td></tr><tr><td>news_intelligence</td><td>RoundTable</td><td>사건(읽기 전용)</td></tr><tr><td>RoundTable</td><td>news_intelligence</td><td>보유·관심 목록(읽기 전용)</td></tr></tbody></table></div><h2>방법론</h2>
-<h3>포트폴리오 성과와 위험</h3>
-<div class="math">\[\mathrm{CAGR} = \left(\frac{V_T}{V_0}\right)^{365.25/d}-1\]</div>
-<div class="math">\[\mathrm{Sharpe}=\frac{252\,\bar r - r_f}{\sigma},\qquad
-\mathrm{Sortino}=\frac{252\,\bar r - r_f}{\sigma_d},\qquad
-\sigma_d=\sqrt{252}\sqrt{\frac1n\sum_t \min(r_t-r_{f,d},0)^2}\]</div>
+<h3>1. 성과 지표</h3>
+<p>일간 수익률 \(r_t\)에서 계산하며 연율화는 252일 기준이다.</p>
+<div class="math">\[\mathrm{CAGR}=\left(\frac{V_T}{V_0}\right)^{365.25/d}-1,\qquad
+\mathrm{Sharpe}=\frac{252\,\bar r-r_f}{\sigma}\]</div>
+<p>Sharpe는 오르내림 전체를 위험으로 보고, Sortino는 기준 이하로 내려간 날만 위험으로 본다. Calmar는 연 성장률을 최대낙폭으로 나눈다.</p>
+<div class="math">\[\mathrm{Sortino}=\frac{252\,\bar r-r_f}{\sigma_d},\qquad
+\sigma_d=\sqrt{252}\sqrt{\frac1n\sum_t\min(r_t-r_{f,d},0)^2},\qquad
+\mathrm{Calmar}=\frac{\mathrm{CAGR}}{|\mathrm{MDD}|}\]</div>
+<h3>2. 벤치마크 대비</h3>
 <div class="math">\[\beta=\frac{\mathrm{cov}(r_p,r_b)}{\mathrm{var}(r_b)},\qquad
 \mathrm{TE}=\sqrt{252}\,\mathrm{sd}(r_p-r_b),\qquad
-\mathrm{IR}=\frac{252\,\overline{(r_p-r_b)}}{\mathrm{TE}},\qquad
-\mathrm{Calmar}=\frac{\mathrm{CAGR}}{|\mathrm{MDD}|}\]</div>
-<p>VaR와 ES는 1일 역사적 시뮬레이션이다. 정렬한 수익률에서 분위수를 고른다(\(p=0.05,\ 0.01\)).</p>
-<div class="math">\[q_p = r_{(\lfloor p(n-1)\rfloor)},\qquad \mathrm{VaR}_p=-q_p,\qquad \mathrm{ES}_p=-\,\mathrm{mean}\{r_t : r_t\le q_p\}\]</div>
-<h3>비중 결정</h3>
-<p>동일가중, 시가총액가중, 역변동성, 최소분산, 리스크 패리티, 평균-분산, 최소 추적오차를 고를 수 있다. 공분산 \(\Sigma\)는 표본 공분산(\(n-1\))이다.</p>
-<div class="math">\[w_i^{\text{inv}}=\frac{1/\sigma_i}{\sum_j 1/\sigma_j}\]</div>
-<div class="math">\[w^{\text{mv}}=\arg\min_{w}\; w^{\top}\Sigma w \quad \text{s.t.}\; \mathbf 1^{\top}w=1,\; w\ge 0\]</div>
-<p>리스크 패리티는 각 종목의 위험 기여도를 같게 만든다.</p>
-<div class="math">\[RC_i = w_i(\Sigma w)_i = \frac{w^{\top}\Sigma w}{N}\]</div>
-<h3>모멘텀과 팩터 점검</h3>
-<div class="math">\[M_{i}(L)=\frac{P_{i,t}}{P_{i,t-L}}-1,\qquad
-s_i=\sum_k w_k\,\frac{x_{ik}-\bar x_k}{\mathrm{sd}(x_k)}\]</div>
-<p>점수는 값이 모두 있는 종목으로 평균과 표준편차를 구한다. 팩터는 점수와 이후 수익률의 순위상관(rank IC)과 5분위 수익률로 본다.</p>
-<div class="math">\[\mathrm{IC}=\rho_{\text{Spearman}}\left(s_t,\; r_{t\to t+h}\right)\]</div><h2>구현 범위</h2><ul><li>두 화면의 같은 계산값</li><li>산업·기술·기업 관계와 근거 등급</li><li>배포 전 화면 검사와 원복</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·프로세스 차단 상태)</td><td>556 통과, 6 실패(차단 영향 포함)</td><td>2026-12-28</td></tr><tr><td>빈 데이터로 대시보드 기동</td><td>응답 확인</td><td>2026-12-28</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인) RoundTable"><time>2026-12-28</time><span>RoundTable</span><p>코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인)</p></li><li data-find="산업·기술 관계 리서치 진행 RoundTable"><time>2026-12-28</time><span>RoundTable</span><p><a href="../projects/roundtable.html">산업·기술 관계 리서치 진행</a></p></li><li data-find="전수 감사 RoundTable"><time>2026-12-26</time><span>RoundTable</span><p><a href="../projects/roundtable.html">전수 감사</a></p></li><li data-find="오케스트레이터 시작 RoundTable"><time>2026-12-09</time><span>RoundTable</span><p><a href="../projects/roundtable.html">오케스트레이터 시작</a></p></li></ol>
+\mathrm{IR}=\frac{252\,\overline{(r_p-r_b)}}{\mathrm{TE}}\]</div>
+<p>\(\beta\)는 시장 움직임에 대한 민감도, TE는 벤치마크에서 벗어난 정도, IR은 벗어난 대가로 얻은 초과수익이다.</p>
+<h3>3. VaR와 Expected Shortfall</h3>
+<p>분포를 가정하지 않는 1일 역사적 시뮬레이션이다. 과거 수익률을 정렬해 하위 5%와 1% 지점을 VaR로, 그보다 나쁜 날들의 평균을 ES로 본다. 관측 수가 최소 기준에 못 미치면 값을 내지 않는다.</p>
+<div class="math">\[q_p=r_{(\lfloor p(n-1)\rfloor)},\qquad \mathrm{VaR}_p=-q_p,\qquad \mathrm{ES}_p=-\,\mathrm{mean}\{r_t:r_t\le q_p\}\]</div>
+<h3>4. 비중 결정 방법</h3>
+<p>공분산 \(\Sigma\)는 일간 수익률의 표본 공분산이고, 기대수익률 \(\mu\)는 과거 평균을 연율화한 값(직접 입력으로 대체 가능)이다. 종목별 최소·최대 비중과 현금 비중 제약을 걸 수 있으며, 관측치가 60개보다 적으면 따로 다룬다.</p>
+<div class="scroll"><table><thead><tr><th>방법</th><th>생각</th></tr></thead><tbody><tr><td>동일가중</td><td>추정 없이 똑같이 나눈다. 비교의 기준선</td></tr><tr><td>시가총액가중</td><td>시장이 매긴 크기를 따른다</td></tr><tr><td>역변동성</td><td>덜 흔들리는 종목에 더 싣는다. 상관은 무시한다</td></tr><tr><td>최소분산</td><td>상관까지 고려해 전체 변동성을 가장 작게 한다</td></tr><tr><td>리스크 패리티</td><td>종목마다 위험 기여도를 같게 한다</td></tr><tr><td>평균-분산</td><td>목표 수익률을 만족하는 것 중 분산이 가장 작은 비중</td></tr><tr><td>최소 추적오차</td><td>벤치마크와 가장 비슷하게 움직이는 비중</td></tr></tbody></table></div>
+<div class="math">\[w_i^{inv}=\frac{1/\sigma_i}{\sum_j 1/\sigma_j},\qquad
+w^{mv}=\arg\min_{w\in\Delta}\; w^{\top}\Sigma w\]</div>
+<div class="math">\[\text{리스크 패리티: } w_i(\Sigma w)_i=\frac{w^{\top}\Sigma w}{N}\quad(\text{모든 } i)\]</div>
+<p>평균-분산은 아래 문제에서 \(\lambda\)를 이분 탐색해 목표 수익률을 처음 만족하는 값을 찾는다. 목표가 제약 안에서 불가능하면 오류로 알린다.</p>
+<div class="math">\[\min_{w\in\Delta}\; w^{\top}\Sigma w-\lambda\,\mu^{\top}w\]</div>
+<div class="math">\[\text{최소 추적오차: }\min_{w\in\Delta}\;(w-b)^{\top}\Sigma(w-b)\]</div>
+<p>풀이는 제약 집합 \(\Delta\)로 사영하는 경사하강법이다.</p>
+<h3>5. 모멘텀 순위</h3>
+<p>1·3·6·9·12개월 수익률을 쓴다. 기간 시작일 가격은 목표일 이전 10일 안의 값만 인정하고, 조정 종가가 구간 전체에 있을 때만 조정 기준을 쓴다. 점수는 두 가지다.</p>
+<div class="math">\[\text{가중수익률}_i=\sum_k w_k M_{ik},\qquad
+\text{z점수}_i=\sum_k w_k\frac{M_{ik}-\bar M_k}{\mathrm{sd}(M_k)},\qquad w_k=0.2\]</div>
+<p>가중수익률은 크기를 그대로 반영해 변동이 큰 기간이 점수를 좌우한다. z점수는 기간마다 눈금을 맞춰 더한다. 평균과 표준편차는 값이 모두 있는 종목으로만 구한다.</p>
+<h3>6. 팩터 점검</h3>
+<p>점수가 다음 기간의 수익률 순서를 맞히는지 순위상관(rank IC)으로 보고, 점수 순으로 5등분해 상위와 하위의 수익률 차이를 본다. 팩터끼리의 상관도 함께 확인해 같은 것을 두 번 세지 않는다.</p>
+<div class="math">\[\mathrm{IC}_t=\rho_{\text{Spearman}}(s_t,\;r_{t\to t+h}),\qquad
+\text{Spread}=\bar r_{Q5}-\bar r_{Q1}\]</div><h2>구현 범위</h2><ul><li>두 화면의 같은 계산값</li><li>산업·기술·기업 관계와 근거 등급</li><li>배포 전 화면 검사와 원복</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·프로세스 차단 상태)</td><td>556 통과, 6 실패(차단 영향 포함)</td><td>2026-12-28</td></tr><tr><td>빈 데이터로 대시보드 기동</td><td>응답 확인</td><td>2026-12-28</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인) RoundTable"><time>2026-12-28</time><span>RoundTable</span><p>코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인)</p></li><li data-find="산업·기술 관계 리서치 진행 RoundTable"><time>2026-12-28</time><span>RoundTable</span><p><a href="../projects/roundtable.html">산업·기술 관계 리서치 진행</a></p></li><li data-find="전수 감사 RoundTable"><time>2026-12-26</time><span>RoundTable</span><p><a href="../projects/roundtable.html">전수 감사</a></p></li><li data-find="오케스트레이터 시작 RoundTable"><time>2026-12-09</time><span>RoundTable</span><p><a href="../projects/roundtable.html">오케스트레이터 시작</a></p></li></ol>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../app.js?v=b1f17a91"></script>
