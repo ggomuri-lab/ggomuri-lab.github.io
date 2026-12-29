@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>방법론 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="style.css?v=aea610d9">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="notes/index.html">일지</a><a href="changelog.html">로그</a><a href="methods.html" aria-current="page">방법론</a><a href="projects/index.html">프로젝트</a><a href="research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<h1>방법론</h1><p class="meta">프로젝트별로 지금 코드에서 쓰는 통계 기법과 계산식. 예측력을 검증했다는 뜻은 아니다.</p><h2><a href="projects/financial_data.html">financial_data</a></h2><h3>가격 지표</h3>
+<p>조정 가격 기준의 단순 수익률이다. 조정 계수가 빠진 날은 이웃 값으로 채운다.</p>
+<div class="math">\[r_t = \frac{P_t}{P_{t-1}} - 1\]</div>
+<p>변동성은 최근 \(n\)일(20, 60, 120, 252)의 표본 표준편차를 연율화한다. 최대낙폭은 구간 안의 직전 고점 대비 하락률 중 가장 큰 값이다.</p>
+<div class="math">\[\sigma_n = \sqrt{252}\,\sqrt{\frac{1}{n-1}\sum_{t=1}^{n}\left(r_t-\bar r\right)^2},\qquad
+\mathrm{MDD} = \min_t\left(\frac{P_t}{\max_{s\le t}P_s}-1\right)\]</div><h2><a href="projects/news_intelligence.html">news_intelligence</a></h2><h3>뉴스 중복 판정</h3>
+<p>제목을 정규화해 문자 n-gram 집합의 Jaccard 유사도를 보고, TF-IDF 코사인도 쓴다.</p>
+<div class="math">\[J(A,B)=\frac{|A\cap B|}{|A\cup B|},\qquad
+\mathrm{idf}(k)=\log\frac{1+N}{1+\mathrm{df}_k},\qquad
+\cos(a,b)=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert}\]</div>
+<h3>이벤트 스터디</h3>
+<p>공개 시점이 확인되는 사건만 쓴다. 시장모형을 사건 전 \([-130,-21]\)일에 SPY로 추정한다.</p>
+<div class="math">\[AR_t = r_t-(\hat\alpha+\hat\beta r_{m,t}),\qquad CAR[0,+1]=AR_0+AR_1,\qquad
+z=\frac{|CAR[0,+1]|}{\hat\sigma_{\varepsilon}\sqrt2}\]</div>
+<p>평균의 95% 구간과 p값은 회사 단위 부트스트랩(4,000회)이고, 여러 칸을 동시에 보므로 Benjamini-Hochberg 5%를 적용한다. \(p_{(i)}\)를 작은 순으로 놓고 아래를 만족하는 가장 큰 \(k\)까지만 유의하다고 본다.</p>
+<div class="math">\[p_{(k)}\le \frac{k}{m}\times 0.05\]</div><h2><a href="projects/roundtable.html">RoundTable</a></h2><h3>포트폴리오 성과와 위험</h3>
+<div class="math">\[\mathrm{CAGR} = \left(\frac{V_T}{V_0}\right)^{365.25/d}-1\]</div>
+<div class="math">\[\mathrm{Sharpe}=\frac{252\,\bar r - r_f}{\sigma},\qquad
+\mathrm{Sortino}=\frac{252\,\bar r - r_f}{\sigma_d},\qquad
+\sigma_d=\sqrt{252}\sqrt{\frac1n\sum_t \min(r_t-r_{f,d},0)^2}\]</div>
+<div class="math">\[\beta=\frac{\mathrm{cov}(r_p,r_b)}{\mathrm{var}(r_b)},\qquad
+\mathrm{TE}=\sqrt{252}\,\mathrm{sd}(r_p-r_b),\qquad
+\mathrm{IR}=\frac{252\,\overline{(r_p-r_b)}}{\mathrm{TE}},\qquad
+\mathrm{Calmar}=\frac{\mathrm{CAGR}}{|\mathrm{MDD}|}\]</div>
+<p>VaR와 ES는 1일 역사적 시뮬레이션이다. 정렬한 수익률에서 분위수를 고른다(\(p=0.05,\ 0.01\)).</p>
+<div class="math">\[q_p = r_{(\lfloor p(n-1)\rfloor)},\qquad \mathrm{VaR}_p=-q_p,\qquad \mathrm{ES}_p=-\,\mathrm{mean}\{r_t : r_t\le q_p\}\]</div>
+<h3>비중 결정</h3>
+<p>동일가중, 시가총액가중, 역변동성, 최소분산, 리스크 패리티, 평균-분산, 최소 추적오차를 고를 수 있다. 공분산 \(\Sigma\)는 표본 공분산(\(n-1\))이다.</p>
+<div class="math">\[w_i^{\text{inv}}=\frac{1/\sigma_i}{\sum_j 1/\sigma_j}\]</div>
+<div class="math">\[w^{\text{mv}}=\arg\min_{w}\; w^{\top}\Sigma w \quad \text{s.t.}\; \mathbf 1^{\top}w=1,\; w\ge 0\]</div>
+<p>리스크 패리티는 각 종목의 위험 기여도를 같게 만든다.</p>
+<div class="math">\[RC_i = w_i(\Sigma w)_i = \frac{w^{\top}\Sigma w}{N}\]</div>
+<h3>모멘텀과 팩터 점검</h3>
+<div class="math">\[M_{i}(L)=\frac{P_{i,t}}{P_{i,t-L}}-1,\qquad
+s_i=\sum_k w_k\,\frac{x_{ik}-\bar x_k}{\mathrm{sd}(x_k)}\]</div>
+<p>점수는 값이 모두 있는 종목으로 평균과 표준편차를 구한다. 팩터는 점수와 이후 수익률의 순위상관(rank IC)과 5분위 수익률로 본다.</p>
+<div class="math">\[\mathrm{IC}=\rho_{\text{Spearman}}\left(s_t,\; r_{t\to t+h}\right)\]</div><h2><a href="projects/etf_estimator.html">ETFWeightEstimator</a></h2><h3>ETF 편입비중 추정</h3>
+<p>\(X\)는 후보 종목 수익률, \(y\)는 ETF 수익률이다. 세 가지를 쓰고 SLSQP로 푼다.</p>
+<div class="math">\[\min_{w\ge0,\ \mathbf 1^{\top}w=1}\; \lVert Xw-y\rVert_2^2\]</div>
+<div class="math">\[\min_{w}\; \lVert Xw-y\rVert_2^2+\lambda\lVert w-w_{\text{공시}}\rVert_2^2\]</div>
+<div class="math">\[\min_{w}\; \lVert Xw-y\rVert_2^2+\gamma\lVert w-\tilde w_{t-1}\rVert_2^2,\qquad
+\tilde w_{t-1}=\frac{w_{t-1}\odot(1+r)}{\mathbf 1^{\top}\left(w_{t-1}\odot(1+r)\right)}\]</div>
+<p>\(\tilde w_{t-1}\)는 지난 추정 비중이 가격 변화만으로 흘러간 값이다. 비중의 불확실성은 순환 블록 부트스트랩(블록 5일, 기본 100회)으로 구간을 낸다. 적합도는 RMSE, 추적오차, \(R^2\), 잔차의 1차 자기상관으로 본다.</p>
+<div class="math">\[\mathrm{RMSE}=\sqrt{\frac1n\sum_t e_t^2},\qquad R^2=1-\frac{\sum_t e_t^2}{\sum_t (y_t-\bar y)^2},\qquad e_t=y_t-\hat y_t\]</div>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="app.js?v=b1f17a91"></script>
+</body>
+</html>

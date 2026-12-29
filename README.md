@@ -1,6 +1,6 @@
 # 꼬물이 기록창고
 
-투자에 쓰는 데이터를 직접 모으고 분석하면서 적는 작업 일지.
+금융 데이터 수집·분석 작업 일지.
 
 - [financial_data](projects/financial_data/README.md): 주식·ETF·거시 지표를 로컬 SQLite에 누적하는 수집·조회 시스템. AI 호출 없이 동작한다.
 - [market_data](projects/market_data/README.md): 18개 고정 시장 지표를 SQLite에 적재하고 우주·드론 산업 브리핑 입력 파일을 만든다.

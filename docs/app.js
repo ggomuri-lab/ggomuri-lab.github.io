@@ -55,3 +55,16 @@ document.querySelectorAll(".flow svg").forEach((svg) => {
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".flow [data-id]")) { picked = null; highlight(null); }
 });
+
+// visitors, not page loads: a browser adds one per day (Korea time), after that it only reads
+const visits = document.querySelector(".visits");
+if (visits) {
+  const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const counted = localStorage.getItem("visited") === day;
+  const count = (key) => fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/kkomul-girok-changgo/${key}`, { referrerPolicy: "no-referrer" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => j.value);
+  if (!counted) localStorage.setItem("visited", day);  // set before the request: a second tab does not add again
+  Promise.all([count(`day-${day}`), count("total")])
+    .then(([today, total]) => { visits.textContent = `오늘 ${today} / 전체 ${total}`; })
+    .catch(() => { if (!counted) localStorage.removeItem("visited"); });
+}

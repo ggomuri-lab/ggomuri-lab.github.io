@@ -6,15 +6,47 @@
 <meta name="description" content="Telegram과 웹 상황판에서 포트폴리오·뉴스·작업 상태를 보여 주고, 산업·기술 관계를 탐색하는 운영 계층.">
 <title>RoundTable · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <link rel="stylesheet" href="../style.css?v=aea610d9">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><div class="visits"><img src="https://hits.sh/kkomul-girok-changgo.log.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&amp;style=flat-square" data-next="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fkkomul-girok-changgo.log&amp;title=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&amp;edge_flat=true" alt="오늘/전체 조회수" referrerpolicy="no-referrer" onerror="if(this.dataset.next){this.src=this.dataset.next;this.dataset.next=String()}else{this.parentNode.textContent=this.alt+String.fromCharCode(58,32,45)}"></div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
-<h1>RoundTable</h1><p class="lead">RoundTable 운영·화면·리서치 엔진 · 운영 중</p><h2>문제</h2><p>여러 프로젝트의 결과를 한 화면에서 같은 계산으로 확인하는 것.</p><h2>구조</h2><ol class="chain"><li><b>입력</b><span>금융 DB, 뉴스 DB(읽기 전용), 사용자 입력</span></li><li><b>계산</b><span>포트폴리오·리서치 관계</span></li><li><b>상태</b><span>작업 감시, 요구사항 원장</span></li><li><b>화면</b><span>웹 상황판, Telegram</span></li></ol><details id="layer-research" class="stack" open><summary>Research &amp; Modeling</summary><ul><li>산업·기술 관계 리서치</li><li>포트폴리오 계산</li><li>포트폴리오 최적화</li></ul></details><details id="layer-apps" class="stack" open><summary>Applications</summary><ul><li>웹 상황판</li><li>Telegram 봇</li></ul></details><details id="layer-infra" class="stack" open><summary>Infrastructure</summary><ul><li>작업 감시</li><li>요구사항 원장</li><li>시스템 Ontology</li></ul></details><h2>데이터 흐름</h2><div class="scroll"><table><thead><tr><th>보내는 곳</th><th>받는 곳</th><th>내용</th></tr></thead><tbody><tr><td>financial_data</td><td>RoundTable</td><td>가격·재무(읽기 전용)</td></tr><tr><td>news_intelligence</td><td>RoundTable</td><td>사건(읽기 전용)</td></tr><tr><td>RoundTable</td><td>news_intelligence</td><td>보유·관심 목록(읽기 전용)</td></tr></tbody></table></div><h2>방법</h2><ul><li>요구사항 원장으로 검증 상태 관리</li><li>Ontology 노드·관계 레지스트리</li><li>배포 전 화면 검사와 원복</li><li>PC 공통 자원 대기열</li></ul><h2>구현 범위</h2><ul><li>두 화면의 같은 계산값</li><li>산업·기술·기업 관계와 근거 등급</li><li>배포 전 화면 검사와 원복</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·프로세스 차단 상태)</td><td>556 통과, 6 실패(차단 영향 포함)</td><td>2026-12-28</td></tr><tr><td>빈 데이터로 대시보드 기동</td><td>응답 확인</td><td>2026-12-28</td></tr></tbody></table></div><h2>한계</h2><ul><li>포트폴리오 성과의 시간가중·금액가중 구분이 미구현</li><li>일부 조회가 두 모듈에서 각각 계산된다</li><li>Windows 전용 운영 스크립트가 많다</li></ul><h2>남은 과제</h2><ul><li>리서치 관계의 확보율·검증률 향상</li><li>PF 성과 구분(TWR·MWR)</li></ul><h2>로그</h2><ol class="log" tabindex="0"><li data-find="코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인) RoundTable"><time>2026-12-28</time><span>RoundTable</span><p>코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인)</p></li><li data-find="산업·기술 관계 리서치 진행 RoundTable"><time>2026-12-28</time><span>RoundTable</span><p><a href="../projects/roundtable.html">산업·기술 관계 리서치 진행</a></p></li><li data-find="전수 감사 RoundTable"><time>2026-12-26</time><span>RoundTable</span><p><a href="../projects/roundtable.html">전수 감사</a></p></li><li data-find="오케스트레이터 시작 RoundTable"><time>2026-12-09</time><span>RoundTable</span><p><a href="../projects/roundtable.html">오케스트레이터 시작</a></p></li></ol>
+<h1>RoundTable</h1><p class="lead">RoundTable 운영·화면·리서치 엔진 · 운영 중</p><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시작</td><td>2026-12-09 (OpenCode 첫 작업)</td></tr><tr><td>상태</td><td>운영 중</td></tr><tr><td>지금 하는 일</td><td>산업·기술 관계 기반 리서치 품질 개선</td></tr><tr><td>사용 기술</td><td>Python, SQLite, Telegram Bot API, HTML·JavaScript, 로컬 LLM(선택)</td></tr></tbody></table></div><h2>중요성</h2>
+<p>프로젝트마다 같은 값을 따로 계산하면 화면끼리 어긋나고, 무엇이 실제로 동작하는지 알 수 없다.</p>
+<h2>목적</h2>
+<p>여러 프로젝트의 결과를 Telegram과 웹 상황판에서 같은 계산으로 확인하고, 요구사항과 검증 상태를 원장으로 관리하는 것.</p>
+<h2>방향성</h2>
+<p>산업·기술 관계 리서치의 확보율과 검증률을 높이고, 포트폴리오 수익률을 시간가중과 금액가중으로 나눈다.</p>
+<h2>개선한 점</h2>
+<div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-12-09</td><td>오케스트레이터 시작</td></tr><tr><td>2026-12-26</td><td>전수 감사에서 결함 38건 수정</td></tr><tr><td>2026-12-28</td><td>산업·기술 관계 리서치 진행</td></tr><tr><td>2026-12-29</td><td>위험 지표 계산과 거래 캘린더 읽기 테스트 추가</td></tr></tbody></table></div>
+<h2>부족한 점</h2>
+<div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-12-26</td><td>감사 후 33건이 남았다</td></tr><tr><td>2026-12-28</td><td>시간가중·금액가중 수익률을 구분하지 않는다. 일부 값을 두 모듈이 각각 계산한다</td></tr><tr><td>2026-12-29</td><td>오늘 변경 뒤의 전체 회귀시험은 실행하지 않았다</td></tr></tbody></table></div><h2>구조</h2><ol class="chain"><li><b>입력</b><span>금융 DB, 뉴스 DB(읽기 전용), 사용자 입력</span></li><li><b>계산</b><span>포트폴리오·리서치 관계</span></li><li><b>상태</b><span>작업 감시, 요구사항 원장</span></li><li><b>화면</b><span>웹 상황판, Telegram</span></li></ol><details id="layer-research" class="stack" open><summary>Research &amp; Modeling</summary><ul><li>산업·기술 관계 리서치</li><li>포트폴리오 계산</li><li>포트폴리오 최적화</li></ul></details><details id="layer-apps" class="stack" open><summary>Applications</summary><ul><li>웹 상황판</li><li>Telegram 봇</li></ul></details><details id="layer-infra" class="stack" open><summary>Infrastructure</summary><ul><li>작업 감시</li><li>요구사항 원장</li><li>시스템 Ontology</li></ul></details><h2>데이터 흐름</h2><div class="scroll"><table><thead><tr><th>보내는 곳</th><th>받는 곳</th><th>내용</th></tr></thead><tbody><tr><td>financial_data</td><td>RoundTable</td><td>가격·재무(읽기 전용)</td></tr><tr><td>news_intelligence</td><td>RoundTable</td><td>사건(읽기 전용)</td></tr><tr><td>RoundTable</td><td>news_intelligence</td><td>보유·관심 목록(읽기 전용)</td></tr></tbody></table></div><h2>방법론</h2>
+<h3>포트폴리오 성과와 위험</h3>
+<div class="math">\[\mathrm{CAGR} = \left(\frac{V_T}{V_0}\right)^{365.25/d}-1\]</div>
+<div class="math">\[\mathrm{Sharpe}=\frac{252\,\bar r - r_f}{\sigma},\qquad
+\mathrm{Sortino}=\frac{252\,\bar r - r_f}{\sigma_d},\qquad
+\sigma_d=\sqrt{252}\sqrt{\frac1n\sum_t \min(r_t-r_{f,d},0)^2}\]</div>
+<div class="math">\[\beta=\frac{\mathrm{cov}(r_p,r_b)}{\mathrm{var}(r_b)},\qquad
+\mathrm{TE}=\sqrt{252}\,\mathrm{sd}(r_p-r_b),\qquad
+\mathrm{IR}=\frac{252\,\overline{(r_p-r_b)}}{\mathrm{TE}},\qquad
+\mathrm{Calmar}=\frac{\mathrm{CAGR}}{|\mathrm{MDD}|}\]</div>
+<p>VaR와 ES는 1일 역사적 시뮬레이션이다. 정렬한 수익률에서 분위수를 고른다(\(p=0.05,\ 0.01\)).</p>
+<div class="math">\[q_p = r_{(\lfloor p(n-1)\rfloor)},\qquad \mathrm{VaR}_p=-q_p,\qquad \mathrm{ES}_p=-\,\mathrm{mean}\{r_t : r_t\le q_p\}\]</div>
+<h3>비중 결정</h3>
+<p>동일가중, 시가총액가중, 역변동성, 최소분산, 리스크 패리티, 평균-분산, 최소 추적오차를 고를 수 있다. 공분산 \(\Sigma\)는 표본 공분산(\(n-1\))이다.</p>
+<div class="math">\[w_i^{\text{inv}}=\frac{1/\sigma_i}{\sum_j 1/\sigma_j}\]</div>
+<div class="math">\[w^{\text{mv}}=\arg\min_{w}\; w^{\top}\Sigma w \quad \text{s.t.}\; \mathbf 1^{\top}w=1,\; w\ge 0\]</div>
+<p>리스크 패리티는 각 종목의 위험 기여도를 같게 만든다.</p>
+<div class="math">\[RC_i = w_i(\Sigma w)_i = \frac{w^{\top}\Sigma w}{N}\]</div>
+<h3>모멘텀과 팩터 점검</h3>
+<div class="math">\[M_{i}(L)=\frac{P_{i,t}}{P_{i,t-L}}-1,\qquad
+s_i=\sum_k w_k\,\frac{x_{ik}-\bar x_k}{\mathrm{sd}(x_k)}\]</div>
+<p>점수는 값이 모두 있는 종목으로 평균과 표준편차를 구한다. 팩터는 점수와 이후 수익률의 순위상관(rank IC)과 5분위 수익률로 본다.</p>
+<div class="math">\[\mathrm{IC}=\rho_{\text{Spearman}}\left(s_t,\; r_{t\to t+h}\right)\]</div><h2>구현 범위</h2><ul><li>두 화면의 같은 계산값</li><li>산업·기술·기업 관계와 근거 등급</li><li>배포 전 화면 검사와 원복</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·프로세스 차단 상태)</td><td>556 통과, 6 실패(차단 영향 포함)</td><td>2026-12-28</td></tr><tr><td>빈 데이터로 대시보드 기동</td><td>응답 확인</td><td>2026-12-28</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인) RoundTable"><time>2026-12-28</time><span>RoundTable</span><p>코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인)</p></li><li data-find="산업·기술 관계 리서치 진행 RoundTable"><time>2026-12-28</time><span>RoundTable</span><p><a href="../projects/roundtable.html">산업·기술 관계 리서치 진행</a></p></li><li data-find="전수 감사 RoundTable"><time>2026-12-26</time><span>RoundTable</span><p><a href="../projects/roundtable.html">전수 감사</a></p></li><li data-find="오케스트레이터 시작 RoundTable"><time>2026-12-09</time><span>RoundTable</span><p><a href="../projects/roundtable.html">오케스트레이터 시작</a></p></li></ol>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
-<script src="../app.js?v=e89bac79"></script>
+<script src="../app.js?v=b1f17a91"></script>
 </body>
 </html>
