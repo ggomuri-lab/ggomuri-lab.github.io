@@ -3,22 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="수익률을 따라간다고 비중을 맞힌 것은 아니다">
-<title>수익률을 따라간다고 비중을 맞힌 것은 아니다 · 꼬물이 기록창고</title>
+<meta name="description" content="ETF 구성 비중 추정 모형">
+<title>ETF 구성 비중 추정 모형 · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><div class="visits"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fkkomul-girok-changgo.log&amp;title=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&amp;edge_flat=true" alt="오늘/전체 조회수" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">Home</a><a href="../projects/index.html">Projects</a><a href="../research/index.html">Research</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../changelog.html">Changelog</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
-<article><h1>수익률을 따라간다고 비중을 맞힌 것은 아니다</h1><p class="meta"><time>2026-12-28</time> · <a href="../projects/etf_estimator.html">ETFWeightEstimator</a> · 모형 구현<br>검증: 실제 비중 정확도 UNVERIFIED</p><p>테마 ETF의 구성 비중을 가격 시계열만으로 추정할 수 있는지 보려 했다. 기본 문제는 후보 종목 수익률 행렬 R과 ETF 수익률 r에 대한 제약 최소제곱이다.</p>
+<article><h1>ETF 구성 비중 추정 모형</h1><p class="meta"><time>2026-12-28</time> · 수정 2026-12-29 · <a href="../projects/etf_estimator.html">ETFWeightEstimator</a> · 모형 구현<br>검증: 실제 비중과의 비교는 아직 못 함</p><p>테마 ETF의 구성 비중을 가격 시계열로 추정한다. 후보 종목 수익률 행렬 R과 ETF 수익률 r에 대한 제약 최소제곱이다.</p>
 <div class="math"><math display="block"><munder><mi>min</mi><mi>w</mi></munder><msup><mrow><mo stretchy="false">&#8214;</mo><mi>r</mi><mo>&#8722;</mo><mi>R</mi><mi>w</mi><mo stretchy="false">&#8214;</mo></mrow><mn>2</mn></msup><mspace width="1em"/><mtext>s.t.</mtext><mspace width="0.6em"/><msup><mn>1</mn><mi>&#8868;</mi></msup><mi>w</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.4em"/><mi>w</mi><mo>&#8805;</mo><mn>0</mn></math></div>
-<p>결측 수익률은 채우지 않는다. 여기에 공시 비중 근처로 당기는 릿지 모형과, 비중이 천천히 변한다고 보는 롤링 모형을 더했다.</p>
-<h2>확인한 것</h2>
-<ul><li>SPY와 후보 3종목 입력으로 추정이 끝까지 실행되고 결과 파일이 만들어진다.</li><li>합성 수익률에서는 알려진 비중을 다시 찾는다.</li></ul>
-<h2>확인하지 못한 것</h2>
-<p>과거 보유내역과 NAV가 없어 <strong>실제 비중 정확도는 UNVERIFIED</strong>다. 국내 가격은 조정 종가 확보율도 낮았다. 복제 오차가 작다는 것만으로 추정 비중을 실제 보유처럼 쓰지 않는다. 다음은 확인된 보유내역을 구해 비교하는 일이다.</p></article>
+<p>결측 수익률은 채우지 않는다. 공시 비중 근처로 당기는 릿지 모형과, 비중이 천천히 변한다고 보는 롤링 모형도 있다.</p>
+<p>합성 수익률에서는 알려진 비중이 다시 나온다. 과거 보유내역과 NAV가 없어서 실제 ETF의 비중을 얼마나 맞히는지는 모른다. 국내 종목은 조정 종가가 빠진 것도 많다. 다음 작업은 보유내역을 구해 비교하는 것이다.</p></article>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../app.js"></script>
