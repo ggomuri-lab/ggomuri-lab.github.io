@@ -1,15 +1,17 @@
 # 변경 이력
 
-- 2026-12-29 news_intelligence: 코드에 오류를 넣어 테스트를 확인한 결과
-- 2026-12-29 ETFWeightEstimator: 최적화가 성공을 반환해도 최적해가 아닌 경우
-- 2026-12-28 RoundTable: 코드만 복사해 빈 폴더에서 복원해 보기
+- 2026-12-29 Shared: 일지: 테스트가 정말 오류를 잡는지, 그리고 고친 것들
+- 2026-12-29 news_intelligence: 코드에 오류를 넣어 테스트를 확인한 결과 (사전에 고정한 새 오류 20건 중 8건 탐지, 작성자 자체 시험)
+- 2026-12-29 ETFWeightEstimator: 최적화가 성공을 반환해도 최적해가 아닌 경우 (정상 조건 300건 결과 변화 없음, 극단 조건 60건 중 34건 개선)
+- 2026-12-28 Shared: 일지: 백업이 실제로 돌아가는지 확인
+- 2026-12-28 RoundTable: 코드만 복사해 빈 폴더에서 복원해 보기 (Windows에서만 확인)
 - 2026-12-28 RoundTable: 산업·기술 관계 리서치 진행
 - 2026-12-28 research-notes: 블로그 구조 개편: 레이어 지도, 글 형식, 일일 자동 갱신 도구
-- 2026-12-28 news_intelligence: 공시·뉴스 이벤트 이후의 주가 반응
-- 2026-12-28 financial_data: 테스트가 운영 DB를 쓰기 모드로 열고 있었다
-- 2026-12-28 financial_data: SEC 매출의 과거 시점 조회
-- 2026-12-28 financial_data: Python 감사 훅으로는 yfinance 통신이 막히지 않는다
-- 2026-12-28 ETFWeightEstimator: ETF 구성 비중 추정 모형
+- 2026-12-28 news_intelligence: 공시·뉴스 이벤트 이후의 주가 반응 (여러 사건 유형이 표본 부족)
+- 2026-12-28 financial_data: 테스트가 운영 DB를 쓰기 모드로 열고 있었다 (수정 후 쓰기 접속 0건)
+- 2026-12-28 financial_data: SEC 매출의 과거 시점 조회 (확보한 범위의 SEC 매출만)
+- 2026-12-28 financial_data: Python 감사 훅으로는 yfinance 통신이 막히지 않는다 (차단한 상태에서 81행 수집)
+- 2026-12-28 ETFWeightEstimator: ETF 구성 비중 추정 모형 (실제 비중과의 비교는 아직 못 함)
 - 2026-12-26 RoundTable: 전수 감사
 - 2026-12-25 financial_data: Point-in-Time 조회 범위 문서화
 - 2026-12-24 news_intelligence: 사건 시그널·중복 통합 모델

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="테스트가 정말 오류를 잡는지, 그리고 고친 것들">
+<title>테스트가 정말 오류를 잡는지, 그리고 고친 것들 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../style.css?v=aea610d9">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits"><img src="https://hits.sh/kkomul-girok-changgo.log.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&amp;style=flat-square" data-next="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fkkomul-girok-changgo.log&amp;title=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&amp;edge_flat=true" alt="오늘/전체 조회수" referrerpolicy="no-referrer" onerror="if(this.dataset.next){this.src=this.dataset.next;this.dataset.next=String()}else{this.parentNode.textContent=this.alt+String.fromCharCode(58,32,45)}"></div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html" aria-current="page">일지</a><a href="../changelog.html">로그</a><a href="../projects/index.html">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<article><h1>테스트가 정말 오류를 잡는지, 그리고 고친 것들</h1><p class="meta"><time>2026-12-29</time> · Shared · 일지<br>검증: 작성자 자체 확인, 독립 검증 아님</p><h2>테스트에 일부러 오류 넣기</h2>
+<div class="dg"><div class="chain-row"><span class="bx"><b>오류 목록 고정</b><small>실행 전</small></span><i aria-hidden="true"></i><span class="bx"><b>하나씩 삽입</b><small>격리 사본</small></span><i aria-hidden="true"></i><span class="bx bad"><b>20건 중 8건 탐지</b><small>세 번째 시험</small></span></div></div>
+<p>놓친 것을 보고 테스트를 더하면 점수는 오른다. 그래서 새 목록으로 다시 잰 값만 적는다.</p>
+<h2>테스트가 운영 DB를 열던 문제</h2>
+<div class="dg"><div class="chain-row"><span class="bx bad"><b>테스트</b><small>운영 DB에 쓰기 접속</small></span><i aria-hidden="true"></i><span class="bx good"><b>임시 DB</b><small>필요한 행만 생성</small></span><i aria-hidden="true"></i><span class="bx"><b>쓰기 접속 0건</b><small>감사로 확인</small></span></div></div>
+<h2>뉴스: 부인 기사 처리</h2>
+<div class="dg"><div class="chain-row"><span class="bx bad"><b>전</b><small>&quot;denies signed contract&quot; → 확정</small></span></div><div class="chain-row"><span class="bx good"><b>후</b><small>부인으로 분류</small></span><i aria-hidden="true"></i><span class="bx"><b>보낸 적 있음?</b></span><i aria-hidden="true"></i><span class="bx"><b>정정 알림</b><small>없으면 보내지 않음</small></span></div></div>
+<p>운영에 반영했다. 실제 부인 기사가 들어온 사례는 아직 못 봤다.</p>
+<h2>ETF 비중 추정</h2>
+<div class="dg"><div class="chain-row"><span class="bx"><b>최적화 결과</b></span><i aria-hidden="true"></i><span class="bx"><b>아는 해보다 나쁨?</b></span><i aria-hidden="true"></i><span class="bx"><b>다시 풀기</b></span><i aria-hidden="true"></i><span class="bx bad"><b>그래도 나쁘면 실패</b></span></div></div>
+<p>수정안만 만들었고 운영에는 넣지 않았다.</p></article>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../app.js?v=e89bac79"></script>
+</body>
+</html>

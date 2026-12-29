@@ -2,8 +2,7 @@
 // Old single-page addresses (#/project/x, #/post/x) still work.
 const old = location.hash.match(/^#\/(project|projects|post|blog|research|changelog|roadmap)\/?([\w-]*)/);
 if (old) {
-  const posts = { "01-point-in-time": "point-in-time-revenue", "02-etf-weights": "etf-weight-estimation", "03-event-study": "news-event-study", "04-recovery": "restore-drill-hidden-paths" };
-  const to = { project: `projects/${old[2]}.html`, projects: "projects/index.html", post: `notes/${posts[old[2]] || "index"}.html`, blog: "notes/index.html",
+  const to = { project: `projects/${old[2]}.html`, projects: "projects/index.html", post: "changelog.html", blog: "notes/index.html",
     research: "research/index.html", changelog: "changelog.html", roadmap: "projects/index.html" };
   location.replace(to[old[1]]);
 }
@@ -42,6 +41,16 @@ flowNodes.forEach((node) => {
     picked = id;
     highlight(id);
   });
+});
+// a finger on the diagram, resting or sliding, shows the box under it at once
+const under = (event) => {
+  const t = event.touches[0], hit = t && document.elementFromPoint(t.clientX, t.clientY);
+  const node = hit && hit.closest(".flow [data-id]");
+  if (node) highlight(node.dataset.id);
+};
+document.querySelectorAll(".flow svg").forEach((svg) => {
+  svg.addEventListener("touchstart", under, { passive: true });
+  svg.addEventListener("touchmove", under, { passive: true });
 });
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".flow [data-id]")) { picked = null; highlight(null); }
