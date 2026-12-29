@@ -24,15 +24,25 @@ document.querySelectorAll(".map button[data-col]").forEach((button) => {
     document.querySelectorAll(`.cell[data-col="${button.dataset.col}"]`).forEach((c) => c.classList.toggle("folded", !open));
   };
 });
-document.querySelectorAll(".flow [data-id]").forEach((node) => {
-  const paths = document.querySelectorAll(".flow svg > path");
-  const show = (on) => paths.forEach((p) => {
-    const mine = p.dataset.a === node.dataset.id || p.dataset.b === node.dataset.id;
-    p.classList.toggle("on", on && mine);
-    p.classList.toggle("off", on && !mine);
+const flowNodes = document.querySelectorAll(".flow [data-id]");
+const highlight = (id) => document.querySelectorAll(".flow svg > path").forEach((p) => {
+  const mine = p.dataset.a === id || p.dataset.b === id;
+  p.classList.toggle("on", Boolean(id) && mine);
+  p.classList.toggle("off", Boolean(id) && !mine);
+});
+let picked = null, touched = false;
+flowNodes.forEach((node) => {
+  const id = node.dataset.id;
+  node.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") highlight(id); });
+  node.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") highlight(picked); });
+  node.addEventListener("focus", () => highlight(id));
+  node.addEventListener("pointerdown", (e) => { touched = e.pointerType !== "mouse"; });
+  node.addEventListener("click", (e) => {
+    if (touched && picked !== id) e.preventDefault();  // first tap: show the connections, do not leave the page
+    picked = id;
+    highlight(id);
   });
-  node.addEventListener("mouseenter", () => show(true));
-  node.addEventListener("focus", () => show(true));
-  node.addEventListener("mouseleave", () => show(false));
-  node.addEventListener("blur", () => show(false));
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".flow [data-id]")) { picked = null; highlight(null); }
 });

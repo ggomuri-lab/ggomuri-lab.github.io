@@ -33,7 +33,8 @@ code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.9em;
 pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal;word-break:normal}
 .math{overflow-x:auto;margin:20px 0;font-size:18px}
 .flow{margin:0}.flow svg{width:100%;height:auto}
-.flow rect{fill:none;stroke:var(--line);stroke-width:1.2}.flow text{fill:var(--fg);font-size:12.5px}.flow text.sub{fill:var(--sub);font-size:10.5px}
+.flow [data-id]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flow rect{pointer-events:all;fill:none;stroke:var(--line);stroke-width:1.2}.flow text{fill:var(--fg);font-size:12.5px}.flow text.sub{fill:var(--sub);font-size:10.5px}
 .flow a:hover rect,.flow a:focus rect{stroke:var(--acc)}.flow a:hover{text-decoration:none}
 .flow path{fill:none;stroke:var(--sub);stroke-width:1;transition:opacity .15s}.flow path.concept{stroke-dasharray:4 4}
 .flow marker path{fill:var(--sub);stroke:none}
