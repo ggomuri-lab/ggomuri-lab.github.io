@@ -15,6 +15,21 @@
   "hash": "9c62ab0e4cdf9929b7888e5cbc71587ae45a506687cc59d2a8e3153165f5d689"
  },
  {
+  "id": "success-is-not-optimal",
+  "project": "etf_estimator",
+  "title": "최적화가 성공을 반환해도 최적해가 아닌 경우",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "stage": "수정안 검증, 운영 미반영",
+  "verification": "정상 조건 300건 결과 변화 없음, 극단 조건 60건 중 34건 개선",
+  "public": "yes",
+  "series": "",
+  "follows": "",
+  "version": "2026-12-29",
+  "commit": "798da4a8c3",
+  "hash": "e37726fdeb53d2bdea0b13631fbc96278f55d5d3aca101007e8042a389047e7c"
+ },
+ {
   "id": "tests-touching-live-db",
   "project": "financial_data",
   "title": "테스트가 운영 DB를 쓰기 모드로 열고 있었다",
