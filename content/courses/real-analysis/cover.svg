@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560">
+  <rect width="400" height="560" fill="#3b1f2b"/>
+  <rect x="24" y="24" width="352" height="512" fill="none" stroke="#d9c9a3" stroke-width="2"/>
+  <text x="48" y="100" fill="#f7f1e3" font-family="Georgia, serif" font-size="40">REAL</text>
+  <text x="48" y="148" fill="#f7f1e3" font-family="Georgia, serif" font-size="40">ANALYSIS II</text>
+  <text x="48" y="190" fill="#d9c9a3" font-family="Georgia, serif" font-size="16">Lecture Notes</text>
+  <line x1="48" y1="430" x2="352" y2="430" stroke="#d9c9a3" stroke-width="1"/>
+  <g fill="none" stroke="#d9c9a3" stroke-width="1.5">
+    <rect x="64" y="404" width="36" height="26"/><rect x="100" y="372" width="36" height="58"/><rect x="136" y="332" width="36" height="98"/><rect x="172" y="300" width="36" height="130"/><rect x="208" y="312" width="36" height="118"/><rect x="244" y="350" width="36" height="80"/><rect x="280" y="392" width="36" height="38"/>
+  </g>
+  <path d="M48 428 C110 420 140 298 196 296 C252 294 280 410 352 424" fill="none" stroke="#f7f1e3" stroke-width="2.5"/>
+  <text x="48" y="490" fill="#f7f1e3" font-family="Georgia, serif" font-size="18">dλ = h dμ</text>
+</svg>

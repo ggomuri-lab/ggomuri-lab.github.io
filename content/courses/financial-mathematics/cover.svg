@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560">
+  <rect width="400" height="560" fill="#12343b"/>
+  <rect x="24" y="24" width="352" height="512" fill="none" stroke="#e1b382" stroke-width="2"/>
+  <text x="48" y="100" fill="#f5efe6" font-family="Georgia, serif" font-size="40">FINANCIAL</text>
+  <text x="48" y="148" fill="#f5efe6" font-family="Georgia, serif" font-size="40">MATHEMATICS</text>
+  <text x="48" y="190" fill="#e1b382" font-family="Georgia, serif" font-size="16">Lecture Notes</text>
+  <line x1="48" y1="460" x2="352" y2="460" stroke="#e1b382" stroke-width="1"/>
+  <polyline fill="none" stroke="#e1b382" stroke-width="2.5" points="48,400 60,388 72,394 84,370 96,378 108,356 120,372 132,362 144,384 156,366 168,340 180,352 192,330 204,344 216,348 228,318 240,332 252,306 264,322 276,300 288,312 300,284 312,296 324,268 336,282 352,256"/>
+  <path d="M48 400 Q190 368 352 300" fill="none" stroke="#f5efe6" stroke-width="1" stroke-dasharray="5 5"/>
+  <text x="48" y="498" fill="#f5efe6" font-family="Georgia, serif" font-size="18">dS = rS dt + σS dW</text>
+</svg>

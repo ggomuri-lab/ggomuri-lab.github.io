@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560">
+  <rect width="400" height="560" fill="#22333b"/>
+  <rect x="24" y="24" width="352" height="512" fill="none" stroke="#a9c5a0" stroke-width="2"/>
+  <text x="48" y="100" fill="#f2f4f3" font-family="Georgia, serif" font-size="40">BUSINESS</text>
+  <text x="48" y="148" fill="#f2f4f3" font-family="Georgia, serif" font-size="40">STATISTICS</text>
+  <text x="48" y="190" fill="#a9c5a0" font-family="Georgia, serif" font-size="16">Concepts</text>
+  <line x1="48" y1="430" x2="352" y2="430" stroke="#a9c5a0" stroke-width="1"/>
+  <path d="M48 428 C120 424 130 290 180 290 C230 290 240 424 312 428" fill="none" stroke="#f2f4f3" stroke-width="2.5"/>
+  <path d="M110 428 C175 424 185 320 235 320 C285 320 295 424 352 428" fill="none" stroke="#a9c5a0" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="48" y="490" fill="#f2f4f3" font-family="Georgia, serif" font-size="18">H0 : μ1 = μ2</text>
+</svg>
