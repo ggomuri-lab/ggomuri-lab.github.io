@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.1 Complex Differentiation and Holomorphic Functions · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../../style.css?v=75f5d9a4">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../../index.html">홈</a><a href="../../../notes/index.html">일지</a><a href="../../../changelog.html">로그</a><a href="../../../methods.html">방법론</a><a href="../../../projects/index.html">프로젝트</a><a href="../../../research/index.html">연구</a><a href="../../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">Complex Analysis</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.1 Complex Differentiation and Holomorphic Functions</h1><nav class="lang" aria-label="언어"><a href="../10-01-holomorphic.html">영문으로 보기</a><a href="10-01-holomorphic.html" aria-current="page">국문으로 보기</a></nav><details class="side"><summary>Contents</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html" aria-current="page">10.1 Complex Differentiation and Holomorphic Functions</a></li><li><a href="10-02-power-series.html">10.2 Power Series</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 Holomorphic Functions Defined by Integrals</a></li><li><a href="10-04-line-integral.html">10.4 Integration over Paths</a></li><li><a href="10-05-index.html">10.5 The Index (Winding Number)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 Local Cauchy Theorem: Triangles</a></li><li><a href="10-07-cauchy-convex.html">10.7 Cauchy&#x27;s Theorem in a Convex Set</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy&#x27;s Integral Formula</a></li><li><a href="10-09-series-morera.html">10.9 Power Series Representation and Morera&#x27;s Theorem</a></li><li><a href="10-10-zeros.html">10.10 Zeros and the Identity Theorem</a></li><li><a href="10-11-singularities.html">10.11 Isolated Singularities</a></li><li><a href="10-12-mean-value-parseval.html">10.12 Mean Value Property and Parseval&#x27;s Identity</a></li><li><a href="10-13-maximum-modulus.html">10.13 Maximum Modulus Principle and Liouville&#x27;s Theorem</a></li><li><a href="10-14-uniform-convergence.html">10.14 Uniform Convergence on Compact Sets</a></li><li><a href="10-15-open-mapping.html">10.15 The Open Mapping Theorem</a></li><li><a href="10-16-global-cauchy.html">10.16 The Global Cauchy Theorem</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy and the Deformation Theorem</a></li><li><a href="10-18-residue.html">10.18 Meromorphic Functions and the Residue Theorem</a></li><li><a href="10-19-argument-rouche.html">10.19 The Argument Principle and Rouché&#x27;s Theorem</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 The Cauchy–Riemann Equations</a></li><li><a href="11-02-harmonic.html">11.2 Harmonic Functions</a></li><li><a href="11-03-poisson-kernel.html">11.3 The Poisson Kernel</a></li><li><a href="11-04-poisson-integral.html">11.4 The Poisson Integral</a></li><li><a href="11-05-poisson-representation.html">11.5 Poisson Representation of Harmonic Functions</a></li><li><a href="11-06-harnack.html">11.6 Harnack&#x27;s Inequality and Harnack&#x27;s Theorem</a></li><li><a href="11-07-mean-value-converse.html">11.7 Converse of the Mean Value Property</a></li><li><a href="11-08-schwarz-reflection.html">11.8 The Schwarz Reflection Principle</a></li><li><a href="11-09-arzela-ascoli.html">11.9 The Arzelà–Ascoli Theorem</a></li><li><a href="11-10-boundary-lp.html">11.10 Boundary Behavior of Poisson Integrals (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 Harmonic Hardy Spaces and Poisson Integrals of Measures</a></li><li><a href="11-12-maximal-functions.html">11.12 Nontangential Regions and Maximal Functions</a></li><li><a href="11-13-nontangential-limits.html">11.13 Nontangential Limits</a></li><li><a href="11-14-h-infinity.html">11.14 Boundary Values of H∞ Functions</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 The Schwarz Lemma</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius Transformations and Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 The Phragmén–Lindelöf Method and the Three-Lines Theorem</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 The Riemann Sphere and Singularities at Infinity</a></li><li><a href="13-02-cycles-cauchy.html">13.2 Oriented Intervals and Cauchy&#x27;s Formula for Compact Sets</a></li><li><a href="13-03-runge.html">13.3 Runge&#x27;s Theorem</a></li><li><a href="13-04-simply-connected.html">13.4 Simply Connected Regions</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 Preservation of Angles and Linear Fractional Transformations</a></li><li><a href="14-02-normal-families.html">14.2 Normal Families, Montel and Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 The Riemann Mapping Theorem</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 Infinite Products</a></li><li><a href="15-02-weierstrass.html">15.2 The Weierstrass Factorization Theorem</a></li></ol></details><h2>Notation</h2>
+<p>\(\Omega\)는 \(\mathbb C\)의 open set이다. \(\Omega\)가 open이고 connected, 즉 \(\bar A\cap B=\emptyset=A\cap\bar B\)인 공집합이 아닌 두 집합 \(A, B\)로 나눌 수 없으면 \(\Omega\)를 <strong>region</strong>이라 한다.</p>
+<div class="bk def"><p class="bk-t">Definition 10.2 (complex derivative)</p><p>\(f: \Omega\to\mathbb C\)를 complex function, \(z_0\in\Omega\)라 하자. 다음 limit이 존재하면</p>
+<div class="math">\[f&#x27;(z_0)=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}\]</div>
+<p>이를 <strong>\(z_0\)에서 \(f\)의 derivative</strong>라 한다.</p>
+<p>즉 모든 \(\varepsilon&gt;0\)에 대해 \(\delta&gt;0\)가 있어 모든 \(z\in D&#x27;(z_0;\delta)\)에서 다음이 성립하면 \(f&#x27;(z_0)\)가 존재한다.</p>
+<div class="math">\[\left|\frac{f(z)-f(z_0)}{z-z_0}-f&#x27;(z_0)\right|&lt;\varepsilon .\]</div>
+<p>모든 \(z_0\in\Omega\)에서 \(f&#x27;(z_0)\)가 존재하면 \(f\)는 \(\Omega\)에서 <strong>holomorphic</strong>이라 하고 \(f\in H(\Omega)\)로 쓴다.</p></div>
+<h2>기본 성질</h2>
+<p>(1) \(f,g\in H(\Omega)\)이면 \(f+g,\ fg,\ f/g\in H(\Omega)\)이다. 단 \(f/g\)에서는 \(g\)가 zero-free (모든 \(z\in\Omega\)에서 \(g(z)\ne0\))이어야 한다. 또한</p>
+<div class="math">\[(fg)&#x27;=f&#x27;g+fg&#x27;,\qquad (f\pm g)&#x27;=f&#x27;\pm g&#x27;,\qquad \Big(\frac fg\Big)&#x27;=\frac{f&#x27;g-fg&#x27;}{g^2}.\]</div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 몫의 미분이 \((f&#x27;g+fg&#x27;)/g^2\)로 적혀 있다. 분자의 부호는 \(-\)이다.</p></div>
+<p>\(f\in H(\Omega)\), \(f(\Omega)\subset\Omega_1\), \(g\in H(\Omega_1)\), \(h=g\circ f\)이면 \(h\in H(\Omega)\)이다. \(f: \Omega\to\mathbb C\)와 \(g: \Omega_1(\supseteq f(\Omega))\to\mathbb C\)로부터 holomorphic \(h: \Omega\to\mathbb C\)를 얻는다.</p>
+<div class="bk thm"><p class="bk-t">(2) Chain rule</p><p>\(h=g\circ f\in H(\Omega)\)라 하자. \(z_0\in\Omega\)에서 \(h&#x27;(z_0)=g&#x27;(f(z_0))\,f&#x27;(z_0)\)이다.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>\(z_0\in\Omega\)를 고정하고 \(w_0=f(z_0)\)라 두자. 그러면</p>
+<div class="math">\[f(z)-f(z_0)=\big[f&#x27;(z_0)+\varepsilon(z)\big](z-z_0),\qquad
+g(w)-g(w_0)=\big[g&#x27;(w_0)+\eta(w)\big](w-w_0),\]</div>
+<p>여기서 \(z\to z_0\)일 때 \(\varepsilon(z)\to0\), \(w\to w_0\)일 때 \(\eta(w)\to0\)이다. \(w=f(z)\)라 두면 \(z\ne z_0\)에 대해</p>
+<div class="math">\[\begin{aligned}
+\frac{h(z)-h(z_0)}{z-z_0}&amp;=\frac{g(f(z))-g(f(z_0))}{z-z_0}
+=\frac{\big[g&#x27;(f(z_0))+\eta(f(z))\big]\,\big(f&#x27;(z_0)+\varepsilon(z)\big)(z-z_0)}{z-z_0}\\
+&amp;=\big(g&#x27;(f(z_0))+\eta(f(z))\big)\big(f&#x27;(z_0)+\varepsilon(z)\big).
+\end{aligned}\]</div>
+<p>\(z\to z_0\)로 보내면</p>
+<div class="math">\[\lim_{z\to z_0}\frac{h(z)-h(z_0)}{z-z_0}=g&#x27;(f(z_0))\,f&#x27;(z_0),\]</div>
+<p>이는 \(f\)가 \(z_0\)에서 continuous이기 때문이다 (\(\because f\in H(\Omega)\)). ∎</p></details>
+<div class="bk ex"><p class="bk-t">Examples 10.4</p><p>(1) 모든 polynomial은 \(\mathbb C\)에서 holomorphic이다.</p>
+<p>(2) \(\dfrac1z\in H(\mathbb C\setminus\{0\})\).</p>
+<p>(3) \(e^z\in H(\mathbb C)\).</p></div>
+<div class="bk def"><p class="bk-t">Definition (entire function)</p><p>\(f\)가 평면 전체에서 holomorphic이면 \(f\)를 <strong>entire</strong>라 한다.</p></div></article><nav class="turn"><span></span><a href="10-02-power-series.html">10.2 Power Series →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../../app.js?v=f8675aa9"></script>
+</body>
+</html>

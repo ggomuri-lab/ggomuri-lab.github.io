@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.4 Integration over Paths · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../../style.css?v=75f5d9a4">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../../index.html">홈</a><a href="../../../notes/index.html">일지</a><a href="../../../changelog.html">로그</a><a href="../../../methods.html">방법론</a><a href="../../../projects/index.html">프로젝트</a><a href="../../../research/index.html">연구</a><a href="../../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">Complex Analysis</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.4 Integration over Paths</h1><nav class="lang" aria-label="언어"><a href="../10-04-line-integral.html">영문으로 보기</a><a href="10-04-line-integral.html" aria-current="page">국문으로 보기</a></nav><details class="side"><summary>Contents</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 Complex Differentiation and Holomorphic Functions</a></li><li><a href="10-02-power-series.html">10.2 Power Series</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 Holomorphic Functions Defined by Integrals</a></li><li><a href="10-04-line-integral.html" aria-current="page">10.4 Integration over Paths</a></li><li><a href="10-05-index.html">10.5 The Index (Winding Number)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 Local Cauchy Theorem: Triangles</a></li><li><a href="10-07-cauchy-convex.html">10.7 Cauchy&#x27;s Theorem in a Convex Set</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy&#x27;s Integral Formula</a></li><li><a href="10-09-series-morera.html">10.9 Power Series Representation and Morera&#x27;s Theorem</a></li><li><a href="10-10-zeros.html">10.10 Zeros and the Identity Theorem</a></li><li><a href="10-11-singularities.html">10.11 Isolated Singularities</a></li><li><a href="10-12-mean-value-parseval.html">10.12 Mean Value Property and Parseval&#x27;s Identity</a></li><li><a href="10-13-maximum-modulus.html">10.13 Maximum Modulus Principle and Liouville&#x27;s Theorem</a></li><li><a href="10-14-uniform-convergence.html">10.14 Uniform Convergence on Compact Sets</a></li><li><a href="10-15-open-mapping.html">10.15 The Open Mapping Theorem</a></li><li><a href="10-16-global-cauchy.html">10.16 The Global Cauchy Theorem</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy and the Deformation Theorem</a></li><li><a href="10-18-residue.html">10.18 Meromorphic Functions and the Residue Theorem</a></li><li><a href="10-19-argument-rouche.html">10.19 The Argument Principle and Rouché&#x27;s Theorem</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 The Cauchy–Riemann Equations</a></li><li><a href="11-02-harmonic.html">11.2 Harmonic Functions</a></li><li><a href="11-03-poisson-kernel.html">11.3 The Poisson Kernel</a></li><li><a href="11-04-poisson-integral.html">11.4 The Poisson Integral</a></li><li><a href="11-05-poisson-representation.html">11.5 Poisson Representation of Harmonic Functions</a></li><li><a href="11-06-harnack.html">11.6 Harnack&#x27;s Inequality and Harnack&#x27;s Theorem</a></li><li><a href="11-07-mean-value-converse.html">11.7 Converse of the Mean Value Property</a></li><li><a href="11-08-schwarz-reflection.html">11.8 The Schwarz Reflection Principle</a></li><li><a href="11-09-arzela-ascoli.html">11.9 The Arzelà–Ascoli Theorem</a></li><li><a href="11-10-boundary-lp.html">11.10 Boundary Behavior of Poisson Integrals (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 Harmonic Hardy Spaces and Poisson Integrals of Measures</a></li><li><a href="11-12-maximal-functions.html">11.12 Nontangential Regions and Maximal Functions</a></li><li><a href="11-13-nontangential-limits.html">11.13 Nontangential Limits</a></li><li><a href="11-14-h-infinity.html">11.14 Boundary Values of H∞ Functions</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 The Schwarz Lemma</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius Transformations and Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 The Phragmén–Lindelöf Method and the Three-Lines Theorem</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 The Riemann Sphere and Singularities at Infinity</a></li><li><a href="13-02-cycles-cauchy.html">13.2 Oriented Intervals and Cauchy&#x27;s Formula for Compact Sets</a></li><li><a href="13-03-runge.html">13.3 Runge&#x27;s Theorem</a></li><li><a href="13-04-simply-connected.html">13.4 Simply Connected Regions</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 Preservation of Angles and Linear Fractional Transformations</a></li><li><a href="14-02-normal-families.html">14.2 Normal Families, Montel and Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 The Riemann Mapping Theorem</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 Infinite Products</a></li><li><a href="15-02-weierstrass.html">15.2 The Weierstrass Factorization Theorem</a></li></ol></details><div class="bk def"><p class="bk-t">Definition 10.8 (line integral)</p><p>continuous function \(\gamma:[\alpha,\beta]\to\mathbb C\)를 <strong>curve</strong>라 한다. \(\gamma^*=\gamma([\alpha,\beta])\)는 \(\gamma\)의 range이다.</p>
+<p>\(\gamma\)가 piecewise \(C^1\) (continuously differentiable)이면 <strong>path</strong>라 한다. 즉 유한 개의 점 \(\alpha=s_0&lt;s_1&lt;\dots&lt;s_n=\beta\)가 있어 각 \(j\)에 대해 \([s_{j-1},s_j]\)로 제한한 \(\gamma\)가 continuous derivative를 갖는다.</p>
+<p>\(\gamma(\alpha)=\gamma(\beta)\)인 path를 <strong>closed path</strong>라 한다.</p>
+<p>path \(\gamma:[\alpha,\beta]\to\mathbb C\)와 \(f\in C(\gamma^*)\)가 주어질 때</p>
+<div class="math">\[\int_\gamma f(z)\,dz=\int_\alpha^\beta f(\gamma(t))\,\gamma&#x27;(t)\,dt\]</div>
+<p>를 \(\gamma\) 위에서 \(f\)의 <strong>line integral</strong>이라 한다.</p></div>
+<h2>기본 성질</h2>
+<div class="bk thm"><p class="bk-t">(1) Parametrization과의 무관성</p><p>\(\phi:[a,b]\to[\alpha,\beta]\)가 one-to-one, onto이고 \(\phi(a)=\alpha\), \(\phi(b)=\beta\)라 하자 (그리고 continuously differentiable). 그러면</p>
+<div class="math">\[\int_{\gamma\circ\phi}f(z)\,dz=\int_\gamma f(z)\,dz .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><div class="math">\[\begin{aligned}
+\int_{\gamma\circ\phi}f(z)\,dz&amp;=\int_a^b f(\gamma\circ\phi(t))\,(\gamma\circ\phi(t))&#x27;\,dt\\
+&amp;=\int_a^b f(\gamma(\phi(t)))\,\gamma&#x27;(\phi(t))\,\phi&#x27;(t)\,dt\qquad(\text{chain rule})\\
+&amp;=\int_\alpha^\beta f(\gamma(k))\,\gamma&#x27;(k)\,dk=\int_\gamma f(z)\,dz\qquad(\phi(t)=k,\ \phi&#x27;(t)\,dt=dk).\quad∎
+\end{aligned}\]</div>
+<p>따라서 reparametrization을 해도 적분값은 변하지 않는다.</p></details>
+<div class="bk thm"><p class="bk-t">(2) Opposite path</p><p>path \(\gamma:[\alpha,\beta]\to\mathbb C\)에 대해 \(-\gamma:[-\beta,-\alpha]\to\mathbb C\)를 \((-\gamma)(t)=\gamma(-t)\)로 정의한다. \(\gamma^*=(-\gamma)^*\)이지만</p>
+<div class="math">\[\int_{-\gamma}f(z)\,dz=-\int_\gamma f(z)\,dz .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><div class="math">\[\begin{aligned}
+\int_{-\gamma}f(z)\,dz &amp;=\int_{-\beta}^{-\alpha}f(\gamma(-t))\,(-1)\,\gamma&#x27;(-t)\,dt \\
+&amp;\overset{-t=k}{=}\int_\beta^\alpha f(\gamma(k))\,\gamma&#x27;(k)\,dk \\
+&amp;=-\int_\alpha^\beta f(\gamma(k))\,\gamma&#x27;(k)\,dk \\
+&amp;=-\int_\gamma f(z)\,dz.\quad∎
+\end{aligned}\]</div></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 마지막 줄은 \(=\int_\gamma f\,dz\)로 적혀 마이너스 부호가 빠졌다.</p></div>
+<div class="bk thm"><p class="bk-t">(3) Estimate</p><div class="math">\[\left|\int_\gamma f(z)\,dz\right|\le\|f\|_{\gamma^*}\int_\alpha^\beta|\gamma&#x27;(t)|\,dt=\|f\|_{\gamma^*}\,\ell(\gamma),\]</div>
+<p>여기서 \(\|f\|_{\gamma^*}=\sup_{\gamma^*}|f|\)이고 \(\ell(\gamma)\)는 path \(\gamma\)의 길이이다.</p></div>
+<h2>10.9 Special cases</h2>
+<div class="bk ex"><p class="bk-t">(a) Positively oriented circle</p><p>\(a\in\mathbb C\), \(r&gt;0\)일 때 path \(\gamma(t)=a+re^{it}\ (0\le t\le2\pi)\)는 중심 \(a\), 반지름 \(r\)인 positively oriented circle이다.</p>
+<div class="math">\[\int_\gamma f(z)\,dz=ri\int_0^{2\pi}f(a+re^{it})\,e^{it}\,dt,\qquad \ell(\gamma)=2\pi r .\]</div></div>
+<div class="bk ex"><p class="bk-t">(b) Oriented interval</p><p>\(a,b\in\mathbb C\)에 대해 path \(\gamma(t)=a+(b-a)t\ (0\le t\le1)\)는 oriented interval \([a,b]\)이다. \(\ell(\gamma)=|b-a|\)이고</p>
+<div class="math">\[\int_{[a,b]}f(z)\,dz=(b-a)\int_0^1f(a+(b-a)t)\,dt .\]</div>
+<p>만약</p>
+<div class="math">\[\gamma_1(t)=\frac{a(\beta-t)+b(t-\alpha)}{\beta-\alpha}\qquad(\alpha\le t\le\beta),\]</div>
+<p>로 두면 equivalent path를 얻으며 이것도 \([a,b]\)로 쓴다. \([a,b]\)의 opposite path는 \([b,a]\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 \(\ell(\gamma)=b-a\)는 \(|b-a|\)이고, \(\gamma_1\)의 분자 \(a(\beta-1)\)은 \(a(\beta-t)\)이다. 그래야 \(\gamma_1(\alpha)=a\), \(\gamma_1(\beta)=b\)가 된다.</p></div>
+<div class="bk ex"><p class="bk-t">(c) Triangle</p><p>\(\{a,b,c\}\subset\mathbb C\) (순서 있음), \(\Delta=\Delta(a,b,c)\)를 꼭짓점이 \(a,b,c\)인 triangle (\(a,b,c\)를 포함하는 가장 작은 convex set)이라 하자. 다음과 같이 정의한다.</p>
+<div class="math">\[\int_{\partial\Delta}f:=\int_{[a,b]}f+\int_{[b,c]}f+\int_{[c,a]}f .\]</div></div></article><nav class="turn"><a href="10-03-cauchy-type-integral.html">← 10.3 Holomorphic Functions Defined by Integrals</a><a href="10-05-index.html">10.5 The Index (Winding Number) →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../../app.js?v=f8675aa9"></script>
+</body>
+</html>

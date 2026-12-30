@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>11.3 The Poisson Kernel · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../../style.css?v=75f5d9a4">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../../index.html">홈</a><a href="../../../notes/index.html">일지</a><a href="../../../changelog.html">로그</a><a href="../../../methods.html">방법론</a><a href="../../../projects/index.html">프로젝트</a><a href="../../../research/index.html">연구</a><a href="../../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">Complex Analysis</a> · Chapter 11. Harmonic Functions</p><article><h1>11.3 The Poisson Kernel</h1><nav class="lang" aria-label="언어"><a href="../11-03-poisson-kernel.html">영문으로 보기</a><a href="11-03-poisson-kernel.html" aria-current="page">국문으로 보기</a></nav><details class="side"><summary>Contents</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 Complex Differentiation and Holomorphic Functions</a></li><li><a href="10-02-power-series.html">10.2 Power Series</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 Holomorphic Functions Defined by Integrals</a></li><li><a href="10-04-line-integral.html">10.4 Integration over Paths</a></li><li><a href="10-05-index.html">10.5 The Index (Winding Number)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 Local Cauchy Theorem: Triangles</a></li><li><a href="10-07-cauchy-convex.html">10.7 Cauchy&#x27;s Theorem in a Convex Set</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy&#x27;s Integral Formula</a></li><li><a href="10-09-series-morera.html">10.9 Power Series Representation and Morera&#x27;s Theorem</a></li><li><a href="10-10-zeros.html">10.10 Zeros and the Identity Theorem</a></li><li><a href="10-11-singularities.html">10.11 Isolated Singularities</a></li><li><a href="10-12-mean-value-parseval.html">10.12 Mean Value Property and Parseval&#x27;s Identity</a></li><li><a href="10-13-maximum-modulus.html">10.13 Maximum Modulus Principle and Liouville&#x27;s Theorem</a></li><li><a href="10-14-uniform-convergence.html">10.14 Uniform Convergence on Compact Sets</a></li><li><a href="10-15-open-mapping.html">10.15 The Open Mapping Theorem</a></li><li><a href="10-16-global-cauchy.html">10.16 The Global Cauchy Theorem</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy and the Deformation Theorem</a></li><li><a href="10-18-residue.html">10.18 Meromorphic Functions and the Residue Theorem</a></li><li><a href="10-19-argument-rouche.html">10.19 The Argument Principle and Rouché&#x27;s Theorem</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 The Cauchy–Riemann Equations</a></li><li><a href="11-02-harmonic.html">11.2 Harmonic Functions</a></li><li><a href="11-03-poisson-kernel.html" aria-current="page">11.3 The Poisson Kernel</a></li><li><a href="11-04-poisson-integral.html">11.4 The Poisson Integral</a></li><li><a href="11-05-poisson-representation.html">11.5 Poisson Representation of Harmonic Functions</a></li><li><a href="11-06-harnack.html">11.6 Harnack&#x27;s Inequality and Harnack&#x27;s Theorem</a></li><li><a href="11-07-mean-value-converse.html">11.7 Converse of the Mean Value Property</a></li><li><a href="11-08-schwarz-reflection.html">11.8 The Schwarz Reflection Principle</a></li><li><a href="11-09-arzela-ascoli.html">11.9 The Arzelà–Ascoli Theorem</a></li><li><a href="11-10-boundary-lp.html">11.10 Boundary Behavior of Poisson Integrals (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 Harmonic Hardy Spaces and Poisson Integrals of Measures</a></li><li><a href="11-12-maximal-functions.html">11.12 Nontangential Regions and Maximal Functions</a></li><li><a href="11-13-nontangential-limits.html">11.13 Nontangential Limits</a></li><li><a href="11-14-h-infinity.html">11.14 Boundary Values of H∞ Functions</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 The Schwarz Lemma</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius Transformations and Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 The Phragmén–Lindelöf Method and the Three-Lines Theorem</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 The Riemann Sphere and Singularities at Infinity</a></li><li><a href="13-02-cycles-cauchy.html">13.2 Oriented Intervals and Cauchy&#x27;s Formula for Compact Sets</a></li><li><a href="13-03-runge.html">13.3 Runge&#x27;s Theorem</a></li><li><a href="13-04-simply-connected.html">13.4 Simply Connected Regions</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 Preservation of Angles and Linear Fractional Transformations</a></li><li><a href="14-02-normal-families.html">14.2 Normal Families, Montel and Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 The Riemann Mapping Theorem</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 Infinite Products</a></li><li><a href="15-02-weierstrass.html">15.2 The Weierstrass Factorization Theorem</a></li></ol></details><p>\(\mathbb D\)를 open unit disc, \(f\in H(\bar{\mathbb D})\) (닫힌 원판의 근방에서 holo)라 하자. CIF에 의해 모든 \(z\in\mathbb D\)에서</p>
+<div class="math">\[f(z)=\frac{1}{2\pi i}\oint_{|\zeta|=1}\frac{f(\zeta)}{\zeta-z}\,d\zeta
+=\frac{1}{2\pi i}\int_{-\pi}^{\pi}\frac{f(e^{i\theta})}{e^{i\theta}-z}\,ie^{i\theta}\,d\theta
+=\frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{f(e^{i\theta})}{1-ze^{-i\theta}}\,d\theta .\]</div>
+<p>\(\dfrac{1}{1-ze^{-i\theta}}\)를 <strong>Cauchy kernel</strong>이라 한다.</p>
+<details class="bk proof"><summary class="bk-t">Poisson 핵의 유도</summary><p>\(z\in\mathbb D\)를 고정하고 다음을 생각하자.</p>
+<div class="math">\[g(w)=f(w)\,\frac{1-|z|^2}{1-\bar z w}\in H(\bar{\mathbb D})\qquad(1-\bar zw\ne0\ \ \forall w\in\bar{\mathbb D}).\]</div>
+<p>위의 공식에 의해</p>
+<div class="math">\[g(z)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{g(e^{i\theta})}{1-ze^{-i\theta}}\,d\theta,\]</div>
+<p>이고 \(g(z)=f(z)\)이다. 또한 \(\overline{1-ze^{-i\theta}}=1-\bar ze^{i\theta}\)이므로</p>
+<div class="math">\[\frac{g(e^{i\theta})}{1-ze^{-i\theta}}=\frac{f(e^{i\theta})(1-|z|^2)}{(1-ze^{-i\theta})(1-\bar ze^{i\theta})}=f(e^{i\theta})\,\frac{1-|z|^2}{|1-ze^{-i\theta}|^2}.\]</div>
+<p>따라서 모든 \(z\in\mathbb D\)에서 (<strong>Poisson integral formula</strong>)</p>
+<div class="math">\[f(z)=\int_{-\pi}^{\pi}f(e^{i\theta})\,\frac{1-|z|^2}{|1-ze^{-i\theta}|^2}\,\frac{d\theta}{2\pi}.\]</div></details>
+<div class="bk def"><p class="bk-t">Notation (Poisson kernel)</p><div class="math">\[P(z,e^{i\theta})=\frac{1-|z|^2}{|1-ze^{-i\theta}|^2}.\]</div></div>
+<div class="bk thm"><p class="bk-t">Theorem</p><p>\(f\in H(\mathbb D)\cap C(\bar{\mathbb D})\)이면 모든 \(z\in\mathbb D\)에서</p>
+<div class="math">\[f(z)=\int_{-\pi}^{\pi}f(e^{i\theta})\,P(z,e^{i\theta})\,\frac{d\theta}{2\pi}.\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>\(0&lt;r&lt;1\)에 대해 \(f_r(z)=f(rz)\)라 하자. 그러면 \(f_r\in H(\bar{\mathbb D})\)이므로 Poisson integral formula에 의해</p>
+<div class="math">\[f(rz)=\int_{-\pi}^{\pi}f(re^{i\theta})\,P(z,e^{i\theta})\,\frac{d\theta}{2\pi}.\]</div>
+<p>\(r\uparrow1\)이면 continuity에 의해 \(f(rz)\to f(z)\)이다. 피적분함수는 \(\sup_{\bar{\mathbb D}}|f|\cdot P(z,e^{i\theta})\)로 dominate되며 이는 integrable이다 (\(\because\) \(f\)는 compact set \(\bar{\mathbb D}\)에서 continuous). LDCT에 의해</p>
+<div class="math">\[\lim_{r\uparrow1}\int_{-\pi}^{\pi}f(re^{i\theta})P\,\frac{d\theta}{2\pi}=\int_{-\pi}^{\pi}f(e^{i\theta})P\,\frac{d\theta}{2\pi}.\quad∎\]</div></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 지배함수는 \(\sup_{|z|=r}|f|\)로 적혀 있다. LDCT에는 \(r\)와 무관한 지배함수가 필요하므로 \(\sup_{\bar{\mathbb D}}|f|\)를 쓴다.</p></div>
+<div class="bk thm"><p class="bk-t">Properties of the Poisson kernel</p><p>(1) \(P(z,e^{it})=\dfrac{1-|z|^2}{|e^{it}-z|^2}=\operatorname{Re}\Big[\dfrac{e^{it}+z}{e^{it}-z}\Big]\). \(z=re^{i\theta}\)로 쓰면</p>
+<div class="math">\[P(re^{i\theta},e^{it})=\frac{1-r^2}{1-2r\cos(\theta-t)+r^2}=P_r(\theta-t),\qquad P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}.\]</div>
+<p>(2) \(0\le r&lt;1,\ t\in\mathbb R\)에 대해</p>
+<div class="math">\[P_r(t)=\sum_{n=-\infty}^{\infty}r^{|n|}e^{int}=1+2\sum_{n=1}^{\infty}r^n\cos nt .\]</div>
+<p>(3) \(\displaystyle\int_{-\pi}^{\pi}P_r(t)\,\frac{dt}{2\pi}=1\).</p>
+<p>(4) \(P_r(t)=P_r(-t)\) (\(\cos\)은 even)이고, \(r\in[0,1)\)에서 \(P_r(t)&gt;0\)이다.</p>
+<p>(5) 고정한 \(r\in[0,1)\)에 대해 \(P_r(t)\)는 \([0,\pi]\)에서 \(t\)의 decreasing function이다 (\(\cos t\)가 감소하므로 분모가 커진다).</p>
+<p>(6) 모든 \(t\in(0,\pi]\)에서 \(\lim_{r\to1}P_r(t)=0\).</p></div>
+<details class="bk proof"><summary class="bk-t">(3)</summary><div class="math">\[\int_{-\pi}^{\pi}P_r(t)\,\frac{dt}{2\pi}=1+2\sum_{n=1}^{\infty}r^n\int_{-\pi}^{\pi}\cos nt\,\frac{dt}{2\pi}=1+2\sum_{n=1}^{\infty}r^n\Big[\frac{\sin nt}{n}\Big]_{-\pi}^{\pi}\frac{1}{2\pi}=1 .\]</div>
+<p>\(\big|\sum r^n\cos nt\big|\le\sum r^n=\dfrac{r}{1-r}&lt;\infty\) (geometric series)이므로 LDCT에 의해 항별적분이 정당하다. ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>(6)은 노트에 \(t\in[0,\pi]\)로 적혀 있다. \(t=0\)에서는 \(P_r(0)=\dfrac{1+r}{1-r}\to\infty\)이므로 \(t\ne0\)이어야 한다.</p></div>
+<div class="bk note"><p class="bk-t">그래프로 보면</p><p>\(P_r(0)=\dfrac{1+r}{1-r}\), \(P_r(\pi)=\dfrac{1-r}{1+r}\). \(r\to1\)로 갈수록 분포가 \(0\) 주위로 몰린다. 하지만 넓이(\(dt/2\pi\) 적분)는 \(1\)로 같다.</p></div>
+<div class="bk note"><p class="bk-t">Remark: convolution</p><div class="math">\[f(re^{i\theta})=\int_{-\pi}^{\pi}f(e^{it})\,P_r(\theta-t)\,\frac{dt}{2\pi}\]</div>
+<p>는 <strong>convolution</strong>이다 (group 위에 measure가 정의되면 convolution을 할 수 있다).</p></div></article><nav class="turn"><a href="11-02-harmonic.html">← 11.2 Harmonic Functions</a><a href="11-04-poisson-integral.html">11.4 The Poisson Integral →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../../app.js?v=f8675aa9"></script>
+</body>
+</html>
