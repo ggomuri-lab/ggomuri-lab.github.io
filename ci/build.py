@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import editor  # noqa: E402
 import pf  # noqa: E402  (the small one next to this file)
 import site_build  # noqa: E402
 
@@ -62,7 +63,7 @@ def manage_page(source: Path, preview: bool) -> str:
 <title>블로그 관리</title><link rel="stylesheet" href="style.css"><script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script></head>
 <body><header><a class="brand" href="index.html">← 블로그</a></header><main>
 <h1>블로그 관리</h1><p class="meta">GitHub에 로그인한 저장소 소유자만 저장할 수 있습니다. 저장은 미리보기(preview)에 쌓이고, 게시를 눌러야 공개됩니다.</p>
-<h2>1. 고치기</h2><ul><li><a id="daily" href="#">새 일지 쓰기</a></li><li><a id="log" href="#">새 로그 쓰기</a></li>
+<h2>1. 고치기</h2><p><a href="{'../edit.html' if preview else 'edit.html'}"><b>블로그 안에서 바로 고치기</b></a></p><ul><li><a id="daily" href="#">새 일지 쓰기</a></li><li><a id="log" href="#">새 로그 쓰기</a></li>
 <li><a href="{GITHUB}/edit/preview/content/system.json">제목·소개·메뉴·첫 화면·관계도·레이어</a></li>
 <li><a href="{GITHUB}/edit/preview/content/catalog.json">프로젝트 상태·설명·시작일</a></li></ul>
 <h3>프로젝트 문서</h3><ul>{docs}</ul>
@@ -92,6 +93,8 @@ def build(source: Path, out: Path, preview: bool) -> int:
         root = "../" * rel.count("/")
         label, address = source_of(rel, source)
         text = page.read_text(encoding="utf-8")
+        if address.startswith(f"{GITHUB}/edit/preview/"):  # a file: open it in the blog's own editor
+            address = f"{root}edit.html?file={quote(address.removeprefix(f'{GITHUB}/edit/preview/'))}"
         text = text.replace("</footer>", f' · <a href="{address}">{label}</a> · <a href="{root}manage.html">관리</a></footer>', 1)
         if preview:
             banner = (f'<p style="background:#b4452f;color:#fff;text-align:center;margin:0;padding:6px">미리보기 — 아직 게시 전입니다. '
@@ -99,6 +102,8 @@ def build(source: Path, out: Path, preview: bool) -> int:
             text = text.replace("<body>", "<body>\n" + banner, 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
         page.write_text(text, encoding="utf-8")
     (out / "manage.html").write_text(manage_page(source, preview), encoding="utf-8")
+    if not preview:  # one editor, on the published site; it always writes to the preview branch
+        (out / "edit.html").write_text(editor.page(REPO, site_build.NAV), encoding="utf-8")
     if preview:  # looking at a preview does not count as a visit
         app = out / "app.js"
         app.write_bytes(app.read_bytes().replace(b"abacus.jasoncameron.dev", b"counter.invalid"))

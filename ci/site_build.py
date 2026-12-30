@@ -260,6 +260,12 @@ def layer_map(system: dict, root: str) -> str:
 NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("courses/index.html", "전공"))
 
 
+def ordered_nav(settings: dict) -> list:
+    """Tabs in the order set in settings.menu_order; tabs it does not name keep their place after them."""
+    order = settings.get("menu_order", [])
+    return sorted(NAV, key=lambda item: order.index(item[0]) if item[0] in order else len(order))
+
+
 def asset(name: str) -> str:
     """Changes with the file, so a phone does not keep showing yesterday's script and style."""
     return hashlib.sha256((pf.WS / "web" / name).read_bytes()).hexdigest()[:8]
@@ -271,7 +277,7 @@ def page(path: str, title: str, body: str, section: str, system: dict, repositor
     shown = settings.get("menu", {})
     theme = settings.get("theme", "auto")
     fallback = '(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")' if theme not in ("dark", "light") else f'"{theme}"'
-    nav = "".join(f'<a href="{root}{href}"' + (' aria-current="page"' if label == section else "") + f">{label}</a>" for href, label in NAV if shown.get(href, True))
+    nav = "".join(f'<a href="{root}{href}"' + (' aria-current="page"' if label == section else "") + f">{label}</a>" for href, label in ordered_nav(settings) if shown.get(href, True))
     source = f' · <a href="{repository}">GitHub</a>' if repository else ""
     typeset = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>\n' if r"\[" in body or r"\(" in body else ""
     full = system["title"] if path == "index.html" else f"{title} · {system['title']}"
@@ -419,7 +425,9 @@ def build() -> dict:
             "layers": lambda: f'<h2>레이어</h2>{layer_map(system, "")}',
             "projects": lambda: f'<h2>프로젝트</h2>{project_rows("")}',
             "log": lambda: f'<h2>로그</h2>{log_box(timeline[:40], "", names)}'}
-    wanted = system.get("settings", {}).get("home") or list(home)
+    for key, block in system.get("settings", {}).get("blocks", {}).items():  # sections written in the online editor
+        home["block:" + key] = lambda block=block: f'<h2>{esc(block.get("title", ""))}</h2>{markdown(block.get("text", ""))}'
+    wanted = system.get("settings", {}).get("home", list(home))  # an empty list means an empty home page
     write("index.html", system["title"], f'<p class="lead">{esc(system["tagline"])}</p>' + "".join(home[k]() for k in wanted if k in home), "홈")
     write("projects/index.html", "Projects", f'<h1>프로젝트</h1><input type="search" data-filter placeholder="검색: 방법, 기술, 프로젝트" aria-label="프로젝트 검색">{project_rows("../")}', "프로젝트")
 
