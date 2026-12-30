@@ -1,0 +1,51 @@
+name: pages
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main }
+      - uses: actions/checkout@v4
+        with: { ref: preview, path: preview, fetch-depth: 0 }
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      # what was published also becomes the starting point of the next preview
+      - name: keep preview up to date
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        working-directory: preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main && git push origin HEAD:preview
+      - name: build the published site
+        env:
+          EXCLUDED_NAMES: ${{ secrets.EXCLUDED_NAMES }}
+        run: python main/ci/build.py main site
+      - name: build the preview
+        env:
+          EXCLUDED_NAMES: ${{ secrets.EXCLUDED_NAMES }}
+        run: |
+          if [ -d preview/content ]; then
+            python main/ci/build.py preview site/preview --preview || { mkdir -p site/preview; echo '<meta charset="utf-8"><p>미리보기를 만들지 못했습니다. 저장소의 Actions 기록에서 원인을 확인하세요.</p>' > site/preview/index.html; }
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

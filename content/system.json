@@ -1,0 +1,460 @@
+{
+ "title": "꼬물이 기록창고",
+ "tagline": "금융 데이터 수집·분석 작업 일지",
+ "areas": [
+  "금융 데이터 엔지니어링",
+  "뉴스·공시 이벤트 분석",
+  "자산배분·퀀트 모델",
+  "위험 모니터링"
+ ],
+ "layers": [
+  [
+   "sources",
+   "Data Sources"
+  ],
+  [
+   "data",
+   "Data Engineering"
+  ],
+  [
+   "research",
+   "Research & Modeling"
+  ],
+  [
+   "apps",
+   "Applications"
+  ],
+  [
+   "infra",
+   "Infrastructure"
+  ]
+ ],
+ "projects": [
+  [
+   "financial_data",
+   "financial_data"
+  ],
+  [
+   "market_data",
+   "market_data"
+  ],
+  [
+   "news_intelligence",
+   "news_intelligence"
+  ],
+  [
+   "roundtable",
+   "RoundTable"
+  ],
+  [
+   "etf_estimator",
+   "ETFWeightEstimator"
+  ],
+  [
+   "shared",
+   "Shared"
+  ]
+ ],
+ "modules": [
+  [
+   "financial_data",
+   "sources",
+   "Yahoo Finance",
+   "src/financial_data/providers/yfinance_provider.py"
+  ],
+  [
+   "financial_data",
+   "sources",
+   "KRX (pykrx)",
+   "src/financial_data/providers/pykrx_provider.py"
+  ],
+  [
+   "financial_data",
+   "sources",
+   "SEC EDGAR",
+   "src/financial_data/providers/sec_provider.py"
+  ],
+  [
+   "financial_data",
+   "sources",
+   "BLS·미 재무부",
+   "src/financial_data/providers/treasury_provider.py"
+  ],
+  [
+   "financial_data",
+   "data",
+   "시장별 가격 수집기",
+   "src/financial_data/collectors/us_equity.py"
+  ],
+  [
+   "financial_data",
+   "data",
+   "US 종가 품질 복구",
+   "src/financial_data/collectors/us_close_quality.py"
+  ],
+  [
+   "financial_data",
+   "data",
+   "SEC 매출 시점 저장",
+   "src/financial_data/sec_revenue.py"
+  ],
+  [
+   "financial_data",
+   "data",
+   "거래 캘린더",
+   "src/financial_data/market_calendar.py"
+  ],
+  [
+   "financial_data",
+   "data",
+   "품질 검사",
+   "src/financial_data/validation/quality.py"
+  ],
+  [
+   "financial_data",
+   "research",
+   "수익률·유동성 계산",
+   "src/financial_data/analytics/returns.py"
+  ],
+  [
+   "financial_data",
+   "apps",
+   "Streamlit 조회",
+   "dashboard/app.py"
+  ],
+  [
+   "financial_data",
+   "infra",
+   "DB 백업",
+   "src/financial_data/backup.py"
+  ],
+  [
+   "market_data",
+   "sources",
+   "지표 18종",
+   "src/market_data/instruments.py"
+  ],
+  [
+   "market_data",
+   "data",
+   "수집 파이프라인",
+   "src/market_data/pipeline.py"
+  ],
+  [
+   "market_data",
+   "apps",
+   "브리핑 입력 생성",
+   "src/market_data/briefing.py"
+  ],
+  [
+   "market_data",
+   "infra",
+   "Drive 동기화",
+   "src/market_data/gdrive_sync.py"
+  ],
+  [
+   "news_intelligence",
+   "sources",
+   "RSS·공식 API",
+   "newsapp/adapters.py"
+  ],
+  [
+   "news_intelligence",
+   "sources",
+   "SEC 8-K",
+   "newsapp/sec_market.py"
+  ],
+  [
+   "news_intelligence",
+   "sources",
+   "GDELT",
+   "newsapp/gdelt.py"
+  ],
+  [
+   "news_intelligence",
+   "data",
+   "증분 수집",
+   "newsapp/collect.py"
+  ],
+  [
+   "news_intelligence",
+   "data",
+   "중복·사건 통합",
+   "newsapp/dedup.py"
+  ],
+  [
+   "news_intelligence",
+   "data",
+   "로컬 번역과 검증",
+   "newsapp/translate/quality.py"
+  ],
+  [
+   "news_intelligence",
+   "research",
+   "기업 영향 판정",
+   "newsapp/impact.py"
+  ],
+  [
+   "news_intelligence",
+   "research",
+   "위험 사건 분리",
+   "newsapp/risk.py"
+  ],
+  [
+   "news_intelligence",
+   "research",
+   "기업 선별",
+   "newsapp/screening.py"
+  ],
+  [
+   "news_intelligence",
+   "research",
+   "선정 후 성과 기록",
+   "newsapp/performance.py"
+  ],
+  [
+   "news_intelligence",
+   "apps",
+   "브리핑·알림",
+   "newsapp/briefing.py"
+  ],
+  [
+   "news_intelligence",
+   "apps",
+   "모바일 화면·API",
+   "newsapp/server.py"
+  ],
+  [
+   "news_intelligence",
+   "infra",
+   "운영 DB 보호",
+   "newsapp/guard.py"
+  ],
+  [
+   "roundtable",
+   "research",
+   "산업·기술 관계 리서치",
+   "roundtable/intel/service.py"
+  ],
+  [
+   "roundtable",
+   "research",
+   "포트폴리오 계산",
+   "roundtable/portfolio_engine.py"
+  ],
+  [
+   "roundtable",
+   "research",
+   "포트폴리오 최적화",
+   "roundtable/portfolio_optimizer.py"
+  ],
+  [
+   "roundtable",
+   "apps",
+   "웹 상황판",
+   "roundtable/dashboard.py"
+  ],
+  [
+   "roundtable",
+   "apps",
+   "Telegram 봇",
+   "roundtable/telegram_bot.py"
+  ],
+  [
+   "roundtable",
+   "infra",
+   "작업 감시",
+   "roundtable/job_watch.py"
+  ],
+  [
+   "roundtable",
+   "infra",
+   "요구사항 원장",
+   "roundtable/ledger.py"
+  ],
+  [
+   "roundtable",
+   "infra",
+   "시스템 Ontology",
+   "roundtable/ontology.py"
+  ],
+  [
+   "etf_estimator",
+   "data",
+   "원천 DB 읽기 전용 접근",
+   "src/etf_estimator/sources/local_sqlite.py"
+  ],
+  [
+   "etf_estimator",
+   "research",
+   "수익률 정렬",
+   "src/etf_estimator/models/returns.py"
+  ],
+  [
+   "etf_estimator",
+   "research",
+   "제약 최적화",
+   "src/etf_estimator/models/solver.py"
+  ],
+  [
+   "etf_estimator",
+   "research",
+   "롤링 추정",
+   "src/etf_estimator/models/rolling.py"
+  ],
+  [
+   "etf_estimator",
+   "apps",
+   "Streamlit·XLSX",
+   "src/etf_estimator/services/export.py"
+  ],
+  [
+   "shared",
+   "infra",
+   "작업 대기열·잠금",
+   "resource_coordinator/coordinator.py"
+  ]
+ ],
+ "flow_nodes": [
+  [
+   "s_price",
+   "가격·재무",
+   "Yahoo · pykrx · SEC",
+   0,
+   20,
+   null
+  ],
+  [
+   "s_macro",
+   "거시·금리",
+   "BLS · 미 재무부",
+   0,
+   100,
+   null
+  ],
+  [
+   "s_index",
+   "시장 지표",
+   "Yahoo",
+   0,
+   210,
+   null
+  ],
+  [
+   "s_news",
+   "뉴스·공시",
+   "RSS · SEC · GDELT",
+   0,
+   330,
+   null
+  ],
+  [
+   "financial_data",
+   "financial_data",
+   "가격·재무 DB",
+   1,
+   60,
+   "financial_data"
+  ],
+  [
+   "market_data",
+   "market_data",
+   "지표 DB",
+   1,
+   210,
+   "market_data"
+  ],
+  [
+   "news_intelligence",
+   "news",
+   "기사·사건 DB",
+   1,
+   330,
+   "news_intelligence"
+  ],
+  [
+   "etf_estimator",
+   "ETF estimator",
+   "편입비중 추정",
+   2,
+   94,
+   "etf_estimator"
+  ],
+  [
+   "roundtable",
+   "RoundTable",
+   "상황판·봇·리서치",
+   2,
+   270,
+   "roundtable"
+  ]
+ ],
+ "flows": [
+  [
+   "s_price",
+   "financial_data",
+   "data",
+   "가격·공시"
+  ],
+  [
+   "s_macro",
+   "financial_data",
+   "data",
+   "거시 지표"
+  ],
+  [
+   "s_index",
+   "market_data",
+   "data",
+   "지표 18종"
+  ],
+  [
+   "s_news",
+   "news_intelligence",
+   "data",
+   "기사·8-K"
+  ],
+  [
+   "financial_data",
+   "etf_estimator",
+   "data",
+   "가격(읽기 전용)"
+  ],
+  [
+   "market_data",
+   "etf_estimator",
+   "data",
+   "지표(읽기 전용)"
+  ],
+  [
+   "financial_data",
+   "roundtable",
+   "data",
+   "가격·재무(읽기 전용)"
+  ],
+  [
+   "news_intelligence",
+   "roundtable",
+   "data",
+   "사건(읽기 전용)"
+  ],
+  [
+   "roundtable",
+   "news_intelligence",
+   "data",
+   "보유·관심 목록(읽기 전용)"
+  ],
+  [
+   "financial_data",
+   "news_intelligence",
+   "data",
+   "종목 마스터(읽기 전용)"
+  ],
+  [
+   "market_data",
+   "news_intelligence",
+   "concept",
+   "우주·드론 주제만 관련, 데이터 의존 없음"
+  ]
+ ]
+}
