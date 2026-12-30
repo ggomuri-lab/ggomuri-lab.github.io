@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.17 Homotopy와 변형 정리 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.17 Homotopy와 변형 정리</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html" aria-current="page">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk note"><p class="bk-t">보충: homotopy의 정의</p><p>\(\Omega\) 안의 두 닫힌 경로 \(\gamma_1,\gamma_2:[0,1]\to\Omega\)가 <strong>homotopic</strong> (\(\gamma_1\sim\gamma_2\))이라는 것은 연속함수 \(H:[0,1]\times[0,1]\to\Omega\)가 있어서</p>
+<div class="math">\[H(s,0)=\gamma_1(s),\qquad H(s,1)=\gamma_2(s),\qquad H(0,t)=H(1,t)\]</div>
+<p>를 만족한다는 뜻이다. (필기에는 정의가 따로 없고 아래 증명에서 이 세 조건을 쓴다.)</p></div>
+<div class="bk thm"><p class="bk-t">Lemma 10.39</p><p>Let \(\gamma_1,\gamma_2\) be closed paths (on \([0,1]\)) and \(\alpha\in\mathbb C\). If</p>
+<div class="math">\[|\gamma_2(s)-\gamma_1(s)|&lt;|\alpha-\gamma_1(s)|\qquad\forall s\in[0,1],\]</div>
+<p>then \(\operatorname{Ind}_{\gamma_1}(\alpha)=\operatorname{Ind}_{\gamma_2}(\alpha)\).</p></div>
+<div class="bk note"><p class="bk-t">그림으로 보면</p><p>\(\alpha\)는 나무, \(\gamma_1\)은 사람, \(\gamma_2\)는 강아지다. 사람과 나무 사이의 거리가 사람과 강아지 사이의 거리보다 (strictly) 크면, 사람이 한 바퀴 돌 때 강아지도 나무에 부딪히거나 꼬이지 않고 같은 횟수를 돈다.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(\gamma=\dfrac{\gamma_2-\alpha}{\gamma_1-\alpha}\). Then</p>
+<div class="math">\[\frac{\gamma&#x27;}{\gamma}=\frac{\gamma_2&#x27;(\gamma_1-\alpha)-\gamma_1&#x27;(\gamma_2-\alpha)}{(\gamma_1-\alpha)(\gamma_2-\alpha)}=\frac{\gamma_2&#x27;}{\gamma_2-\alpha}-\frac{\gamma_1&#x27;}{\gamma_1-\alpha},\]</div>
+<p>and</p>
+<div class="math">\[|\gamma-1|=\Big|\frac{\gamma_2-\gamma_1}{\gamma_1-\alpha}\Big|&lt;\frac{|\gamma_1-\alpha|}{|\gamma_1-\alpha|}=1 .\]</div>
+<p>So \(\gamma^*\subset D(1;1)\), and \(1/z\) is holomorphic there. By Cauchy&#x27;s theorem,</p>
+<div class="math">\[2\pi i\,\operatorname{Ind}_\gamma(0)=\int_\gamma\frac{dz}{z}=\int_0^1\frac{\gamma&#x27;}{\gamma}\,ds=0 .\]</div>
+<p>Therefore</p>
+<div class="math">\[\operatorname{Ind}_{\gamma_2}(\alpha)-\operatorname{Ind}_{\gamma_1}(\alpha)=\frac{1}{2\pi i}\int_0^1\Big(\frac{\gamma_2&#x27;}{\gamma_2-\alpha}-\frac{\gamma_1&#x27;}{\gamma_1-\alpha}\Big)ds=\frac{1}{2\pi i}\int_0^1\frac{\gamma&#x27;}{\gamma}\,ds=0.\quad∎\]</div></details>
+<div class="bk thm"><p class="bk-t">Theorem 10.40 (deformation theorem)</p><p>Let \(\gamma_1,\gamma_2\) be closed paths in \(\Omega\) with \(\gamma_1\sim\gamma_2\) (homotopic in \(\Omega\)). Then \(\operatorname{Ind}_{\gamma_1}=\operatorname{Ind}_{\gamma_2}\) on \(\Omega^c\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(H:[0,1]\times[0,1]\to\Omega\) be a homotopy between \(\gamma_1\) and \(\gamma_2\), and \(\alpha\in\Omega^c\). Since \(H([0,1]^2)\) is a compact subset of \(\Omega\), there is \(\varepsilon&gt;0\) with</p>
+<div class="math">\[|H(s,t)-\alpha|&gt;2\varepsilon\qquad\forall s,t\in[0,1].\]</div>
+<p>\(H\) is uniformly continuous (\([0,1]^2\) compact), so there is \(n\) such that</p>
+<div class="math">\[|s-s&#x27;|+|t-t&#x27;|\le\tfrac1n\;\Longrightarrow\;|H(s,t)-H(s&#x27;,t&#x27;)|&lt;\tfrac{\varepsilon}{3}.\]</div>
+<p>For \(k=0,1,\dots,n\) let \(\delta_k\) be the closed polygon (경로를 \(n\)개로 나누고 나눈 점을 직선으로 잇는다)</p>
+<div class="math">\[\delta_k(s)=H\Big(\frac in,\frac kn\Big)(ns+1-i)+H\Big(\frac{i-1}n,\frac kn\Big)(i-ns),\qquad\frac{i-1}{n}\le s\le\frac in,\ i=1,\dots,n .\]</div>
+<p>Then \(|\delta_k(s)-H(s,k/n)|&lt;\varepsilon\), so \(|\delta_k(s)-\alpha|&gt;2\varepsilon-\varepsilon=\varepsilon\). Also, comparing the vertices at levels \((k-1)/n\) and \(k/n\),</p>
+<div class="math">\[|\delta_{k-1}(s)-\delta_k(s)|&lt;\tfrac{\varepsilon}{3}&lt;\varepsilon&lt;|\delta_k(s)-\alpha| .\]</div>
+<p>By Lemma 10.39, \(\operatorname{Ind}_{\delta_{k-1}}(\alpha)=\operatorname{Ind}_{\delta_k}(\alpha)\) for \(k=1,\dots,n\), hence \(\operatorname{Ind}_{\delta_0}(\alpha)=\operatorname{Ind}_{\delta_n}(\alpha)\). Finally</p>
+<div class="math">\[|\delta_0-\gamma_1|=|\delta_0-H(\cdot,0)|&lt;\varepsilon&lt;|\alpha-\gamma_1|,\qquad|\delta_n-\gamma_2|=|\delta_n-H(\cdot,1)|&lt;\varepsilon&lt;|\alpha-\gamma_2|,\]</div>
+<p>so again by 10.39, \(\operatorname{Ind}_{\delta_0}(\alpha)=\operatorname{Ind}_{\gamma_1}(\alpha)\) and \(\operatorname{Ind}_{\delta_n}(\alpha)=\operatorname{Ind}_{\gamma_2}(\alpha)\). Therefore \(\operatorname{Ind}_{\gamma_1}(\alpha)=\operatorname{Ind}_{\gamma_2}(\alpha)\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(\delta_{k-1}\)과 \(\delta_k\)를 비교하는 자리에서 \(|\frac in-\frac{i-1}n|+|\frac kn-\frac kn|=\frac1n\)로 적었다. 비교해야 하는 것은 \(t\) 방향의 두 층 \((k-1)/n,\ k/n\)이다.</p></div></article><nav class="turn"><a href="10-16-global-cauchy.html">← 10.16 전역 Cauchy 정리</a><a href="10-18-residue.html">10.18 유리형함수와 유수 정리 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

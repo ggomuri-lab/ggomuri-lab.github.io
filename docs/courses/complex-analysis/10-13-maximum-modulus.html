@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.13 최대절댓값 원리와 Liouville · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.13 최대절댓값 원리와 Liouville</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html" aria-current="page">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk thm"><p class="bk-t">Theorem 10.24 (maximum modulus theorem)</p><p>Let \(\Omega\) be a region and \(f\in H(\Omega)\). If \(|f|\) has a maximum (in \(\Omega\)), then \(f\) is constant on \(\Omega\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Suppose \(|f|\) has a local maximum at \(z_0\in\Omega\). For all small \(r&gt;0\) (by MVP),</p>
+<div class="math">\[f(z_0)=\frac{1}{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\,d\theta,\]</div>
+<p>and \(|f(z_0)|^2\ge|f(z_0+re^{i\theta})|^2\). Using Parseval&#x27;s identity,</p>
+<div class="math">\[|f(z_0)|^2\ge\frac{1}{2\pi}\int_0^{2\pi}|f(z_0+re^{i\theta})|^2d\theta
+=\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(z_0)}{n!}\right|^2r^{2n}
+=|f(z_0)|^2+\sum_{n=1}^{\infty}\left|\frac{f^{(n)}(z_0)}{n!}\right|^2r^{2n}.\]</div>
+<p>Therefore \(f^{(n)}(z_0)=0\) for \(n=1,2,3,\dots\), so \(f=f(z_0)\) in \(D(z_0;r)\), and by the identity theorem \(f\equiv f(z_0)\). ∎</p></details>
+<div class="bk thm"><p class="bk-t">Corollary</p><p>If \(|f|\) is constant on a region \(\Omega\) (\(f\in H(\Omega)\)), then \(f\) is constant on \(\Omega\).</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.23 (Liouville)</p><p>Every bounded entire function is constant.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Suppose \(|f|\le M\) on \(\mathbb C\). For any \(r&gt;0\), with \(a=0\), Parseval&#x27;s identity gives</p>
+<div class="math">\[M^2\ge\frac{1}{2\pi}\int_0^{2\pi}|f(re^{i\theta})|^2d\theta=\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(0)}{n!}\right|^2r^{2n}.\]</div>
+<p>As \(r\to\infty\) the right side stays bounded, so \(f^{(n)}(0)=0\) for all \(n\ge1\). Hence \(f(z)=f(0)\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 &quot;\(M^2\ge|f(0)|^2=\frac{1}{2\pi}\int|f|^2\) (by MVP)&quot;로 적었다. 평균값 성질은 \(f\) 자체에 대한 등식이고 \(|f(0)|^2\)에는 부등식 \(\le\)만 성립한다. 필요한 것은 \(M^2\ge\frac1{2\pi}\int|f|^2\)이다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.25 (fundamental theorem of algebra)</p><p>Every complex polynomial of degree \(n\) has exactly \(n\) zeros, counting multiplicity.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(P(z)=a_nz^n+a_{n-1}z^{n-1}+\dots+a_0\) with \(a_n\ne0\), \(n\ge1\). Then</p>
+<div class="math">\[|P(z)|\ge|z|^n\left(|a_n|-\frac{|a_{n-1}|}{|z|}-\dots-\frac{|a_1|}{|z|^{n-1}}-\frac{|a_0|}{|z|^n}\right)\longrightarrow\infty\quad\text{as }|z|\to\infty .\]</div>
+<p>Choose \(r&gt;0\) with \(\min_{|z|=r}|P(z)|&gt;|P(0)|\). If \(P\) had no zero, then \(f=1/P\) would be entire with \(|f(0)|&gt;\max_{|z|=r}|f(z)|\), contradicting the maximum modulus theorem (entire 함수가 상수가 아니면 최댓값을 가질 수 없다). Hence \(P\) has at least one zero:</p>
+<div class="math">\[P(z)=(z-z_1)\,Q(z),\qquad\deg Q=n-1 .\]</div>
+<p>Continuing with the same reasoning, \(P(z)=a_n(z-z_1)(z-z_2)\cdots(z-z_n)\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 아래로부터의 평가에는 괄호 안이 \(+\)로 되어 있다. 하한은 삼각부등식에 따라 \(|a_n|\)에서 나머지를 <strong>빼야</strong> 한다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.26 (Cauchy estimates)</p><p>If \(f\in H(\bar D(a;r))\), then</p>
+<div class="math">\[\left|\frac{f^{(n)}(a)}{n!}\right|\le\frac{1}{r^n}\max_{|z-a|=r}|f(z)| .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>By Parseval&#x27;s identity, with \(z=a+re^{i\theta}\),</p>
+<div class="math">\[\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(a)}{n!}\right|^2r^{2n}=\frac{1}{2\pi}\int_0^{2\pi}|f(a+re^{i\theta})|^2d\theta\le\max_{|z-a|=r}|f(z)|^2 .\]</div>
+<p>Each term is at most the sum, so \(\left|\dfrac{f^{(n)}(a)}{n!}\right|r^n\le\max_{|z-a|=r}|f(z)|\). ∎</p></details>
+<div class="bk note"><p class="bk-t">Remark (maximum modulus on the boundary)</p><p>Suppose \(\Omega\) is bounded and connected (open), \(f\in H(\Omega)\cap C(\bar\Omega)\). Since \(f\) is continuous on \(\bar\Omega\), \(|f|\) has a max on \(\bar\Omega\), and it must be attained on \(\partial\Omega\) (interior에서 최대면 constant). Hence</p>
+<div class="math">\[\max_{\bar\Omega}|f|=\max_{\partial\Omega}|f| .\]</div></div></article><nav class="turn"><a href="10-12-mean-value-parseval.html">← 10.12 평균값 성질과 Parseval 항등식</a><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

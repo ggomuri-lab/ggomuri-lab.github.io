@@ -58,7 +58,7 @@ document.addEventListener("click", (e) => {
 
 // visitors, not page loads: a browser adds one per day (Korea time), after that it only reads
 const visits = document.querySelector(".visits");
-if (visits) {
+if (visits && location.hostname.endsWith("github.io")) {  // local previews and checks are not visits
   const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const counted = localStorage.getItem("visited") === day;
   const count = (key) => fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/kkomul-girok-changgo/${key}`, { referrerPolicy: "no-referrer" })

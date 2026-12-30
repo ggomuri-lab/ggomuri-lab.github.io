@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.6 국소 Cauchy 정리 — 삼각형 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.6 국소 Cauchy 정리 — 삼각형</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html" aria-current="page">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk thm"><p class="bk-t">Theorem 10.12</p><p>Suppose \(F\in H(\Omega)\) and \(F&#x27;\) is continuous on \(\Omega\). Then \(\int_\gamma F&#x27;\,dz=0\) for every closed path \(\gamma\) in \(\Omega\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(\gamma:[\alpha,\beta]\to\mathbb C\). Then</p>
+<div class="math">\[\int_\gamma F&#x27;\,dz=\int_\alpha^\beta F&#x27;(\gamma(t))\,\gamma&#x27;(t)\,dt=\int_\alpha^\beta(F\circ\gamma)&#x27;(t)\,dt
+\overset{\text{FTC}}{=}F(\gamma(\beta))-F(\gamma(\alpha))=0,\]</div>
+<p>since the path is closed. ∎</p></details>
+<div class="bk thm"><p class="bk-t">Corollary</p><p>Since \(z^n\) is the derivative of \(z^{n+1}/(n+1)\) for every \(n\in\mathbb Z\setminus\{-1\}\),</p>
+<div class="math">\[\int_\gamma z^n\,dz=0\]</div>
+<p>for every closed path \(\gamma\) (with \(0\notin\gamma^*\) if \(n=-2,-3,\dots\)). But for \(n=-1\) (and \(0\notin\gamma^*\)),</p>
+<div class="math">\[\int_\gamma\frac1z\,dz=2\pi i\,\operatorname{Ind}_\gamma(0).\]</div></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 마지막 식은 \(2\pi i\operatorname{Ind}_\gamma(-z)\), \((0\in\gamma^*)\)로 적혀 있다. \(1/z\)의 적분은 원점의 회전수이며, 원점이 경로 위에 있으면 안 된다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.13 (Cauchy&#x27;s theorem for a triangle)</p><p>Suppose \(\Delta\) is a closed triangle (변까지 포함) in \(\Omega\), \(p\in\Omega\), and \(f\in H(\Omega\setminus\{p\})\cap C(\Omega)\). Then</p>
+<div class="math">\[\int_{\partial\Delta}f(z)\,dz=0 .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Step 1. \(p\notin\Delta\)</summary><p>Divide \(\Delta\) into 4 small triangles \(\Delta^1,\dots,\Delta^4\) by joining the midpoints. The integrals along the inner sides cancel, so</p>
+<div class="math">\[\int_{\partial\Delta}f\,dz=\sum_{j=1}^4\int_{\partial\Delta^j}f\,dz
+\;\Longrightarrow\;
+\Big|\int_{\partial\Delta}f\,dz\Big|\le\sum_{j=1}^4\Big|\int_{\partial\Delta^j}f\,dz\Big| .\]</div>
+<p>Hence there is \(j_0\) with \(\big|\int_{\partial\Delta^{j_0}}f\big|\ge\frac14\big|\int_{\partial\Delta}f\big|\). Let \(\Delta_1=\Delta^{j_0}\) and repeat the argument (4개로 쪼개고 절댓값이 가장 큰 것을 고른다). We get triangles \(\Delta\supset\Delta_1\supset\Delta_2\supset\cdots\) with</p>
+<div class="math">\[\ell(\partial\Delta_n)=\frac{1}{2^n}\,\ell(\partial\Delta),\qquad
+\Big|\int_{\partial\Delta_n}f\,dz\Big|\ge\frac{1}{4^n}\Big|\int_{\partial\Delta}f\,dz\Big|\qquad(n=1,2,3,\dots).\]</div>
+<p>Since \(\Delta\) is compact (closed and bounded), by the finite intersection property \(\bigcap_{n}\Delta_n\ne\emptyset\), and there is a unique \(z_0\in\Delta\) with \(\bigcap_{n=1}^\infty\Delta_n=\{z_0\}\). Define</p>
+<div class="math">\[g(z)=\begin{cases}\dfrac{f(z)-f(z_0)}{z-z_0}-f&#x27;(z_0), &amp; z\ne z_0,\\[4pt] 0, &amp; z=z_0.\end{cases}\]</div>
+<p>(Note: \(g\) is continuous at \(z_0\) since \(f&#x27;(z_0)\) exists.) Then \(f(z)=f(z_0)+f&#x27;(z_0)(z-z_0)+g(z)(z-z_0)\). The first two terms form a polynomial, whose integral over a closed path is \(0\) by the corollary, so</p>
+<div class="math">\[\int_{\partial\Delta_n}f\,dz=\int_{\partial\Delta_n}g(z)(z-z_0)\,dz .\]</div>
+<p>Therefore</p>
+<div class="math">\[\begin{aligned}
+\Big|\int_{\partial\Delta}f\,dz\Big|&amp;\le4^n\Big|\int_{\partial\Delta_n}f\,dz\Big|=4^n\Big|\int_{\partial\Delta_n}g(z)(z-z_0)\,dz\Big|\\
+&amp;\le4^n\,\|g\|_{\partial\Delta_n}\sup_{z\in\partial\Delta_n}|z-z_0|\;\ell(\partial\Delta_n)\\
+&amp;\le4^n\,\|g\|_{\partial\Delta_n}\,\ell(\partial\Delta_n)^2=\|g\|_{\partial\Delta_n}\,\ell(\partial\Delta)^2\\
+&amp;=\|g-g(z_0)\|_{\partial\Delta_n}\,\ell(\partial\Delta)^2\;\longrightarrow\;0\quad\text{as }n\to\infty
+\end{aligned}\]</div>
+<p>(\(\because g\) is continuous on \(\Delta\)). Hence \(\int_{\partial\Delta}f\,dz=0\).</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 분해식에서 상수항 \(f(z_0)\)를 생략하고 \(\partial\Delta\)와 \(\partial\Delta_n\)을 섞어 적었다. 위와 같이 \(\partial\Delta_n\) 위에서 다항식 부분을 없앤다.</p></div>
+<details class="bk proof"><summary class="bk-t">Step 2. \(p\) is a vertex of \(\Delta\)</summary><p>Cut off a small triangle \(\Delta_\varepsilon\) at the vertex \(p\) and split the rest into triangles not containing \(p\); their integrals are \(0\) by Step 1. So</p>
+<div class="math">\[\int_{\partial\Delta}f\,dz=\int_{\partial\Delta_\varepsilon}f\,dz\;\longrightarrow\;0\quad\text{as }\varepsilon\to0\]</div>
+<p>(삼각형을 계속 줄이면 한 점 위의 적분이 되어 \(0\)).</p></details>
+<details class="bk proof"><summary class="bk-t">Step 3. \(p\) is an interior point of \(\Delta\)</summary><p>Join \(p\) to the three vertices. Each of the three triangles has \(p\) as a vertex, so by Step 2, \(\int_{\partial\Delta}f\,dz=0\). ∎</p></details>
+<div class="bk note"><p class="bk-t">보충</p><p>\(p\)가 변 위(꼭짓점이 아닌 점)에 있는 경우는 노트에 없다. \(p\)와 마주 보는 꼭짓점을 이어 두 삼각형으로 나누면 Step 2로 끝난다.</p></div></article><nav class="turn"><a href="10-05-index.html">← 10.5 회전수 (Index)</a><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

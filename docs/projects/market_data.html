@@ -7,11 +7,11 @@
 <title>market_data · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<link rel="stylesheet" href="../style.css?v=aea610d9">
+<link rel="stylesheet" href="../style.css?v=72000e26">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a><a href="../courses/index.html">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <h1>market_data</h1><p class="lead">시장 지표 파이프라인(우주·드론 브리핑) · 운영 중</p><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시작</td><td>2026-12-08 (OpenCode 첫 작업)</td></tr><tr><td>상태</td><td>운영 중</td></tr><tr><td>지금 하는 일</td><td>매일 06:00·06:10·06:20 예약 실행</td></tr><tr><td>사용 기술</td><td>Python, SQLite, uv, Google Drive API</td></tr></tbody></table></div><h2>중요성</h2>
 <p>브리핑의 숫자가 날마다 다른 출처, 다른 시각의 값이면 전날과 비교한 변화율이 의미를 잃는다. 어느 값이 공식 발표이고 어느 값이 비공식 시세인지도 구분돼 있어야 읽는 사람이 무게를 달리 둘 수 있다.</p>
@@ -35,6 +35,6 @@
 <p>별도의 추정 모형은 쓰지 않는다. 이 프로젝트의 방법론은 같은 정의의 값을 같은 시각에 쌓는 규칙이다.</p><h2>구현 범위</h2><ul><li>고정 지표 18종 적재</li><li>1년·5년 재구축</li><li>일자별 산출물 보관</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기 차단 상태)</td><td>8 통과</td><td>2026-12-28</td></tr><tr><td>빈 DB에서 1년 재구축 후 재실행</td><td>일별 4,237행, 중복 없음</td><td>2026-12-28</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="파이프라인과 예약 구성 market_data"><time>2026-12-08</time><span>market_data</span><p><a href="../projects/market_data.html">파이프라인과 예약 구성</a></p></li></ol>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
-<script src="../app.js?v=b1f17a91"></script>
+<script src="../app.js?v=f8675aa9"></script>
 </body>
 </html>

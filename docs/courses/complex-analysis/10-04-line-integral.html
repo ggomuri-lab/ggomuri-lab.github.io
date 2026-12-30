@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.4 경로를 따른 적분 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.4 경로를 따른 적분</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html" aria-current="page">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk def"><p class="bk-t">Definition 10.8 (line integral)</p><p>A continuous function \(\gamma:[\alpha,\beta]\to\mathbb C\) is called a <strong>curve</strong>. \(\gamma^*=\gamma([\alpha,\beta])\) denotes the range of \(\gamma\).</p>
+<p>\(\gamma\) is a <strong>path</strong> if \(\gamma\) is piecewise \(C^1\) (continuously differentiable): there are finitely many points \(\alpha=s_0&lt;s_1&lt;\dots&lt;s_n=\beta\) such that for each \(j\) the restriction of \(\gamma\) to \([s_{j-1},s_j]\) has a continuous derivative.</p>
+<p>\(\gamma\) is a <strong>closed path</strong> if it is a path with \(\gamma(\alpha)=\gamma(\beta)\).</p>
+<p>Given a path \(\gamma:[\alpha,\beta]\to\mathbb C\) and \(f\in C(\gamma^*)\),</p>
+<div class="math">\[\int_\gamma f(z)\,dz=\int_\alpha^\beta f(\gamma(t))\,\gamma&#x27;(t)\,dt\]</div>
+<p>is the <strong>line integral</strong> of \(f\) over \(\gamma\).</p></div>
+<h2>Basic properties</h2>
+<div class="bk thm"><p class="bk-t">(1) Independence of parametrization</p><p>Let \(\phi:[a,b]\to[\alpha,\beta]\) be one-to-one and onto with \(\phi(a)=\alpha\), \(\phi(b)=\beta\) (and continuously differentiable). Then</p>
+<div class="math">\[\int_{\gamma\circ\phi}f(z)\,dz=\int_\gamma f(z)\,dz .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><div class="math">\[\begin{aligned}
+\int_{\gamma\circ\phi}f(z)\,dz&amp;=\int_a^b f(\gamma\circ\phi(t))\,(\gamma\circ\phi(t))&#x27;\,dt\\
+&amp;=\int_a^b f(\gamma(\phi(t)))\,\gamma&#x27;(\phi(t))\,\phi&#x27;(t)\,dt\qquad(\text{chain rule})\\
+&amp;=\int_\alpha^\beta f(\gamma(k))\,\gamma&#x27;(k)\,dk=\int_\gamma f(z)\,dz\qquad(\phi(t)=k,\ \phi&#x27;(t)\,dt=dk).\quad∎
+\end{aligned}\]</div>
+<p>So the reparametrization has not changed the integral.</p></details>
+<div class="bk thm"><p class="bk-t">(2) Opposite path</p><p>For a path \(\gamma:[\alpha,\beta]\to\mathbb C\) define \(-\gamma:[-\beta,-\alpha]\to\mathbb C\) by \((-\gamma)(t)=\gamma(-t)\). Then \(\gamma^*=(-\gamma)^*\), but</p>
+<div class="math">\[\int_{-\gamma}f(z)\,dz=-\int_\gamma f(z)\,dz .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><div class="math">\[\int_{-\gamma}f(z)\,dz=\int_{-\beta}^{-\alpha}f(\gamma(-t))\,(-1)\,\gamma&#x27;(-t)\,dt
+\overset{-t=k}{=}\int_\beta^\alpha f(\gamma(k))\,\gamma&#x27;(k)\,dk
+=-\int_\alpha^\beta f(\gamma(k))\,\gamma&#x27;(k)\,dk=-\int_\gamma f(z)\,dz.\quad∎\]</div></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 마지막 줄은 \(=\int_\gamma f\,dz\)로 적혀 마이너스 부호가 빠졌다.</p></div>
+<div class="bk thm"><p class="bk-t">(3) Estimate</p><div class="math">\[\left|\int_\gamma f(z)\,dz\right|\le\|f\|_{\gamma^*}\int_\alpha^\beta|\gamma&#x27;(t)|\,dt=\|f\|_{\gamma^*}\,\ell(\gamma),\]</div>
+<p>where \(\|f\|_{\gamma^*}=\sup_{\gamma^*}|f|\) and \(\ell(\gamma)\) is the length of the path \(\gamma\).</p></div>
+<h2>10.9 Special cases</h2>
+<div class="bk ex"><p class="bk-t">(a) Positively oriented circle</p><p>If \(a\in\mathbb C\) and \(r&gt;0\), the path \(\gamma(t)=a+re^{it}\ (0\le t\le2\pi)\) is the positively oriented circle with center \(a\) and radius \(r\). We have</p>
+<div class="math">\[\int_\gamma f(z)\,dz=ri\int_0^{2\pi}f(a+re^{it})\,e^{it}\,dt,\qquad \ell(\gamma)=2\pi r .\]</div></div>
+<div class="bk ex"><p class="bk-t">(b) Oriented interval</p><p>For \(a,b\in\mathbb C\), the path \(\gamma(t)=a+(b-a)t\ (0\le t\le1)\) is the oriented interval \([a,b]\); \(\ell(\gamma)=|b-a|\) and</p>
+<div class="math">\[\int_{[a,b]}f(z)\,dz=(b-a)\int_0^1f(a+(b-a)t)\,dt .\]</div>
+<p>If</p>
+<div class="math">\[\gamma_1(t)=\frac{a(\beta-t)+b(t-\alpha)}{\beta-\alpha}\qquad(\alpha\le t\le\beta),\]</div>
+<p>we obtain an equivalent path, which we still denote by \([a,b]\). The path opposite to \([a,b]\) is \([b,a]\).</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 \(\ell(\gamma)=b-a\)는 \(|b-a|\)이고, \(\gamma_1\)의 분자 \(a(\beta-1)\)은 \(a(\beta-t)\)이다. 그래야 \(\gamma_1(\alpha)=a\), \(\gamma_1(\beta)=b\)가 된다.</p></div>
+<div class="bk ex"><p class="bk-t">(c) Triangle</p><p>Let \(\{a,b,c\}\subset\mathbb C\) (ordered) and let \(\Delta=\Delta(a,b,c)\) be the triangle with vertices \(a,b,c\) (the smallest convex set containing \(a,b,c\)). Define</p>
+<div class="math">\[\int_{\partial\Delta}f:=\int_{[a,b]}f+\int_{[b,c]}f+\int_{[c,a]}f .\]</div></div></article><nav class="turn"><a href="10-03-cauchy-type-integral.html">← 10.3 적분으로 정의한 정칙함수</a><a href="10-05-index.html">10.5 회전수 (Index) →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

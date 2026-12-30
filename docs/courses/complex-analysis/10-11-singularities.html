@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.11 고립특이점 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.11 고립특이점</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html" aria-current="page">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk def"><p class="bk-t">Definition 10.19 (isolated singularity)</p><p>If \(f\) is holomorphic in a deleted neighborhood of \(a\), \(f\) has an <strong>isolated singularity</strong> at \(a\). (\(a\)를 제외한 근방에서 holo이면 \(a\)는 isolated singularity.)</p></div>
+<div class="bk def"><p class="bk-t">Definition (removable singularity)</p><p>Let \(a\) be an isolated singularity of \(f\). \(a\) is a <strong>removable singularity</strong> if \(f\) extends to a holomorphic function near \(a\).</p></div>
+<div class="bk ex"><p class="bk-t">Example</p><div class="math">\[f(z)=\frac{\sin z}{z}=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots\]</div>
+<p>The series is entire, so \(z=0\) is removable.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.20 (Riemann)</p><p>Let \(a\) be an isolated singularity of \(f\) with \(\lim_{z\to a}(z-a)f(z)=0\). Then \(a\) is removable.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Define</p>
+<div class="math">\[h(z)=\begin{cases}(z-a)^2f(z), &amp; z\ne a,\\ 0, &amp; z=a.\end{cases}\]</div>
+<p>There is \(r&gt;0\) with \(h\in H(D&#x27;(a;r))\). Moreover</p>
+<div class="math">\[\lim_{z\to a}\frac{h(z)-h(a)}{z-a}=\lim_{z\to a}(z-a)f(z)=0,\]</div>
+<p>so \(h&#x27;(a)=0\) and \(h\in H(D(a;r))\). By Theorem 10.16, for all \(z\in D(a;r)\),</p>
+<div class="math">\[h(z)=\sum_{n=0}^{\infty}c_n(z-a)^n=\sum_{n=2}^{\infty}c_n(z-a)^n\quad(\because c_0=h(a)=0,\ c_1=h&#x27;(a)=0)\]</div>
+<div class="math">\[=(z-a)^2\sum_{n=2}^{\infty}c_n(z-a)^{n-2}=(z-a)^2\sum_{n=0}^{\infty}c_{n+2}(z-a)^n .\]</div>
+<p>Hence \(f(z)=\sum_{n=0}^{\infty}c_{n+2}(z-a)^n\) for \(z\in D&#x27;(a;r)\): \(f\) extends to a holomorphic function near \(a\). ∎</p></details>
+<div class="bk note"><p class="bk-t">Remark (1)</p><p>\(f\) has a removable singularity at \(a\) \(\iff\) \(f\) extends holomorphically near \(a\).</p></div>
+<div class="bk thm"><p class="bk-t">Remark (2): the following are equivalent for an isolated singularity \(a\)</p><p>(a) \(f\) is bounded in some \(D&#x27;(a;r)\).</p>
+<p>(b) \(\lim_{z\to a}(z-a)f(z)=0\).</p>
+<p>(c) \(f\) has a removable singularity at \(a\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>(b) \(\Rightarrow\) (c): by Riemann&#x27;s theorem.</p>
+<p>(c) \(\Rightarrow\) (a): the extension of \(f\) is continuous at \(a\). With \(\varepsilon=1\) there is \(\delta&gt;0\) such that \(|f(z)|\le1+|\tilde f(a)|\) for \(0&lt;|z-a|&lt;\delta\).</p>
+<p>(a) \(\Rightarrow\) (b): there is \(M&lt;\infty\) with \(|f(z)|\le M\) on \(D&#x27;(a;r)\), so \(|(z-a)f(z)|\le|z-a|\,M\to0\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (c) ⇒ (a)는 \(D&#x27;(a;r)\) 안의 점 \(z_0\)에서의 연속성만 써서 국소 유계를 얻는다. \(a\) 근처에서 유계임을 보이려면 확장한 함수의 \(a\)에서의 연속성을 써야 한다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.21</p><p>Let \(a\) be a non-removable isolated singularity of \(f\). Then one of the following holds.</p>
+<p>(1) <strong>Pole of order \(m\):</strong> there are a positive integer \(m\) and \(c_1,\dots,c_m\in\mathbb C\), \(c_m\ne0\), such that</p>
+<div class="math">\[f(z)=\underbrace{\sum_{k=1}^{m}\frac{c_k}{(z-a)^k}}_{\text{singular (principal) part}}+\;(\text{holomorphic near }a),\]</div>
+<p>i.e. \(f(z)-\sum_{k=1}^m c_k(z-a)^{-k}\) has a removable singularity at \(a\).</p>
+<p>(2) <strong>Casorati–Weierstrass:</strong> for each \(r&gt;0\) with \(D&#x27;(a;r)\subset\Omega\), \(f(D&#x27;(a;r))\) is dense in \(\mathbb C\). In this case \(a\) is called an <strong>essential singularity</strong> of \(f\).</p>
+<p>(2) \(\iff\) for each \(w\) there is \(z_n\to a\) with \(f(z_n)\to w\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Suppose (2) does not hold. Then there are \(r&gt;0\), \(\delta&gt;0\) and \(w\in\mathbb C\) with \(D&#x27;(a;r)\subset\Omega\) and \(f(D&#x27;(a;r))\cap D(w;\delta)=\emptyset\), i.e.</p>
+<div class="math">\[|f(z)-w|\ge\delta\qquad\forall z\in D&#x27;(a;r).\]</div>
+<p>Let \(g(z)=\dfrac{1}{f(z)-w}\in H(D&#x27;(a;r))\). Since \(|g|\le1/\delta\), by Remark (2) \(g\) has a removable singularity at \(a\); extend it.</p>
+<p>Suppose \(g(a)\ne0\). Then on a smaller disc \(|g(z)|\ge\frac12|g(a)|&gt;0\), i.e. \(|f(z)-w|\le\dfrac{2}{|g(a)|}\). So \(f\) is bounded near \(a\), and by Riemann&#x27;s theorem \(a\) is removable — a contradiction.</p>
+<p>Therefore \(g(a)=0\) and \(g\not\equiv0\). By Theorem 10.18 there is a unique positive integer \(m\) with \(g(z)=(z-a)^m h(z)\), \(h\in H(D(a;r))\), \(h(a)\ne0\). Hence</p>
+<div class="math">\[f(z)-w=\frac{1}{(z-a)^m}\cdot\frac{1}{h(z)},\]</div>
+<p>where \(1/h\) is holomorphic near \(a\), so \(\dfrac{1}{h(z)}=\sum_{k=0}^{\infty}b_k(z-a)^k\). Then</p>
+<div class="math">\[f(z)=\sum_{k=0}^{\infty}b_k(z-a)^{k-m}+w=\sum_{k=0}^{m-1}\frac{b_k}{(z-a)^{m-k}}+\sum_{k=m+1}^{\infty}b_k(z-a)^{k-m}+w+b_m .\]</div>
+<p>Putting \(c_k=b_{m-k}\) \((k=1,\dots,m)\),</p>
+<div class="math">\[f(z)=\sum_{k=1}^{m}\frac{c_k}{(z-a)^k}+\sum_{k=m+1}^{\infty}b_k(z-a)^{k-m}+w+b_m,\]</div>
+<p>so (1) holds. ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(g(a)\ne0\)인 경우의 모순을 &quot;\(f\)가 연속이 아니므로&quot;라고 설명한다. 실제 모순은 \(f\)가 \(a\) 근처에서 유계가 되어 \(a\)가 제거 가능 특이점이 된다는 것이다.</p></div>
+<div class="bk note"><p class="bk-t">Remark</p><p>For an isolated singularity \(a\): \(\lim_{z\to a}|f(z)|=\infty\) \(\iff\) not removable (not bounded) and not essential \(\iff\) \(f\) has a <strong>pole</strong> at \(a\).</p></div>
+<div class="bk thm"><p class="bk-t">Theorem (Picard)</p><p>If \(a\) is an essential singularity of \(f\), the equation \(f(z)=w\) has infinitely many solutions in every small \(D&#x27;(a;r)\), except possibly for one value of \(w\).</p></div>
+<div class="bk ex"><p class="bk-t">Example: \(f(z)=e^{1/z}\)</p><p>\(z=0\) is an essential singularity, since</p>
+<div class="math">\[e^{1/z}=1+\underbrace{\sum_{n=1}^{\infty}\frac{1}{n!}\frac{1}{z^n}}_{\text{singular part}}\qquad(z\ne0).\]</div>
+<p>\(e^z=w\) \((w\ne0)\)의 해는 \(2\pi i\) 주기로 반복된다. 따라서 \(e^{1/z}=w\)는 \(z_k=1/(\operatorname{Log}w+2\pi ik)\)라는 무수히 많은 해를 가지며 이 해들은 \(0\)에 모인다. 예외는 \(w=0\) 하나다.</p></div></article><nav class="turn"><a href="10-10-zeros.html">← 10.10 영점과 항등정리</a><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

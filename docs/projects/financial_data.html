@@ -7,11 +7,11 @@
 <title>financial_data · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<link rel="stylesheet" href="../style.css?v=aea610d9">
+<link rel="stylesheet" href="../style.css?v=72000e26">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a><a href="../courses/index.html">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <h1>financial_data</h1><p class="lead">금융 데이터 수집·저장 시스템 · 운영 중</p><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시작</td><td>2026-12-08 (OpenCode 첫 작업)</td></tr><tr><td>상태</td><td>운영 중</td></tr><tr><td>지금 하는 일</td><td>일일 증분 수집 운영, 시점 조회 범위 확장</td></tr><tr><td>사용 기술</td><td>Python, SQLite, Streamlit, Plotly, pandas, yfinance, pykrx</td></tr></tbody></table></div><h2>중요성</h2>
 <p>가격 하나가 틀리면 수익률, 변동성, 비중 추정, 뉴스 이후 성과가 연달아 틀린다. 분할을 반영하지 않으면 주가가 반 토막 난 것처럼 보이고, 휴장일의 0원이 섞이면 -100% 수익률이 생긴다. 다른 프로젝트가 전부 이 DB를 읽기 때문에 여기서 걸러야 한다.</p>
@@ -46,6 +46,6 @@
 <p>여기서 \(c\)는 회사, \(p\)는 회계 기간, \(a_k\)는 \(k\)번째 공시를 쓸 수 있게 된 날이다.</p><h2>구현 범위</h2><ul><li>미국·국내·일본·중국·홍콩·캐나다 일별 가격 수집기</li><li>SEC 매출 시점 조회(확보 범위)</li><li>거래소별 캘린더</li><li>일별 검증 백업</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기 차단 상태)</td><td>147 통과, 4 실패</td><td>2026-12-28</td></tr><tr><td>빈 DB에서 미국 4종목 수집 후 재실행</td><td>행 수 동일, 중복 키 0</td><td>2026-12-28</td></tr><tr><td>수집 실패 후 재실행</td><td>미실행(시험 방법 한계)</td><td>-</td></tr></tbody></table></div><h2>채택하지 않은 방법</h2><div class="scroll"><table><thead><tr><th>방법</th><th>이유</th></tr></thead><tbody><tr><td>수집 시각을 발표 시각으로 간주</td><td>백필한 행의 수집 시각은 당시에 알 수 있던 시점이 아니다</td></tr><tr><td>Stooq</td><td>브라우저 확인을 요구해 사용하지 않았다(우회하지 않음)</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="테스트가 운영 DB를 쓰기 모드로 열고 있었다 (수정 후 쓰기 접속 0건) financial_data"><time>2026-12-28</time><span>financial_data</span><p>테스트가 운영 DB를 쓰기 모드로 열고 있었다 (수정 후 쓰기 접속 0건)</p></li><li data-find="SEC 매출의 과거 시점 조회 (확보한 범위의 SEC 매출만) financial_data"><time>2026-12-28</time><span>financial_data</span><p>SEC 매출의 과거 시점 조회 (확보한 범위의 SEC 매출만)</p></li><li data-find="Python 감사 훅으로는 yfinance 통신이 막히지 않는다 (차단한 상태에서 81행 수집) financial_data"><time>2026-12-28</time><span>financial_data</span><p>Python 감사 훅으로는 yfinance 통신이 막히지 않는다 (차단한 상태에서 81행 수집)</p></li><li data-find="Point-in-Time 조회 범위 문서화 financial_data"><time>2026-12-25</time><span>financial_data</span><p><a href="../projects/financial_data.html">Point-in-Time 조회 범위 문서화</a></p></li><li data-find="초기 빌드와 실데이터 확인 financial_data"><time>2026-12-09</time><span>financial_data</span><p><a href="../projects/financial_data.html">초기 빌드와 실데이터 확인</a></p></li></ol>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
-<script src="../app.js?v=b1f17a91"></script>
+<script src="../app.js?v=f8675aa9"></script>
 </body>
 </html>

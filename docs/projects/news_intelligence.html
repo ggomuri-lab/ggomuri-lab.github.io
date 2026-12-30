@@ -7,11 +7,11 @@
 <title>news_intelligence · 꼬물이 기록창고</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<link rel="stylesheet" href="../style.css?v=aea610d9">
+<link rel="stylesheet" href="../style.css?v=72000e26">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../index.html">홈</a><a href="../notes/index.html">일지</a><a href="../changelog.html">로그</a><a href="../methods.html">방법론</a><a href="../projects/index.html" aria-current="page">프로젝트</a><a href="../research/index.html">연구</a><a href="../courses/index.html">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
 <main id="main">
 <h1>news_intelligence</h1><p class="lead">뉴스·공시 수집과 기업 이벤트 분석 · 운영 중</p><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시작</td><td>2026-12-23 (OpenCode 첫 작업)</td></tr><tr><td>상태</td><td>운영 중</td></tr><tr><td>지금 하는 일</td><td>14일 운영 관찰(2026-12-25~2027-01-07)</td></tr><tr><td>사용 기술</td><td>Python, SQLite, lxml, CTranslate2(로컬 번역)</td></tr></tbody></table></div><h2>중요성</h2>
 <p>한 사건을 수십 개 매체가 받아쓰면 기사 수만 보고 중요한 일로 착각하기 쉽다. 반대로 부인이나 계약 취소가 원래 기사와 같은 말투로 섞이면 이미 끝난 일을 진행 중으로 읽게 된다. 읽을 시간은 정해져 있으므로, 무엇이 실제로 일어났고 내 종목과 어떤 관계인지를 먼저 갈라야 한다.</p>
@@ -58,6 +58,6 @@ z=\frac{|CAR[0,+1]|}{\hat\sigma_\varepsilon\sqrt2}\]</div>
 <div class="math">\[p_{(k)}\le\frac{k}{m}\times0.05\]</div><h3>중복 판단에 쓰는 방법</h3><div class="scroll"><table><thead><tr><th>방법</th><th>실행</th><th>역할</th></tr></thead><tbody><tr><td>제목 유사도</td><td>의존성 없음</td><td>1차 묶음</td></tr><tr><td>로컬 문장 벡터 + 통계</td><td>CPU(ONNX)</td><td>같은 사건인지 재확인</td></tr><tr><td>제로샷 NLI</td><td>CPU(ONNX)</td><td>위험 규칙이 놓친 제목 재검토</td></tr></tbody></table></div><h2>구현 범위</h2><ul><li>사건 통합과 새 정보 판정</li><li>로컬 번역과 금액 검증</li><li>선정 이후 거래일만 쓰는 성과 기록</li><li>LLM 없이 동작</li></ul><h2>검증</h2><div class="scroll"><table><thead><tr><th>확인한 것</th><th>결과</th><th>날짜</th></tr></thead><tbody><tr><td>자동 테스트(쓰기·네트워크 차단 상태)</td><td>281 통과, 5 실패</td><td>2026-12-28</td></tr><tr><td>빈 DB에서 실제 피드 수집→재수집</td><td>227건 → 228건</td><td>2026-12-28</td></tr></tbody></table></div><h2>채택하지 않은 방법</h2><div class="scroll"><table><thead><tr><th>방법</th><th>이유</th></tr></thead><tbody><tr><td>금액을 번역 모델에 맡기기</td><td>숫자가 바뀔 수 있어 금액은 모델이 번역하지 않는다</td></tr></tbody></table></div><h2>로그</h2><ol class="log" tabindex="0"><li data-find="코드에 오류를 넣어 테스트를 확인한 결과 (사전에 고정한 새 오류 20건 중 8건 탐지, 작성자 자체 시험) news_intelligence"><time>2026-12-29</time><span>news_intelligence</span><p>코드에 오류를 넣어 테스트를 확인한 결과 (사전에 고정한 새 오류 20건 중 8건 탐지, 작성자 자체 시험)</p></li><li data-find="공시·뉴스 이벤트 이후의 주가 반응 (여러 사건 유형이 표본 부족) news_intelligence"><time>2026-12-28</time><span>news_intelligence</span><p>공시·뉴스 이벤트 이후의 주가 반응 (여러 사건 유형이 표본 부족)</p></li><li data-find="사건 시그널·중복 통합 모델 news_intelligence"><time>2026-12-24</time><span>news_intelligence</span><p><a href="../projects/news_intelligence.html">사건 시그널·중복 통합 모델</a></p></li><li data-find="초기 버전 news_intelligence"><time>2026-12-23</time><span>news_intelligence</span><p><a href="../projects/news_intelligence.html">초기 버전</a></p></li></ol>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
-<script src="../app.js?v=b1f17a91"></script>
+<script src="../app.js?v=f8675aa9"></script>
 </body>
 </html>

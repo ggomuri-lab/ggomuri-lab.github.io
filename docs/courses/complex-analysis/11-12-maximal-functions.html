@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>11.12 비접선 접근 영역과 극대함수 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 11. Harmonic Functions</p><article><h1>11.12 비접선 접근 영역과 극대함수</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html" aria-current="page">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk def"><p class="bk-t">Definition (arc)</p><div class="math">\[I_\delta(e^{it})=\{e^{i\theta}\in\mathbb T: \ |e^{it}-e^{i\theta}|&lt;\delta\}.\]</div></div>
+<div class="bk def"><p class="bk-t">Definition (nontangential approach region)</p><p>For \(0&lt;\alpha&lt;1\), \(\Omega_\alpha(e^{it})\) is the <strong>convex hull</strong> of \(D(0;\alpha)\) and \(e^{it}\) (두 집합을 포함하는 가장 작은 convex set; 열린 영역으로 잡는다).</p></div>
+<div class="bk note"><p class="bk-t">Note</p><p>\(\Omega_\alpha(e^{it})=e^{it}\,\Omega_\alpha(1)\) (\(e^{it}\)가 꼭짓점). 꼭짓점에서의 벌어진 각을 \(\theta_\alpha\)라 하면 \(\sin(\theta_\alpha/2)=\alpha\)이고, \(\Omega_\alpha(1)\)에서 \(\dfrac{|z-|z||}{1-|z|}\)는 유계다:</p>
+<div class="math">\[\frac{|z-|z||}{1-|z|}\le\gamma_\alpha\qquad(z\in\Omega_\alpha(1)).\]</div></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 이 상수를 \(\tan(\theta_\alpha/2)\)로 잡았다. 꼭짓점 근처에서는 그 값에 가깝지만 영역 전체에서는 성립하지 않는다(예: \(z\)가 \(-\alpha\)에 가까우면 비는 \(2\alpha/(1-\alpha)\)에 가깝고 \(\tan(\theta_\alpha/2)=\alpha/\sqrt{1-\alpha^2}\)보다 크다). \(\alpha\)에만 의존하는 어떤 상수 \(\gamma_\alpha\)가 있다는 것으로 충분하다.</p></div>
+<div class="bk def"><p class="bk-t">Definition 11.19 (maximal functions)</p><p>(1) <strong>Hardy–Littlewood maximal function.</strong> For \(\mu\in M(\mathbb T)\), with \(\sigma\) the Lebesgue measure on \(\mathbb T\) \((d\sigma=dt/2\pi)\),</p>
+<div class="math">\[M\mu(e^{it})=\sup_{\delta&gt;0}\frac{|\mu|(I_\delta(e^{it}))}{\sigma(I_\delta)}\]</div>
+<p>(\(\sigma(I_\delta)\)는 중심에 무관하다).</p>
+<p>(2) <strong>Nontangential maximal function.</strong> For \(u\in C(\mathbb D)\),</p>
+<div class="math">\[N_\alpha u(e^{it})=\sup\{|u(z)|:\ z\in\Omega_\alpha(e^{it})\}.\]</div>
+<p>(3) <strong>Radial maximal function.</strong></p>
+<div class="math">\[M_{\text{rad}}u(e^{it})=\sup_{0\le r&lt;1}|u(re^{it})| .\]</div></div>
+<div class="bk note"><p class="bk-t">Note</p><ul><li><strong>Hardy–Littlewood maximal inequality</strong> (Chap. 7, Thm 7.4): \(\sigma\{M\mu&gt;\lambda\}\le\dfrac{3}{\lambda}\|\mu\|\).</li><li>\(N_\alpha u\) is lower semicontinuous: \(N_\alpha u(e^{it})&gt;\lambda\)이면 \(\theta\approx t\)에서도 \(N_\alpha u(e^{i\theta})&gt;\lambda\). \(M_{\text{rad}}u\)도 같은 이유로 LSC (\(u\in C(\mathbb D)\)).</li><li>Clearly \(M_{\text{rad}}u\le N_\alpha u\).</li></ul></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (3)은 sup을 \(z\in\Omega_\alpha(e^{it})\)에서 잡는 것으로 적혀 있다. radial maximal function은 반지름 \(\{re^{it}\}\) 위의 sup이다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 11.20</p><p>Let \(0&lt;\alpha&lt;1\). There is \(c_\alpha&gt;0\) such that for all \(\mu\in M(\mathbb T)\), \(\mu\ge0\),</p>
+<div class="math">\[c_\alpha\,N_\alpha P[\mu]\le M_{\text{rad}}P[\mu]\le M\mu\qquad\text{on }\mathbb T .\]</div></div>
+<p>Let \(u=P[\mu]\). It suffices to prove the inequalities at \(1\) (otherwise consider \(\mu_\theta(E)=\mu(e^{i\theta}E)\)).</p>
+<details class="bk proof"><summary class="bk-t">왼쪽 부등식</summary><p>For \(z\in\Omega_\alpha(1)\),</p>
+<div class="math">\[|e^{it}-|z||\le|e^{it}-z|+|z-|z||\le|e^{it}-z|+\gamma_\alpha(1-|z|)\le(1+\gamma_\alpha)|e^{it}-z|\]</div>
+<p>(\(\because|e^{it}-z|\ge1-|z|\), inverse triangle inequality). Hence</p>
+<div class="math">\[P(z,e^{it})=\frac{1-|z|^2}{|e^{it}-z|^2}\le(1+\gamma_\alpha)^2\,\frac{1-|z|^2}{|e^{it}-|z||^2}=(1+\gamma_\alpha)^2P(|z|,e^{it}).\]</div>
+<p>Integrating \(d\mu(e^{it})\),</p>
+<div class="math">\[P[\mu](z)\le(1+\gamma_\alpha)^2P[\mu](|z|)\le(1+\gamma_\alpha)^2M_{\text{rad}}P[\mu](1)\]</div>
+<p>(우변은 \(z\)의 반지름에만 의존한다). Taking \(\sup_{z\in\Omega_\alpha(1)}\) gives the left inequality with \(c_\alpha=(1+\gamma_\alpha)^{-2}\).</p></details>
+<details class="bk proof"><summary class="bk-t">오른쪽 부등식: step function</summary><p>Fix \(r\in(0,1)\). Recall \(P(r,e^{it})=\dfrac{1-r^2}{1-2r\cos t+r^2}\): \(t\)에 대해 짝함수이고 \([0,\pi]\)에서 감소하며 최댓값은 \(\dfrac{1+r}{1-r}\). Given \(n\), choose arcs \(I_1\subset I_2\subset\dots\subset I_n=\mathbb T\) centered at \(1\) and heights \(h_1\ge h_2\ge\dots\ge h_n\) (커널 그래프를 가로 띠로 자른 계단), and let</p>
+<div class="math">\[k_n=\sum_{j=1}^{n}(h_j-h_{j+1})\,\chi_{I_j}\qquad(h_{n+1}=0).\]</div>
+<p>Then</p>
+<div class="math">\[\int_{\mathbb T}k_n\,d\mu=\sum_{j=1}^{n}(h_j-h_{j+1})\,\mu(I_j)=\sum_{j=1}^{n}(h_j-h_{j+1})\,\sigma(I_j)\,\frac{\mu(I_j)}{\sigma(I_j)}\]</div>
+<div class="math">\[\le M\mu(1)\sum_{j=1}^{n}(h_j-h_{j+1})\,\sigma(I_j)=M\mu(1)\int_{\mathbb T}k_n\,d\sigma .\]</div>
+<p>Take \(k_n\rightrightarrows P(r,e^{it})\). By uniform convergence,</p>
+<div class="math">\[P[\mu](r)\le M\mu(1)\,P[\sigma](r)=M\mu(1)\qquad\forall r\in(0,1),\]</div>
+<p>since \(P[\sigma]=\int P\,d\sigma=1\). Taking \(\sup_r\) gives \(M_{\text{rad}}P[\mu](1)\le M\mu(1)\). ∎</p></details></article><nav class="turn"><a href="11-11-hardy-measures.html">← 11.11 조화 Hardy 공간과 측도의 Poisson 적분</a><a href="11-13-nontangential-limits.html">11.13 비접선 극한 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

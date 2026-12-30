@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.15 열린사상 정리 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.15 열린사상 정리</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html" aria-current="page">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><p>If \(\Omega\) is a region and \(f\in H(\Omega)\), then \(f(\Omega)\) is either a region or a point.</p>
+<div class="bk thm"><p class="bk-t">Lemma 10.29</p><p>If \(f\in H(\Omega)\) and \(g\) is defined on \(\Omega\times\Omega\) by</p>
+<div class="math">\[g(z,w)=\begin{cases}\dfrac{f(z)-f(w)}{z-w}, &amp; w\ne z,\\[4pt] f&#x27;(z), &amp; w=z,\end{cases}\]</div>
+<p>then \(g\) is continuous on \(\Omega\times\Omega\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Fix \(a\in\Omega\) and \(\varepsilon&gt;0\). There is \(r&gt;0\) with \(D(a;r)\subset\Omega\) and \(|f&#x27;(\zeta)-f&#x27;(a)|&lt;\varepsilon\) for all \(\zeta\in D(a;r)\). If \(z,w\in D(a;r)\) and \(\zeta(t)=(1-t)z+tw\), then \(\zeta(t)\in D(a;r)\) for \(0\le t\le1\) (convexity), and for \(z\ne w\), by the FTC,</p>
+<div class="math">\[g(z,w)-g(a,a)=\frac{f(z)-f(w)}{z-w}-f&#x27;(a)=\int_0^1\big(f&#x27;(\zeta(t))-f&#x27;(a)\big)\,dt .\]</div>
+<p>Hence \(|g(z,w)-g(a,a)|\le\int_0^1|f&#x27;(\zeta(t))-f&#x27;(a)|\,dt&lt;\varepsilon\) (the case \(z=w\) is clear). So \(g\) is continuous at \((a,a)\) for every \(a\in\Omega\). Off the diagonal continuity is clear since \(f\) is continuous. ∎</p></details>
+<div class="bk thm"><p class="bk-t">Theorem (inverse function theorem)</p><p>Let \(\varphi\in H(\Omega)\), \(z_0\in\Omega\), \(\varphi&#x27;(z_0)\ne0\). Then \(\Omega\) contains a neighborhood \(V\) of \(z_0\) such that</p>
+<p>(a) \(\varphi:V\to\varphi(V)\) is one-to-one (and onto),</p>
+<p>(b) \(\varphi(V)\) is open,</p>
+<p>(c) \(\varphi^{-1}:\varphi(V)\to V\) is holomorphic and \((\varphi^{-1})&#x27;(w)=\dfrac{1}{\varphi&#x27;(\varphi^{-1}(w))}\).</p></div>
+<details class="bk proof"><summary class="bk-t">(a), (b), (c)</summary><p>(c) is as in Rudin, *Principles of Mathematical Analysis*, Ch. 5, Ex. 2.</p>
+<p>(a) By the lemma there is a neighborhood \(V\) of \(z_0\) such that for all \(z_1\ne z_2\in V\),</p>
+<div class="math">\[|\varphi(z_1)-\varphi(z_2)|\ge\tfrac12|\varphi&#x27;(z_0)|\,|z_1-z_2|&gt;0 .\]</div>
+<p>So \(\varphi\) is one-to-one on \(V\).</p>
+<p>(b) Let \(a\in V\). Claim: \(\varphi(a)\) is an interior point of \(\varphi(V)\). Choose \(r&gt;0\) with \(\bar D(a;r)\subset V\). Then \(|\varphi(a+re^{i\theta})-\varphi(a)|\ge\frac12|\varphi&#x27;(z_0)|r\). Choose \(c&lt;\frac14|\varphi&#x27;(z_0)|r\), so that \(|\varphi(a+re^{i\theta})-\varphi(a)|&gt;2c\). Let \(\lambda\in D(\varphi(a);c)\). Then</p>
+<div class="math">\[|\varphi(a+re^{i\theta})-\lambda|\ge|\varphi(a+re^{i\theta})-\varphi(a)|-|\varphi(a)-\lambda|&gt;2c-c=c .\]</div>
+<p>Suppose \(\varphi-\lambda\) has no zero in \(D(a;r)\). By the maximum modulus theorem,</p>
+<div class="math">\[\Big|\frac{1}{\varphi(a)-\lambda}\Big|\le\max_\theta\Big|\frac{1}{\varphi(a+re^{i\theta})-\lambda}\Big|&lt;\frac1c,\]</div>
+<p>so \(|\varphi(a)-\lambda|&gt;c\), contradicting \(\lambda\in D(\varphi(a);c)\). Hence \(\varphi(z&#x27;)=\lambda\) for some \(z&#x27;\in D(a;r)\), i.e. \(D(\varphi(a);c)\subset\varphi(D(a;r))\subset\varphi(V)\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (a)는 차분몫의 크기를 \(=|\varphi&#x27;(z_0)|\)로 적었지만 가까운 점에서 성립하는 것은 \(\ge\frac12|\varphi&#x27;(z_0)|\)이다. 역함수의 미분 공식은 \(z_0\)가 아니라 \(w\)에서의 식이다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.32 (local mapping property)</p><p>Suppose \(\Omega\) is a region, \(f\in H(\Omega)\) non-constant, \(z_0\in\Omega\), \(w_0=f(z_0)\), and \(m\) the multiplicity of the zero of \(f-w_0\) at \(z_0\). Then there are a neighborhood \(V\) of \(z_0\) in \(\Omega\), \(\varphi\in H(V)\) and a neighborhood \(W\) of \(\varphi(z_0)\) such that</p>
+<p>(a) \(f(z)=w_0+[\varphi(z)]^m\) on \(V\),</p>
+<p>(b) \(\varphi:V\to W\) is bi-holomorphic (\(\varphi\) and \(\varphi^{-1}\) holomorphic).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>We may assume \(\Omega\) is convex (a disc) and \(f(z)\ne w_0\) for \(z\in\Omega\setminus\{z_0\}\). Then</p>
+<div class="math">\[f(z)=w_0+(z-z_0)^m g(z),\qquad g\in H(\Omega),\ g \text{ has no zero in } \Omega .\]</div>
+<p>So \(g&#x27;/g\in H(\Omega)\), and by Theorem 10.14 there is \(h\in H(\Omega)\) with \(h&#x27;=g&#x27;/g\). Since</p>
+<div class="math">\[(g\,e^{-h})&#x27;=g&#x27;e^{-h}-gh&#x27;e^{-h}=e^{-h}(g&#x27;-g\,h&#x27;)=e^{-h}(g&#x27;-g&#x27;)=0,\]</div>
+<p>\(ge^{-h}=c\) for a constant \(c\ne0\), i.e. \(g=ce^h\). Define</p>
+<div class="math">\[\varphi(z)=(z-z_0)\,\big(c\,e^{h(z)}\big)^{1/m}\]</div>
+<p>(a holomorphic branch: \(c^{1/m}e^{h/m}\)). Then \(\varphi^m(z)=(z-z_0)^m c\,e^{h}=f(z)-w_0\), so (a) holds. Also \(\varphi(z_0)=0\) and \(\varphi&#x27;(z_0)\ne0\), so by the inverse function theorem there is an open \(V\ni z_0\) on which \(\varphi\) has a holomorphic inverse \(\varphi^{-1}:\varphi(V)\to V\). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정·보충</p><p>노트의 &quot;\(\varphi^m=f\)&quot;는 \(f-w_0\)이고, &quot;\(\varphi&#x27;(z_0)=0\)&quot;은 \(\ne0\)이다(0이면 역함수 정리를 쓸 수 없다). 영역을 원판으로 줄일 수 있는 이유는, 정리가 국소적이고 비상수 정칙함수의 영점은 고립되어 있기 때문이다.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 10.33 (open mapping theorem)</p><p>Suppose \(\Omega\) is a region and \(f\in H(\Omega)\) is non-constant. Then \(f\) is an open mapping.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(z_0\in\Omega\) and \(m,V,W,\varphi\) as above. We may assume \(W=D(0;r)\) (어떤 open set은 disc를 품는다). So \(\varphi:V\to D(0;r)\) is bi-holomorphic, \(V\) a neighborhood of \(z_0\), and</p>
+<div class="math">\[f(z_0)\in f(V)=f(z_0)+D(0;r)^m=f(z_0)+D(0;r^m)=D(f(z_0);r^m)\subset f(\Omega)\]</div>
+<p>(\(m\)제곱 사상은 반지름 \(r\) 원판을 반지름 \(r^m\) 원판 위로 보낸다). So \(f(z_0)\) is an interior point of \(f(\Omega)\). Hence \(f(\Omega)\) is open. ∎</p></details>
+<div class="bk thm"><p class="bk-t">Theorem</p><p>If \(f\in H(\Omega)\) is one-to-one on \(\Omega\), then \(f&#x27;(z)\ne0\) for all \(z\in\Omega\).</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>Suppose \(f&#x27;(z_0)=0\). \(f\) is non-constant, and \(f-f(z_0)\) has a zero of order \(m\ge2\) at \(z_0\). By 10.32, \(f=f(z_0)+\varphi^m\) near \(z_0\) with \(\varphi\) bi-holomorphic onto a disc \(D(0;r)\). The map \(\zeta\mapsto\zeta^m\) takes the same value at the \(m\ge2\) points \(\zeta e^{2\pi ik/m}\), so \(f\) is not one-to-one — a contradiction. ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 증명은 \(f(z)-f(a)=(z-a)f&#x27;(z_0)\) 꼴의 <strong>평균값 정리</strong>를 쓴다. 평균값 정리는 복소함수에서는 성립하지 않는다(예: \(e^{2\pi iz}\)). 위와 같이 10.32로 증명한다.</p></div></article><nav class="turn"><a href="10-14-uniform-convergence.html">← 10.14 콤팩트 균등수렴</a><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

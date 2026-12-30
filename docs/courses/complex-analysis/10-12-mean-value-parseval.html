@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>10.12 평균값 성질과 Parseval 항등식 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 10. Elementary Properties of Holomorphic Functions</p><article><h1>10.12 평균값 성질과 Parseval 항등식</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html" aria-current="page">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk thm"><p class="bk-t">Theorem (mean value property)</p><p>Let \(f\in H(\bar D(a;r))\) (닫힌 원판을 포함하는 열린집합에서 holo). Then</p>
+<div class="math">\[f(a)=\frac{1}{2\pi}\int_0^{2\pi}f(a+re^{i\theta})\,d\theta .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>By the CIF with \(\gamma(t)=a+re^{it}\),</p>
+<div class="math">\[f(a)=\frac{1}{2\pi i}\oint_{|\zeta-a|=r}\frac{f(\zeta)}{\zeta-a}\,d\zeta=\frac{1}{2\pi}\int_0^{2\pi}f(a+re^{i\theta})\,d\theta .\quad∎\]</div></details>
+<div class="bk thm"><p class="bk-t">Theorem 10.22 (Parseval&#x27;s identity)</p><p>If \(f\in H(\bar D(a;r))\), then</p>
+<div class="math">\[\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(a)}{n!}\right|^2r^{2n}=\frac{1}{2\pi}\int_0^{2\pi}|f(a+re^{i\theta})|^2\,d\theta .\]</div></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>For \(|z-a|\le r\), \(f(z)=\sum_{n=0}^{\infty}\dfrac{f^{(n)}(a)}{n!}(z-a)^n\), so</p>
+<div class="math">\[f(a+re^{i\theta})=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}r^n\,e^{in\theta}.\]</div>
+<p>Recall that \(\{e^{in\theta}\}_{n\in\mathbb Z}\) is an orthonormal basis of \(L^2\). Multiplying by \(e^{-in\theta}\),</p>
+<div class="math">\[f(a+re^{i\theta})e^{-in\theta}=\sum_{k=0}^{\infty}\frac{f^{(k)}(a)}{k!}r^k e^{i(k-n)\theta},\]</div>
+<p>and since \(\int_0^{2\pi}e^{i(k-n)\theta}d\theta\) is \(2\pi\) for \(k=n\) and \(0\) for \(k\ne n\),</p>
+<div class="math">\[\frac{f^{(n)}(a)}{n!}r^n=\frac{1}{2\pi}\int_0^{2\pi}f(a+re^{i\theta})\,e^{-in\theta}\,d\theta .\tag{*}\]</div>
+<p>Now write \(|f|^2=f\cdot\bar f\) and expand \(f\) (the series converges uniformly on the circle):</p>
+<div class="math">\[\frac{1}{2\pi}\int_0^{2\pi}|f(a+re^{i\theta})|^2d\theta
+=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}r^n\cdot\frac{1}{2\pi}\int_0^{2\pi}\overline{f(a+re^{i\theta})}\,e^{in\theta}\,d\theta .\]</div>
+<p>Since \(\overline{f(a+re^{i\theta})e^{-in\theta}}=\overline{f(a+re^{i\theta})}\,e^{in\theta}\), by \((*)\) the last integral is \(\overline{f^{(n)}(a)r^n/n!}\). Hence</p>
+<div class="math">\[\frac{1}{2\pi}\int_0^{2\pi}|f|^2d\theta=\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(a)}{n!}\right|^2r^{2n}.\quad∎\]</div></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 이 단계를 \(f(z)^2=f(z)\cdot f(z)\)로 적었다. 필요한 것은 \(f^2\)가 아니라 \(|f|^2=f\bar f\)이다.</p></div></article><nav class="turn"><a href="10-11-singularities.html">← 10.11 고립특이점</a><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

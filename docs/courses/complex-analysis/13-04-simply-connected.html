@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금융 데이터 수집·분석 작업 일지">
+<title>13.4 단순연결 영역 · 꼬물이 기록창고</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="../../style.css?v=72000e26">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header><div class="visits">오늘 - / 전체 -</div><a class="brand" href="../../index.html">꼬물이 기록창고</a><nav aria-label="주 메뉴"><a href="../../index.html">홈</a><a href="../../notes/index.html">일지</a><a href="../../changelog.html">로그</a><a href="../../methods.html">방법론</a><a href="../../projects/index.html">프로젝트</a><a href="../../research/index.html">연구</a><a href="../../courses/index.html" aria-current="page">전공</a></nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>
+<main id="main">
+<p class="meta"><a href="index.html">복소해석학 (Complex Analysis)</a> · Chapter 13. Approximations by Rational Functions</p><article><h1>13.4 단순연결 영역</h1><details class="side"><summary>목차</summary><h3>Chapter 10. Elementary Properties of Holomorphic Functions</h3><ol class="toc"><li><a href="10-01-holomorphic.html">10.1 복소미분과 정칙함수</a></li><li><a href="10-02-power-series.html">10.2 거듭제곱급수</a></li><li><a href="10-03-cauchy-type-integral.html">10.3 적분으로 정의한 정칙함수</a></li><li><a href="10-04-line-integral.html">10.4 경로를 따른 적분</a></li><li><a href="10-05-index.html">10.5 회전수 (Index)</a></li><li><a href="10-06-cauchy-triangle.html">10.6 국소 Cauchy 정리 — 삼각형</a></li><li><a href="10-07-cauchy-convex.html">10.7 볼록집합에서의 Cauchy 정리</a></li><li><a href="10-08-cauchy-formula.html">10.8 Cauchy 적분공식</a></li><li><a href="10-09-series-morera.html">10.9 멱급수 표현과 Morera 정리</a></li><li><a href="10-10-zeros.html">10.10 영점과 항등정리</a></li><li><a href="10-11-singularities.html">10.11 고립특이점</a></li><li><a href="10-12-mean-value-parseval.html">10.12 평균값 성질과 Parseval 항등식</a></li><li><a href="10-13-maximum-modulus.html">10.13 최대절댓값 원리와 Liouville</a></li><li><a href="10-14-uniform-convergence.html">10.14 콤팩트 균등수렴</a></li><li><a href="10-15-open-mapping.html">10.15 열린사상 정리</a></li><li><a href="10-16-global-cauchy.html">10.16 전역 Cauchy 정리</a></li><li><a href="10-17-homotopy.html">10.17 Homotopy와 변형 정리</a></li><li><a href="10-18-residue.html">10.18 유리형함수와 유수 정리</a></li><li><a href="10-19-argument-rouche.html">10.19 편각 원리와 Rouché 정리</a></li></ol><h3>Chapter 11. Harmonic Functions</h3><ol class="toc"><li><a href="11-01-cauchy-riemann.html">11.1 Cauchy–Riemann 방정식</a></li><li><a href="11-02-harmonic.html">11.2 조화함수</a></li><li><a href="11-03-poisson-kernel.html">11.3 Poisson 핵</a></li><li><a href="11-04-poisson-integral.html">11.4 Poisson 적분</a></li><li><a href="11-05-poisson-representation.html">11.5 조화함수의 Poisson 표현</a></li><li><a href="11-06-harnack.html">11.6 Harnack 부등식과 Harnack 정리</a></li><li><a href="11-07-mean-value-converse.html">11.7 평균값 성질의 역</a></li><li><a href="11-08-schwarz-reflection.html">11.8 Schwarz 반사 원리</a></li><li><a href="11-09-arzela-ascoli.html">11.9 Arzelà–Ascoli 정리</a></li><li><a href="11-10-boundary-lp.html">11.10 Poisson 적분의 경계 거동 (Lp)</a></li><li><a href="11-11-hardy-measures.html">11.11 조화 Hardy 공간과 측도의 Poisson 적분</a></li><li><a href="11-12-maximal-functions.html">11.12 비접선 접근 영역과 극대함수</a></li><li><a href="11-13-nontangential-limits.html">11.13 비접선 극한</a></li><li><a href="11-14-h-infinity.html">11.14 H∞의 경계값</a></li></ol><h3>Chapter 12. The Maximum Modulus Principle</h3><ol class="toc"><li><a href="12-01-schwarz-lemma.html">12.1 Schwarz 보조정리</a></li><li><a href="12-02-mobius-schwarz-pick.html">12.2 Möbius 변환과 Schwarz–Pick</a></li><li><a href="12-03-phragmen-lindelof.html">12.3 Phragmén–Lindelöf 방법과 3선 정리</a></li></ol><h3>Chapter 13. Approximations by Rational Functions</h3><ol class="toc"><li><a href="13-01-riemann-sphere.html">13.1 Riemann 구면과 무한대의 특이점</a></li><li><a href="13-02-cycles-cauchy.html">13.2 방향 선분과 compact 집합의 Cauchy 공식</a></li><li><a href="13-03-runge.html">13.3 Runge 정리</a></li><li><a href="13-04-simply-connected.html" aria-current="page">13.4 단순연결 영역</a></li></ol><h3>Chapter 14. Conformal Mapping</h3><ol class="toc"><li><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환</a></li><li><a href="14-02-normal-families.html">14.2 정규족, Montel, Hurwitz</a></li><li><a href="14-03-riemann-mapping.html">14.3 Riemann 사상 정리</a></li></ol><h3>Chapter 15. Zeros of Holomorphic Functions</h3><ol class="toc"><li><a href="15-01-infinite-products.html">15.1 무한곱</a></li><li><a href="15-02-weierstrass.html">15.2 Weierstrass 인수분해 정리</a></li></ol></details><div class="bk def"><p class="bk-t">Recall</p><p>A closed curve \(\gamma\) in \(X\) is <strong>null-homotopic</strong> if it is homotopic to a constant curve. If every closed curve in \(X\) is null-homotopic, \(X\) is <strong>simply connected</strong>.</p></div>
+<div class="bk thm"><p class="bk-t">Theorem 13.11</p><p>For a region \(\Omega\subset\mathbb C\), the following are equivalent.</p>
+<p>(a) \(\Omega\) is homeomorphic to \(\mathbb D=D(0;1)\).</p>
+<p>(b) \(\Omega\) is simply connected.</p>
+<p>(c) \(\operatorname{Ind}_\gamma=0\) on \(S^2\setminus\Omega\) for every closed path \(\gamma\) in \(\Omega\).</p>
+<p>(d) \(S^2\setminus\Omega\) is connected.</p>
+<p>(e) Every \(f\in H(\Omega)\) is a u.o.c.s. limit of polynomials.</p>
+<p>(f) \(\int_\gamma f(z)\,dz=0\) for every \(f\in H(\Omega)\) and every closed path \(\gamma\) in \(\Omega\).</p>
+<p>(g) Every \(f\in H(\Omega)\) has \(F\in H(\Omega)\) with \(F&#x27;=f\).</p>
+<p>(h) Every zero free \(f\in H(\Omega)\) has \(g\in H(\Omega)\) with \(f=e^g\).</p>
+<p>(j) Every zero free \(f\in H(\Omega)\) has \(\varphi\in H(\Omega)\) with \(f=\varphi^2\).</p></div>
+<div class="bk note"><p class="bk-t">Remark</p><p>(h)는 \(f\)가 \(\Omega\)에서 <strong>holomorphic logarithm</strong>을 가진다는 뜻이고, (j)는 <strong>holomorphic square root</strong>를 가진다는 뜻이다.</p></div>
+<details class="bk proof"><summary class="bk-t">(a) ⇒ (b) ⇒ (c)</summary><p>(a) ⇒ (b): trivial (\(\mathbb D\) is simply connected).</p>
+<p>(b) ⇒ (c): \(\gamma\) is homotopic to a constant path, whose index is \(0\); apply Theorem 10.40.</p></details>
+<details class="bk proof"><summary class="bk-t">(c) ⇒ (d)</summary><p>Suppose not: \(S^2\setminus\Omega=K\cup H\) with \(K,H\) nonempty closed and disjoint; WLOG \(\infty\in H\). Let \(W=\Omega\cup K=S^2\setminus H\), which is open in \(\mathbb C\), and \(K\subset W\) is compact (\(\infty\notin K\)). By Theorem 13.5 there is a cycle \(\Gamma\) in \(W\setminus K=\Omega\) with</p>
+<div class="math">\[f(z)=\frac{1}{2\pi i}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta\qquad(z\in K,\ f\in H(W)).\]</div>
+<p>With \(f=1\): \(\operatorname{Ind}_\Gamma=1\) on \(K\). But \(\Gamma\) is a cycle in \(\Omega\) and \(K\subset S^2\setminus\Omega\), so (c) gives \(\operatorname{Ind}_\Gamma=0\) on \(K\). Contradiction.</p></details>
+<details class="bk proof"><summary class="bk-t">(d) ⇒ (e) ⇒ (f)</summary><p>(d) ⇒ (e): Runge (Theorem 13.9 with \(A=\{\infty\}\); compact set 위에서는 13.7).</p>
+<p>(e) ⇒ (f): take polynomials \(P_n\to f\) u.o.c.s. Then</p>
+<div class="math">\[\int_\gamma f(z)\,dz=\lim_{n\to\infty}\int_\gamma P_n(z)\,dz=0\]</div>
+<p>by Cauchy&#x27;s theorem (따라서 경계에 상관없이 \(f\)의 적분은 \(0\)).</p></details>
+<details class="bk proof"><summary class="bk-t">(f) ⇒ (g)</summary><p>Fix \(z_0\in\Omega\) and define \(F(z)=\int_{\Gamma(z)}f(\zeta)\,d\zeta\), where \(\Gamma(z)\) is any path in \(\Omega\) from \(z_0\) to \(z\) (well-defined by (f)). Let \(a\in\Omega\), \(D(a;r)\subset\Omega\). For \(z\in D(a;r)\), \(z\ne a\),</p>
+<div class="math">\[\frac{F(z)-F(a)}{z-a}=\frac{1}{z-a}\int_{[a,z]}f(\zeta)\,d\zeta\;\to f(a)\]</div>
+<p>by continuity of \(f\). So \(F&#x27;=f\) on \(\Omega\).</p></details>
+<details class="bk proof"><summary class="bk-t">(g) ⇒ (h) ⇒ (j) ⇒ (a)</summary><p>(g) ⇒ (h): \(f\) is zero free, so \(f&#x27;/f\in H(\Omega)\) and there is \(F\) with \(F&#x27;=f&#x27;/f\). Then</p>
+<div class="math">\[(e^{-F}f)&#x27;=-F&#x27;e^{-F}f+e^{-F}f&#x27;=0,\]</div>
+<p>so \(f=\text{const}\cdot e^F=e^g\) for some \(g\) (\(g=\log f\)).</p>
+<p>(h) ⇒ (j): \(f=e^g=(e^{g/2})^2\); take \(\varphi=e^{g/2}\).</p>
+<p>(j) ⇒ (a): \(\Omega=\mathbb C\)이면 \(z\mapsto z/(1+|z|)\)가 위상동형이고, \(\Omega\ne\mathbb C\)이면 Riemann mapping theorem(14.8, 증명에서 (j)만 쓴다). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (g) ⇒ (h)에는 \(F&#x27;=(1/f)&#x27;=f&#x27;/f\)라고 적혀 있다. 필요한 것은 \(F&#x27;=f&#x27;/f\)이다. (d) ⇒ (e)는 영역 \(\Omega\) 전체에 대한 근사이므로 13.7보다 13.9를 쓰는 것이 정확하다.</p></div></article><nav class="turn"><a href="13-03-runge.html">← 13.3 Runge 정리</a><a href="14-01-angles-lft.html">14.1 각 보존과 일차분수변환 →</a></nav>
+</main>
+<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
+<script src="../../app.js?v=f8675aa9"></script>
+</body>
+</html>

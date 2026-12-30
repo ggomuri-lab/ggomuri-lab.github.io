@@ -56,6 +56,15 @@ article h2{margin-top:36px}.series{margin-top:48px;border-top:1px solid var(--li
 .series [aria-current]{color:var(--fg);font-weight:600}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;padding-top:16px;padding-bottom:28px}
 .flow [data-id]:focus{outline:none}.flow [data-id]:focus rect{stroke:var(--acc)}
+.bk{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:18px 0}.bk-t{font-weight:600;margin:4px 0}
+summary.bk-t{cursor:pointer;font-weight:500}details.proof[open]>summary{margin-bottom:8px}
+.bk.def{border-color:var(--acc)}.bk.thm{border-color:#3f9a68}.bk.proof{border-color:var(--line)}.bk.proof>.bk-t{color:var(--sub);font-style:italic}
+.bk.fix{border-color:#c2503f}.bk.fix>.bk-t{color:#c2503f}
+.books{list-style:none;padding:0;margin:0}.books li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.books p{margin:4px 0;font-size:14.5px}.books span{color:var(--sub);font-size:13px}
+.cover{width:96px;height:auto;flex:none;border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.25)}article .cover,h1+.cover{display:block;width:140px;margin:8px 0 16px}
+.toc{margin:4px 0 12px}.toc a[aria-current]{color:var(--fg);font-weight:600}.side{font-size:14px;margin:8px 0 20px}.side summary{cursor:pointer;color:var(--sub)}
+.turn{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+article .math{margin:14px 0;font-size:16px}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container[display=true]{display:block}
 .log{list-style:none;padding:8px 12px;margin:0;max-height:60vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:4px;background:var(--code);font:13px/1.6 ui-monospace,Consolas,monospace}
 .log li{display:grid;grid-template-columns:88px 130px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}.log li p{margin:0}
 .log time,.log span{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log li:target p{color:var(--acc)}
