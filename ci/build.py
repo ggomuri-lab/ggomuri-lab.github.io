@@ -102,6 +102,8 @@ def build(source: Path, out: Path, preview: bool) -> int:
             text = text.replace("<body>", "<body>\n" + banner, 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
         page.write_text(text, encoding="utf-8")
     (out / "manage.html").write_text(manage_page(source, preview), encoding="utf-8")
+    if (source / "static").is_dir():  # finished pages (e.g. password-locked ones), published exactly as written
+        shutil.copytree(source / "static", out, dirs_exist_ok=True)
     if not preview:  # one editor, on the published site; it always writes to the preview branch
         (out / "edit.html").write_text(editor.page(REPO, site_build.NAV), encoding="utf-8")
     if preview:  # looking at a preview does not count as a visit
