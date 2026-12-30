@@ -30,12 +30,12 @@
 <div class="math">\[g(z)=\begin{cases}(z-a)^{-m}f(z), &amp; z\in\Omega\setminus\{a\},\\ c_m, &amp; z=a.\end{cases}\]</div>
 <p>Then clearly \(g\in H(\Omega)\) and \(f(z)=(z-a)^m g(z)\). ∎</p></details>
 <div class="bk thm"><p class="bk-t">Corollary</p><p>If \(f\in H(\Omega)\) (\(\Omega\) a region) and \(f\not\equiv0\), then \(Z(f)\) is at most countable (finite or countable).</p></div>
-<details class="bk proof"><summary class="bk-t">Proof</summary><p>\(Z(f)\) uncountable이면 \(\Omega\) 안에 극한점이 생긴다(Bolzano–Weierstrass).</p></details>
-<div class="bk note"><p class="bk-t">보충</p><p>\(\Omega\)는 compact 집합의 가산 합집합이다. 각 compact 집합에 영점이 무한히 많으면 그 안에 극한점이 있으므로, 극한점이 없으면 영점은 가산 개다.</p></div>
+<details class="bk proof"><summary class="bk-t">Proof</summary><p>\(Z(f)\) uncountable이면 \(\Omega\) 안에 limit point가 생긴다(Bolzano–Weierstrass).</p></details>
+<div class="bk note"><p class="bk-t">보충</p><p>\(\Omega\)는 compact set의 countable union이다. 각 compact set에 zero가 무한히 많으면 그 안에 limit point가 있으므로, limit point가 없으면 zero는 countable 개다.</p></div>
 <div class="bk thm"><p class="bk-t">Corollary (Identity theorem)</p><p>Let \(\Omega\) be a region, \(f,g\in H(\Omega)\), and \(z_n\to z_0\) in \(\Omega\) with \(z_n\ne z_0\).</p>
 <p>(1) If \(f(z_n)=0\) for all \(n\in\mathbb N\), then \(f\equiv0\).</p>
 <p>(2) If \(f(z_n)=g(z_n)\) for all \(n\in\mathbb N\), then \(f\equiv g\).</p></div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(z_n\ne z_0\) 조건이 없다. 이 조건이 없으면 \(z_n=z_0\)인 상수열로도 가정이 성립해 정리가 거짓이 된다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(z_n\ne z_0\) 조건이 없다. 이 조건이 없으면 \(z_n=z_0\)인 constant sequence로도 가정이 성립해 theorem이 거짓이 된다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>(1) \(z_0\) is a limit point of \(Z(f)\), so by 10.18, \(Z(f)=\Omega\), i.e. \(f\equiv0\).</p>
 <p>(2) Put \(h=f-g\). Then \(z_0\) is a limit point of \(Z(h)\), so \(h\equiv0\) by (1). Therefore \(f\equiv g\). ∎</p></details>
 <div class="bk note"><p class="bk-t">If \(\Omega\) is not connected, the theorem fails</p><p>If \(\Omega=\Omega_0\cup\Omega_1\) with \(\Omega_0,\Omega_1\) disjoint open sets, put</p>

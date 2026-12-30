@@ -32,17 +32,17 @@
 <div class="bk thm"><p class="bk-t">Schwarz–Pick lemma</p><p>\(f: \mathbb D\to\mathbb D\)가 holomorphic이라 하자. 그러면</p>
 <p>(1) 모든 \(z,w\in\mathbb D\)에서 \(\displaystyle\Big|\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\Big|\le\Big|\frac{z-w}{1-\bar wz}\Big|\),</p>
 <p>(2) 모든 \(z\in\mathbb D\)에서 \(\displaystyle|f&#x27;(z)|\le\frac{1-|f(z)|^2}{1-|z|^2}\).</p>
-<p>어떤 \(z\ne w\)에서 (1)의 등호, 또는 \(z=w\)에서 (2)의 등호가 성립할 필요충분조건은 어떤 \(\lambda\in\mathbb T\)에 대해 \(f(z)=\varphi_{-f(w)}(\lambda\varphi_w(z))\)이다.</p></div>
+<p>어떤 \(z\ne w\)에서 (1)의 equality, 또는 \(z=w\)에서 (2)의 equality가 성립할 필요충분조건은 어떤 \(\lambda\in\mathbb T\)에 대해 \(f(z)=\varphi_{-f(w)}(\lambda\varphi_w(z))\)이다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(z,w\in\mathbb D\)라 하고 다음에 Schwarz lemma를 적용한다.</p>
 <div class="math">\[g=\varphi_{f(w)}\circ f\circ\varphi_{-w}:\mathbb D\to\mathbb D,\qquad g(z)=\frac{f(\varphi_{-w}(z))-f(w)}{1-\overline{f(w)}f(\varphi_{-w}(z))}.\]</div>
 <p>그러면 \(g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0\)이다. 따라서 \(|g(z)|\le|z|\), \(|g&#x27;(0)|\le1\)이다. \(z\)를 \(\varphi_w(z)\)로 바꾸면 (1)을 얻고, \(g&#x27;(0)=\varphi_{f(w)}&#x27;(f(w))\,f&#x27;(w)\,\varphi_{-w}&#x27;(0)\)을 계산하면 (2)를 얻는다. ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (1) 왼쪽 분모는 \(1-\overline{f(z)}f(w)\)로 적혀 있다(절댓값은 같다). 증명 속 \(g(z)\)의 분자 \(z-f(\varphi_{-w}(z))\)는 \(f(\varphi_{-w}(z))-f(w)\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (1) 왼쪽 denominator는 \(1-\overline{f(z)}f(w)\)로 적혀 있다(absolute value는 같다). 증명 속 \(g(z)\)의 numerator \(z-f(\varphi_{-w}(z))\)는 \(f(\varphi_{-w}(z))-f(w)\)이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 12.6</p><p>\(f\in H(\mathbb D)\)가 \(\mathbb D\)를 \(\mathbb D\) 위로 one-to-one onto로 보낸다고 하자. 그러면 \(f(\alpha)=0\)인 \(\alpha\in\mathbb D\)와 \(\lambda\in\mathbb T\)가 있어 \(f=\lambda\varphi_\alpha\)이다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(f(\alpha)=0\)인 \(\alpha\)는 유일하다. \(g=f^{-1}:\mathbb D\to\mathbb D\)는 inverse mapping theorem에 의해 holomorphic이고 \(g(0)=\alpha\)이다. Schwarz–Pick에 의해</p>
 <div class="math">\[|f&#x27;(\alpha)|\le\frac{1-|f(\alpha)|^2}{1-|\alpha|^2}=\frac{1}{1-|\alpha|^2},\qquad|g&#x27;(0)|\le\frac{1-|g(0)|^2}{1-0^2}=1-|\alpha|^2 .\]</div>
-<p>따라서 \(|f&#x27;(\alpha)\,g&#x27;(0)|\le1\)이다. 그런데 \(g\circ f=\mathrm{id}\)에서 \((g\circ f)&#x27;(\alpha)=g&#x27;(f(\alpha))f&#x27;(\alpha)=g&#x27;(0)f&#x27;(\alpha)=1\)이다. 그러므로 두 부등식 모두 등호이다.</p>
+<p>따라서 \(|f&#x27;(\alpha)\,g&#x27;(0)|\le1\)이다. 그런데 \(g\circ f=\mathrm{id}\)에서 \((g\circ f)&#x27;(\alpha)=g&#x27;(f(\alpha))f&#x27;(\alpha)=g&#x27;(0)f&#x27;(\alpha)=1\)이다. 그러므로 두 inequality 모두 equality이다.</p>
 <div class="math">\[|f&#x27;(\alpha)|=\frac{1}{1-|\alpha|^2}=\varphi_\alpha&#x27;(\alpha),\qquad|g&#x27;(0)|=1-|\alpha|^2 .\]</div>
-<p>Schwarz–Pick의 등호 조건에 의해 상수 \(\lambda\in\mathbb T\)로 \(f=\lambda\varphi_\alpha\)이다. ∎</p></details>
+<p>Schwarz–Pick의 equality 조건에 의해 constant \(\lambda\in\mathbb T\)로 \(f=\lambda\varphi_\alpha\)이다. ∎</p></details>
 <div class="bk fix"><p class="bk-t">교정</p><p>노트의 마지막 줄 &quot;\(f(\alpha)=\lambda\varphi_\alpha\)&quot;는 \(f=\lambda\varphi_\alpha\)이다.</p></div></article><nav class="turn"><a href="12-01-schwarz-lemma.html">← 12.1 The Schwarz Lemma</a><a href="12-03-phragmen-lindelof.html">12.3 The Phragmén–Lindelöf Method and the Three-Lines Theorem →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>

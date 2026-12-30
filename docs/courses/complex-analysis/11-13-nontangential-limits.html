@@ -18,11 +18,11 @@
 <p>This limit is denoted by \(F^*(e^{i\theta})=L\). (\(z\in\Omega_\alpha\) 조건이 없으면 성립이 깨질 수 있다.)</p></div>
 <div class="bk def"><p class="bk-t">Recall (symmetric derivative)</p><div class="math">\[D\mu(e^{i\theta})=\lim_{\delta\to0}\frac{\mu(I_\delta(e^{i\theta}))}{\sigma(I_\delta)} .\]</div></div>
 <div class="bk thm"><p class="bk-t">Theorem 11.22</p><p>Let \(\mu\in M(\mathbb T)\), \(\mu\ge0\). If \(D\mu(e^{i\theta})=0\) for some \(e^{i\theta}\), then \(P[\mu]^*(e^{i\theta})=0\).</p></div>
-<details class="bk proof"><summary class="bk-t">가까운 부분을 잘라낸 측도</summary><p>Let \(\varepsilon&gt;0\). There is \(\delta_0&gt;0\) such that \(\mu(I_\delta)/\sigma(I_\delta)&lt;\varepsilon\) for \(0&lt;\delta\le\delta_0\). Let \(\mu_0(E)=\mu(E\cap I_{\delta_0}(e^{i\theta}))\) (restriction of \(\mu\)).</p>
+<details class="bk proof"><summary class="bk-t">가까운 부분을 잘라낸 measure</summary><p>Let \(\varepsilon&gt;0\). There is \(\delta_0&gt;0\) such that \(\mu(I_\delta)/\sigma(I_\delta)&lt;\varepsilon\) for \(0&lt;\delta\le\delta_0\). Let \(\mu_0(E)=\mu(E\cap I_{\delta_0}(e^{i\theta}))\) (restriction of \(\mu\)).</p>
 <p>If \(\delta&lt;\delta_0\), then \(I_\delta\subset I_{\delta_0}\), so \(\dfrac{\mu_0(I_\delta)}{\sigma(I_\delta)}=\dfrac{\mu(I_\delta)}{\sigma(I_\delta)}&lt;\varepsilon\).</p>
 <p>If \(\delta\ge\delta_0\), then \(\sigma(I_\delta)\ge\sigma(I_{\delta_0})\), so \(\dfrac{\mu_0(I_\delta)}{\sigma(I_\delta)}=\dfrac{\mu(I_{\delta_0})}{\sigma(I_\delta)}\le\dfrac{\mu(I_{\delta_0})}{\sigma(I_{\delta_0})}&lt;\varepsilon\).</p>
 <p>Therefore \(M\mu_0(e^{i\theta})\le\varepsilon\).</p></details>
-<details class="bk proof"><summary class="bk-t">두 적분으로 나누기</summary><p>Let \(\alpha\in(0,1)\). By Theorem 11.20, \(c_\alpha N_\alpha P[\mu_0](e^{i\theta})\le M\mu_0(e^{i\theta})\le\varepsilon\). So for \(z\in\Omega_\alpha(e^{i\theta})\),</p>
+<details class="bk proof"><summary class="bk-t">두 integral로 나누기</summary><p>Let \(\alpha\in(0,1)\). By Theorem 11.20, \(c_\alpha N_\alpha P[\mu_0](e^{i\theta})\le M\mu_0(e^{i\theta})\le\varepsilon\). So for \(z\in\Omega_\alpha(e^{i\theta})\),</p>
 <div class="math">\[\int_{I_{\delta_0}}P(z,e^{it})\,d\mu(e^{it})=P[\mu_0](z)\le N_\alpha P[\mu_0](e^{i\theta})\le\frac{\varepsilon}{c_\alpha}.\]</div>
 <p>Since the closure of \(\Omega_\alpha(e^{i\theta})\) meets \(\mathbb T\) only at \(e^{i\theta}\), \(\tau=\operatorname{dist}(\Omega_\alpha(e^{i\theta}),\ \mathbb T\setminus I_{\delta_0}(e^{i\theta}))&gt;0\). Hence</p>
 <div class="math">\[\int_{\mathbb T\setminus I_{\delta_0}}\frac{1-|z|^2}{|e^{it}-z|^2}\,d\mu\le\frac{1}{\tau^2}(1-|z|^2)\,\mu(\mathbb T)\to0\quad\text{as }z\to e^{i\theta}.\]</div>

@@ -25,15 +25,15 @@
 <div class="bk thm"><p class="bk-t">Theorem 10.23 (Liouville)</p><p>모든 bounded entire function은 constant이다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(\mathbb C\)에서 \(|f|\le M\)이라 하자. 임의의 \(r&gt;0\)에 대해 \(a=0\)에서 Parseval&#x27;s identity를 쓰면</p>
 <div class="math">\[M^2\ge\frac{1}{2\pi}\int_0^{2\pi}|f(re^{i\theta})|^2d\theta=\sum_{n=0}^{\infty}\left|\frac{f^{(n)}(0)}{n!}\right|^2r^{2n}.\]</div>
-<p>\(r\to\infty\)일 때 우변이 bounded이므로 모든 \(n\ge1\)에서 \(f^{(n)}(0)=0\)이다. 따라서 \(f(z)=f(0)\)이다. ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 &quot;\(M^2\ge|f(0)|^2=\frac{1}{2\pi}\int|f|^2\) (by MVP)&quot;로 적었다. 평균값 성질은 \(f\) 자체에 대한 등식이고 \(|f(0)|^2\)에는 부등식 \(\le\)만 성립한다. 필요한 것은 \(M^2\ge\frac1{2\pi}\int|f|^2\)이다.</p></div>
+<p>\(r\to\infty\)일 때 우side가 bounded이므로 모든 \(n\ge1\)에서 \(f^{(n)}(0)=0\)이다. 따라서 \(f(z)=f(0)\)이다. ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 &quot;\(M^2\ge|f(0)|^2=\frac{1}{2\pi}\int|f|^2\) (by MVP)&quot;로 적었다. mean value property는 \(f\) 자체에 대한 등식이고 \(|f(0)|^2\)에는 inequality \(\le\)만 성립한다. 필요한 것은 \(M^2\ge\frac1{2\pi}\int|f|^2\)이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 10.25 (fundamental theorem of algebra)</p><p>degree \(n\)인 모든 complex polynomial은 multiplicity를 세어 정확히 \(n\)개의 zero를 갖는다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(P(z)=a_nz^n+a_{n-1}z^{n-1}+\dots+a_0\), \(a_n\ne0\), \(n\ge1\)이라 하자. 그러면</p>
 <div class="math">\[|P(z)|\ge|z|^n\left(|a_n|-\frac{|a_{n-1}|}{|z|}-\dots-\frac{|a_1|}{|z|^{n-1}}-\frac{|a_0|}{|z|^n}\right)\longrightarrow\infty\quad\text{as }|z|\to\infty .\]</div>
-<p>\(\min_{|z|=r}|P(z)|&gt;|P(0)|\)인 \(r&gt;0\)를 택한다. \(P\)가 zero를 갖지 않으면 \(f=1/P\)는 entire이고 \(|f(0)|&gt;\max_{|z|=r}|f(z)|\)가 되어 maximum modulus theorem에 모순이다 (entire 함수가 상수가 아니면 최댓값을 가질 수 없다). 따라서 \(P\)는 적어도 하나의 zero를 갖는다.</p>
+<p>\(\min_{|z|=r}|P(z)|&gt;|P(0)|\)인 \(r&gt;0\)를 택한다. \(P\)가 zero를 갖지 않으면 \(f=1/P\)는 entire이고 \(|f(0)|&gt;\max_{|z|=r}|f(z)|\)가 되어 maximum modulus theorem에 contradiction이다 (entire function이 constant이 아니면 maximum를 가질 수 없다). 따라서 \(P\)는 적어도 하나의 zero를 갖는다.</p>
 <div class="math">\[P(z)=(z-z_1)\,Q(z),\qquad\deg Q=n-1 .\]</div>
 <p>같은 논법을 계속하면 \(P(z)=a_n(z-z_1)(z-z_2)\cdots(z-z_n)\)이다. ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 아래로부터의 평가에는 괄호 안이 \(+\)로 되어 있다. 하한은 삼각부등식에 따라 \(|a_n|\)에서 나머지를 <strong>빼야</strong> 한다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 아래로부터의 평가에는 괄호 안이 \(+\)로 되어 있다. lower bound는 triangle inequality에 따라 \(|a_n|\)에서 나머지를 <strong>빼야</strong> 한다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 10.26 (Cauchy estimates)</p><p>\(f\in H(\bar D(a;r))\)이면</p>
 <div class="math">\[\left|\frac{f^{(n)}(a)}{n!}\right|\le\frac{1}{r^n}\max_{|z-a|=r}|f(z)| .\]</div></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(z=a+re^{i\theta}\)로 두고 Parseval&#x27;s identity를 쓰면</p>

@@ -18,18 +18,18 @@
 <details class="bk proof"><summary class="bk-t">유일성과 \(F\in H(\Omega^+\cup\Omega^-)\cap C(\Omega)\)</summary><p>유일성은 identity theorem에서 나온다. \(f\)가 \(L\)에서 real이므로 두 식은 \(L\)에서 일치하고, 따라서 \(F\in C(\Omega)\)이다.</p>
 <p>\(\Omega^-\)에서의 holomorphicity: \(\Omega^+\)의 점 근처에서 \(f(z)=\sum a_n(z-c)^n\)이면</p>
 <div class="math">\[\overline{f(\bar z)}=\overline{\sum a_n(\bar z-c)^n}=\sum\overline{a_n}\,(z-\bar c)^n,\]</div>
-<p>는 \(\bar c\in\Omega^-\) 중심의 power series이다.</p></details>
-<p>\(\Delta\cap L\ne\emptyset\)인 모든 closed triangle \(\Delta\subset\Omega\)에서 \(\int_{\partial\Delta}F\,dz=0\)임을 보이면 충분하다 (\(L\)과 겹치지 않는 삼각형에서는 이미 \(F\)가 holo).</p>
+<p>는 \(\bar c\in\Omega^-\) center의 power series이다.</p></details>
+<p>\(\Delta\cap L\ne\emptyset\)인 모든 closed triangle \(\Delta\subset\Omega\)에서 \(\int_{\partial\Delta}F\,dz=0\)임을 보이면 충분하다 (\(L\)과 겹치지 않는 triangle에서는 이미 \(F\)가 holo).</p>
 <details class="bk proof"><summary class="bk-t">Case 1: \(L\cap\Delta\)가 한 점 (vertex)</summary><p>그 vertex에서 작은 triangle \(\Delta_\varepsilon\)를 잘라낸다. \(\Delta\)의 나머지는 \(L\)과 만나지 않으므로</p>
 <div class="math">\[\int_{\partial\Delta}F\,dz=\int_{\partial\Delta_\varepsilon}F\,dz\qquad\forall\varepsilon&gt;0 .\]</div>
-<p>\(F\)는 \(\Delta\)에서 bounded이고 \(\partial\Delta_\varepsilon\)의 길이가 \(0\)으로 가므로 우변은 \(\to0\)이다.</p></details>
-<details class="bk proof"><summary class="bk-t">Case 2: \(\Delta\)의 한 변이 \(L\) 위에 있을 때</summary><p>\(\Delta\)를 안쪽으로 조금 밀어 \(L\)과 만나지 않는 삼각형 \(\Delta_\varepsilon\)를 잡는다(꼭짓점이 \(\Delta\)의 꼭짓점으로 수렴). 그러면 \(\int_{\partial\Delta_\varepsilon}F\,dz=0\)이고, \(F\)가 \(\Delta\)에서 uniformly continuous이므로</p>
+<p>\(F\)는 \(\Delta\)에서 bounded이고 \(\partial\Delta_\varepsilon\)의 length가 \(0\)으로 가므로 우side는 \(\to0\)이다.</p></details>
+<details class="bk proof"><summary class="bk-t">Case 2: \(\Delta\)의 한 side이 \(L\) 위에 있을 때</summary><p>\(\Delta\)를 안쪽으로 조금 밀어 \(L\)과 만나지 않는 triangle \(\Delta_\varepsilon\)를 잡는다(vertex가 \(\Delta\)의 vertex로 convergence). 그러면 \(\int_{\partial\Delta_\varepsilon}F\,dz=0\)이고, \(F\)가 \(\Delta\)에서 uniformly continuous이므로</p>
 <div class="math">\[\int_{\partial\Delta}F\,dz=\lim_{\varepsilon\to0}\int_{\partial\Delta_\varepsilon}F\,dz=0 .\]</div></details>
-<div class="bk note"><p class="bk-t">노트의 직사각형 계산</p><p>한 변 \([\alpha,\beta]\)가 \(L\) 위에 있는 직사각형에서는, \(L\)에서 떨어진 부분의 적분이 \(0\)이므로 높이 \(\varepsilon\)인 띠만 남는다:</p>
+<div class="bk note"><p class="bk-t">노트의 rectangle 계산</p><p>한 side \([\alpha,\beta]\)가 \(L\) 위에 있는 rectangle에서는, \(L\)에서 떨어진 부분의 integral이 \(0\)이므로 높이 \(\varepsilon\)인 띠만 남는다:</p>
 <div class="math">\[\int_{\partial(\text{strip})}F\,dz=\int_\alpha^\beta\big[F(x)-F(x+i\varepsilon)\big]dx+i\int_0^\varepsilon\big[F(\beta+it)-F(\alpha+it)\big]dt .\]</div>
-<p>첫 항은 균등수렴으로 \(\to0\). 둘째 항은 \(|F|\le M\)이므로 크기가 \(\varepsilon\cdot2M\to0\) (\(\varepsilon\)은 구간의 길이).</p></div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 삼각형의 적분을 그림에서 곧바로 직사각형의 적분 \(\int_{\partial\square}\)으로 바꾼다. 두 영역의 차이 부분도 \(L\)에 닿으므로 그대로는 성립을 말하기 어렵다. 위의 Case 2는 삼각형을 직접 안쪽으로 미는 방법으로 바꿨다.</p></div>
-<details class="bk proof"><summary class="bk-t">Case 3: 일반적인 경우</summary><p>\(\Delta\)를 \(L\)을 따라 자르고, 각 조각을 Case 1과 Case 2의 삼각형들로 나눈다. 안쪽 변의 적분은 서로 지워지므로 \(\int_{\partial\Delta}F\,dz=0\)이다.</p>
+<p>첫 항은 uniform convergence로 \(\to0\). 둘째 항은 \(|F|\le M\)이므로 크기가 \(\varepsilon\cdot2M\to0\) (\(\varepsilon\)은 구간의 length).</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 triangle의 integral을 그림에서 곧바로 rectangle의 integral \(\int_{\partial\square}\)으로 바꾼다. 두 region의 차이 부분도 \(L\)에 닿으므로 그대로는 성립을 말하기 어렵다. 위의 Case 2는 triangle을 직접 안쪽으로 미는 방법으로 바꿨다.</p></div>
+<details class="bk proof"><summary class="bk-t">Case 3: 일반적인 경우</summary><p>\(\Delta\)를 \(L\)을 따라 자르고, 각 조각을 Case 1과 Case 2의 triangle들로 나눈다. 안쪽 side의 integral은 서로 지워지므로 \(\int_{\partial\Delta}F\,dz=0\)이다.</p>
 <p>따라서 모든 \(\Delta\subset\Omega\)에서 \(\int_{\partial\Delta}F\,dz=0\)이고, Morera&#x27;s theorem에 의해 \(F\in H(\Omega)\)이다. ∎</p></details></article><nav class="turn"><a href="11-07-mean-value-converse.html">← 11.7 Converse of the Mean Value Property</a><a href="11-09-arzela-ascoli.html">11.9 The Arzelà–Ascoli Theorem →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>

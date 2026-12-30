@@ -32,8 +32,8 @@
 <div class="math">\[\psi(z)=\frac{1}{2\pi i}\int_\Gamma\frac{f(w)}{w-z}\,dw .\]</div>
 <p>라 두자. 그러면 \(\psi\in H(\Omega_1)\)이고 \(\Omega\cap\Omega_1\)에서 \(h=\psi\)이며</p>
 <div class="math">\[|\psi(z)|\le\frac{1}{2\pi}\int_\Gamma\frac{|f(w)|}{|w-z|}\,|dw|\le\frac{1}{2\pi}\sup_{\Gamma^*}|f|\cdot\frac{1}{\operatorname{dist}(\Gamma^*,z)}\cdot\ell(\Gamma^*)\;\to0\quad(|z|\to\infty).\]</div>
-<p>\(\Omega\)에서 \(H=h\), \(\Omega_1\)에서 \(H=\psi\)라 정의한다. \(\Omega\cup\Omega_1=\mathbb C\)이므로 \(H\)는 entire이다. \(\mathbb C\setminus\Gamma^*\)의 unbounded component는 \(\Omega_1\)에 들어 있고 (Theorem 10.10에 의해 거기서 \(\operatorname{Ind}_\Gamma=0\)), \(\Omega^c\subset\Omega_1\)이다. 따라서 \(|z|\to\infty\)일 때 \(|H(z)|=|\psi(z)|\to0\)이다 (unbounded component 쪽에서는 \(H=\psi\)). 그러므로 \(H\)는 bounded entire function이고, Liouville에 의해 constant, 따라서 \(H\equiv0\)이다. 이로써 공식을 얻는다. ∎</p></details>
-<details class="bk proof"><summary class="bk-t">\(\int_\Gamma f=0\)</summary><p>\(a\in\Omega\setminus\Gamma^*\), \(F(z)=(z-a)f(z)\)라 하자. 공식에 의해</p>
+<p>\(\Omega\)에서 \(H=h\), \(\Omega_1\)에서 \(H=\psi\)라 정의한다. \(\Omega\cup\Omega_1=\mathbb C\)이므로 \(H\)는 entire이다. \(\mathbb C\setminus\Gamma^*\)의 unbounded component는 \(\Omega_1\)에 들어 있고 (Theorem 10.10에 의해 거기서 \(\operatorname{Ind}_\Gamma=0\)), \(\Omega^c\subset\Omega_1\)이다. 따라서 \(|z|\to\infty\)일 때 \(|H(z)|=|\psi(z)|\to0\)이다 (unbounded component 쪽에서는 \(H=\psi\)). 그러므로 \(H\)는 bounded entire function이고, Liouville에 의해 constant, 따라서 \(H\equiv0\)이다. 이로써 formula를 얻는다. ∎</p></details>
+<details class="bk proof"><summary class="bk-t">\(\int_\Gamma f=0\)</summary><p>\(a\in\Omega\setminus\Gamma^*\), \(F(z)=(z-a)f(z)\)라 하자. formula에 의해</p>
 <div class="math">\[\frac{1}{2\pi i}\int_\Gamma f(z)\,dz=\frac{1}{2\pi i}\int_\Gamma\frac{F(z)}{z-a}\,dz=F(a)\operatorname{Ind}_\Gamma(a)=0\]</div>
 <p>(\(F(a)=0\)). ∎</p></details>
 <div class="bk thm"><p class="bk-t">Corollary</p><p>\(\Gamma_1,\Gamma_2\)를 \(\Omega^c\)에서 \(\operatorname{Ind}_{\Gamma_1}=\operatorname{Ind}_{\Gamma_2}\)인 \(\Omega\) 안의 cycle이라 하자. 그러면 모든 \(f\in H(\Omega)\)에서 \(\int_{\Gamma_1}f\,dz=\int_{\Gamma_2}f\,dz\)이다.</p></div>
@@ -42,9 +42,9 @@
 <p>(인덱스 값에 상관없이 0). 따라서 \(\int_{\Gamma_1}f=\int_{\Gamma_2}f\)이다. ∎</p></details>
 <div class="bk ex"><p class="bk-t">Example (hole)</p><p>\(\Omega\)에 구멍이 있고 \(\gamma_1,\gamma_2\)가 모두 그 구멍을 한 번 감싸면 \(\operatorname{Ind}_{\gamma_1}=\operatorname{Ind}_{\gamma_2}\) on \(\Omega^c\)이므로</p>
 <div class="math">\[\int_{\gamma_1}f\,dz=\int_{\gamma_2}f\,dz .\]</div>
-<p>\(\gamma_1\) 위의 적분을 직접 계산하기는 일반적으로 매우 어렵지만, 그 안에 원이나 사각형 같은 쉬운 경로가 있으면 바꿔서 계산할 수 있다.</p>
+<p>\(\gamma_1\) 위의 integral을 직접 계산하기는 일반적으로 매우 어렵지만, 그 안에 circle이나 rectangle 같은 쉬운 path가 있으면 바꿔서 계산할 수 있다.</p>
 <p><strong>Q.</strong> 언제 \(\Omega^c\)에서 \(\operatorname{Ind}_{\gamma_1}=\operatorname{Ind}_{\gamma_2}\)인가? — \(\gamma_1\sim\gamma_2\) (\(\Omega\)에서 <strong>homotopic</strong>)일 때.</p></div>
-<div class="bk note"><p class="bk-t">보충</p><p>\(\Omega\) 안에서 homotopic하면 회전수가 같다. 역은 일반적으로 성립하지 않으므로 충분조건이다.</p></div></article><nav class="turn"><a href="10-15-open-mapping.html">← 10.15 The Open Mapping Theorem</a><a href="10-17-homotopy.html">10.17 Homotopy and the Deformation Theorem →</a></nav>
+<div class="bk note"><p class="bk-t">보충</p><p>\(\Omega\) 안에서 homotopic하면 winding number가 같다. 역은 일반적으로 성립하지 않으므로 sufficient condition이다.</p></div></article><nav class="turn"><a href="10-15-open-mapping.html">← 10.15 The Open Mapping Theorem</a><a href="10-17-homotopy.html">10.17 Homotopy and the Deformation Theorem →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../../app.js?v=f8675aa9"></script>

@@ -32,12 +32,12 @@
 \quad\Longrightarrow\quad
 \varphi(t)=\frac{\gamma(t)-z}{\gamma(0)-z}\qquad(t\in[0,1]).\]</div>
 <p>Since \(\gamma\) is closed, \(\varphi(1)=1\), that is, \(\exp\Big[\int_0^1\frac{\gamma&#x27;(s)}{\gamma(s)-z}ds\Big]=1\). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(n\in\mathbb N\), \(\varphi&#x27;/\varphi=\gamma&#x27;/(\gamma-s)\), &quot;\(\varphi(t)=1\) for all \(t\)&quot;로 적혀 있다. \(n\)은 정수(\(\mathbb Z\))이고 분모는 \(\gamma-z\)이며, 1이 되는 것은 \(t=1\)에서의 \(\varphi(1)\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(n\in\mathbb N\), \(\varphi&#x27;/\varphi=\gamma&#x27;/(\gamma-s)\), &quot;\(\varphi(t)=1\) for all \(t\)&quot;로 적혀 있다. \(n\)은 정수(\(\mathbb Z\))이고 denominator는 \(\gamma-z\)이며, 1이 되는 것은 \(t=1\)에서의 \(\varphi(1)\)이다.</p></div>
 <details class="bk proof"><summary class="bk-t">(ii), (iii)</summary><p>(ii) \(\operatorname{Ind}_\gamma\) is continuous and integer-valued on \(\Omega\), and the image of a connected set under a continuous function is connected. So it is constant on each component of \(\Omega\).</p>
 <p>(iii)</p>
 <div class="math">\[|\operatorname{Ind}_\gamma(z)|\le\frac{1}{2\pi}\int_\gamma\frac{|d\zeta|}{|\zeta-z|}\qquad(|d\zeta|=|\gamma&#x27;(t)|\,dt)\]</div>
 <div class="math">\[\le\frac{1}{2\pi}\cdot\frac{1}{\operatorname{dist}(\gamma^*,z)}\cdot\ell(\gamma)\;\longrightarrow\;0\quad\text{as }|z|\to\infty,\]</div>
-<p>for \(z\) in the unbounded component. 여기서 dist는 최단거리이고, \(\ell(\gamma)\)는 눈에 보이는 길이가 아니라 반복해서 지나간 길이까지 센 것이다. Hence \(\operatorname{Ind}_\gamma(z)=0\) on the unbounded component. ∎</p></details>
+<p>for \(z\) in the unbounded component. 여기서 dist는 최단 distance이고, \(\ell(\gamma)\)는 눈에 보이는 length가 아니라 반복해서 지나간 length까지 센 것이다. Hence \(\operatorname{Ind}_\gamma(z)=0\) on the unbounded component. ∎</p></details>
 <div class="bk note"><p class="bk-t">Remark: winding number</p><p>\(\operatorname{Ind}_\gamma(z)\) is the <strong>winding number</strong> of \(\gamma\) with respect to \(z\).</p>
 <p>Let \(\gamma(t)=a+re^{it}\), \(t\in[0,2n\pi]\). If \(z\in D(a;r)\),</p>
 <div class="math">\[\operatorname{Ind}_\gamma(z)=\frac{1}{2\pi i}\int_\gamma\frac{d\zeta}{\zeta-z}=\frac{ri}{2\pi i}\int_0^{2n\pi}\frac{e^{it}}{(a-z)+re^{it}}\,dt .\]</div>
@@ -45,7 +45,7 @@
 <div class="math">\[\operatorname{Ind}_\gamma(z)=\begin{cases}n, &amp; |z-a|&lt;r,\\ 0, &amp; |z-a|&gt;r.\end{cases}\]</div>
 <p>If \(-2n\pi\le t\le0\) (opposite direction),</p>
 <div class="math">\[\operatorname{Ind}_\gamma(z)=\begin{cases}-n, &amp; |z-a|&lt;r,\\ 0, &amp; |z-a|&gt;r.\end{cases}\]</div></div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 두 번째 경우를 \(|z-a|\ge r\)로 적었지만, \(|z-a|=r\)인 점은 경로 위에 있어 회전수가 정의되지 않는다.</p></div></article><nav class="turn"><a href="10-04-line-integral.html">← 10.4 Integration over Paths</a><a href="10-06-cauchy-triangle.html">10.6 Local Cauchy Theorem: Triangles →</a></nav>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 두 번째 경우를 \(|z-a|\ge r\)로 적었지만, \(|z-a|=r\)인 점은 path 위에 있어 winding number가 정의되지 않는다.</p></div></article><nav class="turn"><a href="10-04-line-integral.html">← 10.4 Integration over Paths</a><a href="10-06-cauchy-triangle.html">10.6 Local Cauchy Theorem: Triangles →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../app.js?v=f8675aa9"></script>

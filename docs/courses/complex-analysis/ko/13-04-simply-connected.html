@@ -27,13 +27,13 @@
 <div class="bk note"><p class="bk-t">Remark</p><p>(h)는 \(f\)가 \(\Omega\)에서 <strong>holomorphic logarithm</strong>을 가진다는 뜻이고, (j)는 <strong>holomorphic square root</strong>를 가진다는 뜻이다.</p></div>
 <details class="bk proof"><summary class="bk-t">(a) ⇒ (b) ⇒ (c)</summary><p>(a) ⇒ (b): trivial (\(\mathbb D\)는 simply connected).</p>
 <p>(b) ⇒ (c): \(\gamma\)는 index가 \(0\)인 constant path와 homotopic이다. Theorem 10.40을 적용한다.</p></details>
-<details class="bk proof"><summary class="bk-t">(c) ⇒ (d)</summary><p>아니라고 하자: \(S^2\setminus\Omega=K\cup H\), \(K,H\)는 공집합이 아닌 closed set이고 disjoint; WLOG \(\infty\in H\). \(W=\Omega\cup K=S^2\setminus H\)라 하면 \(\mathbb C\)에서 open이고 \(K\subset W\)는 compact (\(\infty\notin K\))이다. Theorem 13.5에 의해 \(W\setminus K=\Omega\) 안의 cycle \(\Gamma\)가 있어</p>
+<details class="bk proof"><summary class="bk-t">(c) ⇒ (d)</summary><p>아니라고 하자: \(S^2\setminus\Omega=K\cup H\), \(K,H\)는 empty set이 아닌 closed set이고 disjoint; WLOG \(\infty\in H\). \(W=\Omega\cup K=S^2\setminus H\)라 하면 \(\mathbb C\)에서 open이고 \(K\subset W\)는 compact (\(\infty\notin K\))이다. Theorem 13.5에 의해 \(W\setminus K=\Omega\) 안의 cycle \(\Gamma\)가 있어</p>
 <div class="math">\[f(z)=\frac{1}{2\pi i}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta\qquad(z\in K,\ f\in H(W)).\]</div>
-<p>\(f=1\)로 두면 \(K\)에서 \(\operatorname{Ind}_\Gamma=1\)이다. 그러나 \(\Gamma\)는 \(\Omega\) 안의 cycle이고 \(K\subset S^2\setminus\Omega\)이므로 (c)에 의해 \(K\)에서 \(\operatorname{Ind}_\Gamma=0\)이다. 모순.</p></details>
+<p>\(f=1\)로 두면 \(K\)에서 \(\operatorname{Ind}_\Gamma=1\)이다. 그러나 \(\Gamma\)는 \(\Omega\) 안의 cycle이고 \(K\subset S^2\setminus\Omega\)이므로 (c)에 의해 \(K\)에서 \(\operatorname{Ind}_\Gamma=0\)이다. contradiction.</p></details>
 <details class="bk proof"><summary class="bk-t">(d) ⇒ (e) ⇒ (f)</summary><p>(d) ⇒ (e): Runge (\(A=\{\infty\}\)인 Theorem 13.9; compact set 위에서는 13.7).</p>
 <p>(e) ⇒ (f): \(P_n\to f\) u.o.c.s.인 polynomial을 잡는다. 그러면</p>
 <div class="math">\[\int_\gamma f(z)\,dz=\lim_{n\to\infty}\int_\gamma P_n(z)\,dz=0\]</div>
-<p>Cauchy&#x27;s theorem에 의해서이다 (따라서 경계에 상관없이 \(f\)의 적분은 \(0\)).</p></details>
+<p>Cauchy&#x27;s theorem에 의해서이다 (따라서 boundary에 상관없이 \(f\)의 integral은 \(0\)).</p></details>
 <details class="bk proof"><summary class="bk-t">(f) ⇒ (g)</summary><p>\(z_0\in\Omega\)를 고정하고 \(F(z)=\int_{\Gamma(z)}f(\zeta)\,d\zeta\)라 정의한다. \(\Gamma(z)\)는 \(z_0\)에서 \(z\)까지의 \(\Omega\) 안의 임의의 path이다 ((f)에 의해 well-defined). \(a\in\Omega\), \(D(a;r)\subset\Omega\)라 하자. \(z\in D(a;r)\), \(z\ne a\)이면</p>
 <div class="math">\[\frac{F(z)-F(a)}{z-a}=\frac{1}{z-a}\int_{[a,z]}f(\zeta)\,d\zeta\;\to f(a)\]</div>
 <p>가 \(f\)의 continuity에 의해 성립한다. 따라서 \(\Omega\)에서 \(F&#x27;=f\)이다.</p></details>
@@ -41,8 +41,8 @@
 <div class="math">\[(e^{-F}f)&#x27;=-F&#x27;e^{-F}f+e^{-F}f&#x27;=0,\]</div>
 <p>이므로 어떤 \(g\)에 대해 \(f=\text{const}\cdot e^F=e^g\) (\(g=\log f\))이다.</p>
 <p>(h) ⇒ (j): \(f=e^g=(e^{g/2})^2\); \(\varphi=e^{g/2}\)로 둔다.</p>
-<p>(j) ⇒ (a): \(\Omega=\mathbb C\)이면 \(z\mapsto z/(1+|z|)\)가 위상동형이고, \(\Omega\ne\mathbb C\)이면 Riemann mapping theorem(14.8, 증명에서 (j)만 쓴다). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (g) ⇒ (h)에는 \(F&#x27;=(1/f)&#x27;=f&#x27;/f\)라고 적혀 있다. 필요한 것은 \(F&#x27;=f&#x27;/f\)이다. (d) ⇒ (e)는 영역 \(\Omega\) 전체에 대한 근사이므로 13.7보다 13.9를 쓰는 것이 정확하다.</p></div></article><nav class="turn"><a href="13-03-runge.html">← 13.3 Runge&#x27;s Theorem</a><a href="14-01-angles-lft.html">14.1 Preservation of Angles and Linear Fractional Transformations →</a></nav>
+<p>(j) ⇒ (a): \(\Omega=\mathbb C\)이면 \(z\mapsto z/(1+|z|)\)가 homeomorphism이고, \(\Omega\ne\mathbb C\)이면 Riemann mapping theorem(14.8, 증명에서 (j)만 쓴다). ∎</p></details>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (g) ⇒ (h)에는 \(F&#x27;=(1/f)&#x27;=f&#x27;/f\)라고 적혀 있다. 필요한 것은 \(F&#x27;=f&#x27;/f\)이다. (d) ⇒ (e)는 region \(\Omega\) 전체에 대한 approximation이므로 13.7보다 13.9를 쓰는 것이 정확하다.</p></div></article><nav class="turn"><a href="13-03-runge.html">← 13.3 Runge&#x27;s Theorem</a><a href="14-01-angles-lft.html">14.1 Preservation of Angles and Linear Fractional Transformations →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../../app.js?v=f8675aa9"></script>

@@ -21,14 +21,14 @@
 <div class="bk note"><p class="bk-t">Well-known</p><p>\(C(\mathbb T)^*=M(\mathbb T)\), <strong>isometrically</strong> (정확하게 일치). 일반적으로 \(X\)가 locally compact Hausdorff이면 \(C_0(X)^*=M(X)\)이다: 각 \(\Lambda\)에 대해 \(\Lambda g=\int_Xg\,d\mu\) \((g\in C_0(X))\), \(\|\Lambda\|=\|\mu\|\)인 \(\mu\)가 유일하게 있다.</p></div>
 <div class="bk def"><p class="bk-t">Definition (Poisson integral of a measure)</p><div class="math">\[P[\mu](z)=\int_{\mathbb T}P(z,e^{it})\,d\mu(e^{it}),\qquad z\in\mathbb D,\qquad P(z,e^{it})=\frac{1-|z|^2}{|e^{it}-z|^2}.\]</div></div>
 <p>\(P[\mu]\in h(\mathbb D)\), by the same argument as in Theorem 11.7 (\(P(z,e^{it})\) is the real part of a holomorphic function of \(z\), and \(|\mu|(\mathbb T)&lt;\infty\)).</p>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(P[\mu]=\int P\,\mu(e^{it})\,d\sigma\) \((d\sigma=dt/2\pi)\)로 적어 \(\mu\)를 밀도함수처럼 썼다. 일반 측도는 밀도가 없으므로 \(d\mu\)로 적분해야 한다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(P[\mu]=\int P\,\mu(e^{it})\,d\sigma\) \((d\sigma=dt/2\pi)\)로 적어 \(\mu\)를 density function처럼 썼다. 일반 measure는 density가 없으므로 \(d\mu\)로 integrate해야 한다.</p></div>
 <div class="bk thm"><p class="bk-t">Lemma</p><p>If \(P[\mu]=0\), then \(\mu=0\).</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(u=P[\mu]\), \(f\in C(\mathbb T)\), \(d\sigma=dt/2\pi\). For all \(0&lt;r&lt;1\), by Fubini&#x27;s theorem and \(P_r(\theta-t)=P_r(t-\theta)\),</p>
 <div class="math">\[0=\int_{\mathbb T}f\,u_r\,d\sigma=\int_{\mathbb T}\int_{\mathbb T}f(\theta)P(re^{i\theta},e^{it})\,d\mu(e^{it})\,d\sigma(\theta)=\int_{\mathbb T}P[f](re^{it})\,d\mu(e^{it}).\]</div>
 <p>Let \(v_r(e^{it})=P[f](re^{it})\). Then \(v_r\to f\) as \(r\uparrow1\), and \(|v_r|\le\sup|f|\) with \(|\mu|(\mathbb T)&lt;\infty\). By LDCT,</p>
 <div class="math">\[\int_{\mathbb T}v_r\,d\mu\to\int_{\mathbb T}f\,d\mu=0 .\]</div>
 <p>So \(\int f\,d\mu=0\) for every \(f\in C(\mathbb T)\), and by duality \(\mu=0\). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(v_r\to f\) as \(r\downarrow0\)으로 적혀 있다. 경계로 가는 것은 \(r\uparrow1\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 \(v_r\to f\) as \(r\downarrow0\)으로 적혀 있다. boundary로 가는 것은 \(r\uparrow1\)이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem</p><p>(1) \(P:M(\mathbb T)\to h^1(\mathbb D)\) is an isometric isomorphism.</p>
 <p>(2) For \(1&lt;p\le\infty\), \(P:L^p(\mathbb T)\to h^p(\mathbb D)\) is an isometric isomorphism.</p></div>
 <details class="bk proof"><summary class="bk-t">(1) onto</summary><p>필요한 것: isometry (&quot;\(\ge\)&quot; 방향)와 onto. Let \(u\in h^1(\mathbb D)\) and define bounded linear functionals on \(C(\mathbb T)\) by</p>
@@ -45,7 +45,7 @@
 <p>One-to-one은 위의 Lemma. ∎</p></details>
 <details class="bk proof"><summary class="bk-t">(2)</summary><p>(1)과 같은 방법에서 \(C(\mathbb T)^*=M(\mathbb T)\) 대신 \(L^q(\mathbb T)^*=L^p(\mathbb T)\) \(\big(\tfrac1p+\tfrac1q=1,\ 1\le q&lt;\infty\big)\)를 쓴다. \(L^q(\mathbb T)\)는 separable이다. ∎</p></details>
 <div class="bk fix"><p class="bk-t">교정</p><p>노트는 &quot;\((L^p)^*=L^q\) \((1&lt;p\le\infty)\)&quot;라고 적었다. \(p=\infty\)에서는 \((L^\infty)^*\ne L^1\)이다. 필요한 방향은 \((L^q)^*=L^p\)이다.</p></div>
-<div class="bk note"><p class="bk-t">Remark: 양의 조화함수</p><p>Let \(u\ge0\), \(u\in h(\mathbb D)\). By the mean value property,</p>
+<div class="bk note"><p class="bk-t">Remark: 양의 harmonic function</p><p>Let \(u\ge0\), \(u\in h(\mathbb D)\). By the mean value property,</p>
 <div class="math">\[\|u_r\|_1=\int_0^{2\pi}|u_r(e^{it})|\,\frac{dt}{2\pi}=u_r(0)=u(0)&lt;\infty\qquad\forall r\in(0,1).\]</div>
 <p>So \(u\in h^1(\mathbb D)\), \(\|u\|_1=u(0)\), and there is a unique \(\mu\in M(\mathbb T)\) with \(P[\mu]=u\) on \(\mathbb D\). Moreover \(\mu\ge0\) (positive linear functional \(\Rightarrow\) positive measure).</p></div></article><nav class="turn"><a href="11-10-boundary-lp.html">← 11.10 Boundary Behavior of Poisson Integrals (Lp)</a><a href="11-12-maximal-functions.html">11.12 Nontangential Regions and Maximal Functions →</a></nav>
 </main>

@@ -20,11 +20,11 @@
 <div class="bk note"><p class="bk-t">\(\bar z/z\)는 방향마다 값이 다르다</p><p>\(z\in\mathbb R\)이면 \(\bar z/z=1\)이고, \(\operatorname{Re}z=0,\ \operatorname{Im}z\ne0\)이면 \(\bar z/z=-1\)이다. 따라서 \(f&#x27;(0)\)이 존재 \(\iff\) \(\bar\partial f(0)=0\).</p></div>
 <p>In general, for \(z\in\Omega\): \(f&#x27;(z)\) exists \(\iff\) \(\bar\partial f(z)=0\), the <strong>Cauchy–Riemann equation</strong>. Put \(f=u+iv\):</p>
 <div class="math">\[\frac{\partial f}{\partial x}+i\frac{\partial f}{\partial y}=0\iff\begin{cases}u_x-v_y=0,\\ v_x+u_y=0.\end{cases}\]</div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 둘째 식은 \(v_x-u_y=0\)이다. \((u_x+iv_x)+i(u_y+iv_y)\)의 허수부는 \(v_x+u_y\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 둘째 식은 \(v_x-u_y=0\)이다. \((u_x+iv_x)+i(u_y+iv_y)\)의 imaginary part는 \(v_x+u_y\)이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 11.2 (\(C^1\)이 중요하다)</p><p>Let \(f: \Omega\to\mathbb C\) be \(C^1\).</p>
 <p>(1) \(f\in H(\Omega)\iff\bar\partial f=0\) on \(\Omega\).</p>
 <p>(2) If \(f\in H(\Omega)\), then \(f&#x27;=\partial f\).</p></div>
-<div class="bk note"><p class="bk-t">이 정리가 내포하는 사실</p><p>\(\mathbb R^2\)에서 \(x,y\)가 독립적인 성분이듯이, \(\mathbb C\)에서는 \(z,\bar z\)를 독립적인 성분처럼 다룰 수 있고 \(\dfrac{\partial}{\partial z}=\partial\), \(\dfrac{\partial}{\partial\bar z}=\bar\partial\)이다. 따라서 holomorphic 함수는 \(\bar z\)에 의존하지 않는다(\(\bar z\)가 살아 있으면 \(\bar\partial f\ne0\)).</p></div>
+<div class="bk note"><p class="bk-t">이 theorem이 내포하는 사실</p><p>\(\mathbb R^2\)에서 \(x,y\)가 독립적인 component이듯이, \(\mathbb C\)에서는 \(z,\bar z\)를 독립적인 component처럼 다룰 수 있고 \(\dfrac{\partial}{\partial z}=\partial\), \(\dfrac{\partial}{\partial\bar z}=\bar\partial\)이다. 따라서 holomorphic function은 \(\bar z\)에 의존하지 않는다(\(\bar z\)가 살아 있으면 \(\bar\partial f\ne0\)).</p></div>
 <div class="bk note"><p class="bk-t">Remark</p><div class="math">\[x=\frac{z+\bar z}{2},\qquad y=\frac{z-\bar z}{2i}\qquad\Longrightarrow\qquad F(x,y)=\hat F(z,\bar z).\]</div></div></article><nav class="turn"><a href="10-19-argument-rouche.html">← 10.19 The Argument Principle and Rouché&#x27;s Theorem</a><a href="11-02-harmonic.html">11.2 Harmonic Functions →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>

@@ -36,7 +36,7 @@
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(z,w\in\mathbb D\) and apply the Schwarz lemma to</p>
 <div class="math">\[g=\varphi_{f(w)}\circ f\circ\varphi_{-w}:\mathbb D\to\mathbb D,\qquad g(z)=\frac{f(\varphi_{-w}(z))-f(w)}{1-\overline{f(w)}f(\varphi_{-w}(z))}.\]</div>
 <p>Then \(g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0\). Hence \(|g(z)|\le|z|\) and \(|g&#x27;(0)|\le1\). Replacing \(z\) by \(\varphi_w(z)\) gives (1); computing \(g&#x27;(0)=\varphi_{f(w)}&#x27;(f(w))\,f&#x27;(w)\,\varphi_{-w}&#x27;(0)\) gives (2). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (1) 왼쪽 분모는 \(1-\overline{f(z)}f(w)\)로 적혀 있다(절댓값은 같다). 증명 속 \(g(z)\)의 분자 \(z-f(\varphi_{-w}(z))\)는 \(f(\varphi_{-w}(z))-f(w)\)이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (1) 왼쪽 denominator는 \(1-\overline{f(z)}f(w)\)로 적혀 있다(absolute value는 같다). 증명 속 \(g(z)\)의 numerator \(z-f(\varphi_{-w}(z))\)는 \(f(\varphi_{-w}(z))-f(w)\)이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 12.6</p><p>Suppose \(f\in H(\mathbb D)\) maps \(\mathbb D\) one-to-one onto \(\mathbb D\). Then there are \(\lambda\in\mathbb T\) and \(\alpha\in\mathbb D\) with \(f(\alpha)=0\) such that \(f=\lambda\varphi_\alpha\).</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>There is a unique \(\alpha\) with \(f(\alpha)=0\). Let \(g=f^{-1}:\mathbb D\to\mathbb D\), holomorphic by the inverse mapping theorem; \(g(0)=\alpha\). By Schwarz–Pick,</p>
 <div class="math">\[|f&#x27;(\alpha)|\le\frac{1-|f(\alpha)|^2}{1-|\alpha|^2}=\frac{1}{1-|\alpha|^2},\qquad|g&#x27;(0)|\le\frac{1-|g(0)|^2}{1-0^2}=1-|\alpha|^2 .\]</div>

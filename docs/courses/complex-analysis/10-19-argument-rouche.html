@@ -26,15 +26,15 @@
 <div class="math">\[\frac{f&#x27;(z)}{f(z)}=\frac{g&#x27;(z)}{g(z)}+\frac{-k}{z-b},\]</div>
 <p>and \(\operatorname{Res}(f&#x27;/f;b)=-k\). By the residue theorem (\(\operatorname{Ind}_\gamma\) is \(1\) inside \(\gamma\) and \(0\) outside),</p>
 <div class="math">\[\frac{1}{2\pi i}\int_\gamma\frac{f&#x27;}{f}\,dz=\sum_{a:\ \text{zero}}\operatorname{Res}\Big(\frac{f&#x27;}{f};a\Big)\operatorname{Ind}_\gamma(a)+\sum_{b:\ \text{pole}}\operatorname{Res}\Big(\frac{f&#x27;}{f};b\Big)\operatorname{Ind}_\gamma(b)=N_f-P_f .\]</div></details>
-<details class="bk proof"><summary class="bk-t">(a) 회전수와의 관계</summary><div class="math">\[\operatorname{Ind}_{f\circ\gamma}(0)=\frac{1}{2\pi i}\int_{f\circ\gamma}\frac{dz}{z}=\frac{1}{2\pi i}\int_0^{1}\frac{f&#x27;(\gamma(t))\,\gamma&#x27;(t)}{f(\gamma(t))}\,dt=\frac{1}{2\pi i}\int_\gamma\frac{f&#x27;(z)}{f(z)}\,dz .\]</div>
+<details class="bk proof"><summary class="bk-t">(a) winding number와의 관계</summary><div class="math">\[\operatorname{Ind}_{f\circ\gamma}(0)=\frac{1}{2\pi i}\int_{f\circ\gamma}\frac{dz}{z}=\frac{1}{2\pi i}\int_0^{1}\frac{f&#x27;(\gamma(t))\,\gamma&#x27;(t)}{f(\gamma(t))}\,dt=\frac{1}{2\pi i}\int_\gamma\frac{f&#x27;(z)}{f(z)}\,dz .\]</div>
 <p>The first equality is the definition of the index, the second the chain rule. ∎</p></details>
 <details class="bk proof"><summary class="bk-t">(b)</summary><p>By (a), \(\operatorname{Ind}_{f\circ\gamma}(0)=N_f\) and \(\operatorname{Ind}_{g\circ\gamma}(0)=N_g\) (the inequality shows that neither \(f\) nor \(g\) vanishes on \(\gamma^*\)). By assumption, for all \(t\in[0,1]\),</p>
 <div class="math">\[|g(\gamma(t))-f(\gamma(t))|&lt;|0-f(\gamma(t))| ,\]</div>
 <p>so by Lemma 10.39, \(\operatorname{Ind}_{g\circ\gamma}(0)=\operatorname{Ind}_{f\circ\gamma}(0)\), i.e. \(N_g=N_f\). ∎</p></details>
 <div class="bk ex"><p class="bk-t">Problem 10.44 (meaning)</p><div class="math">\[\lim_{A\to\infty}\int_{-A}^{A}\frac{\sin x}{x}\,e^{itx}\,dx=\begin{cases}\pi, &amp; |t|&lt;1,\\ 0, &amp; |t|&gt;1.\end{cases}\]</div>
-<p>Let \(f(x)=\dfrac{\sin x}{x}\). 위 식은 \(f\)의 Fourier 변환 \(\hat f\)가 (정규화 상수를 빼면) \(\mathbf 1_{[-1,1]}\)이라는 뜻이고, \(\hat f\in L^1\)의 Fourier 변환이 다시 \(f\)가 된다.</p></div>
+<p>Let \(f(x)=\dfrac{\sin x}{x}\). 위 식은 \(f\)의 Fourier transformation \(\hat f\)가 (정규화 constant을 빼면) \(\mathbf 1_{[-1,1]}\)이라는 뜻이고, \(\hat f\in L^1\)의 Fourier transformation이 다시 \(f\)가 된다.</p></div>
 <div class="bk note"><p class="bk-t">Remark: principal value</p><div class="math">\[\lim_{A\to\infty}\int_{-A}^{A}(\cdots)=\text{(p.v.)}\int_{-\infty}^{\infty}(\cdots)\]</div>
-<p>피적분함수가 \(L^1\)이 아닌 경우에 이렇게 <strong>principal value</strong>로 읽는다. 각 \(\int_{-A}^{A}\)는 Lebesgue 적분이고, 전체는 그 극한이다(통상의 이상적분과 다르다).</p></div></article><nav class="turn"><a href="10-18-residue.html">← 10.18 Meromorphic Functions and the Residue Theorem</a><a href="11-01-cauchy-riemann.html">11.1 The Cauchy–Riemann Equations →</a></nav>
+<p>integrand가 \(L^1\)이 아닌 경우에 이렇게 <strong>principal value</strong>로 읽는다. 각 \(\int_{-A}^{A}\)는 Lebesgue integral이고, 전체는 그 limit다(통상의 이상적분과 다르다).</p></div></article><nav class="turn"><a href="10-18-residue.html">← 10.18 Meromorphic Functions and the Residue Theorem</a><a href="11-01-cauchy-riemann.html">11.1 The Cauchy–Riemann Equations →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../app.js?v=f8675aa9"></script>

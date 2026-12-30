@@ -32,13 +32,13 @@
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>Fix \(r&gt;0\) and choose \(N\) with \(r/r_n&lt;1\) for \(n\ge N\) (\(\because r_n\to\infty\)). For \(|z|\le r\) and \(n\ge N\) we have \(|z/z_n|\le1\), so by Lemma 15.8,</p>
 <div class="math">\[\Big|1-E_{p_n}\Big(\frac{z}{z_n}\Big)\Big|\le\Big|\frac{z}{z_n}\Big|^{p_n+1}\le\Big(\frac{r}{r_n}\Big)^{p_n+1}.\]</div>
 <p>So \(\sum\big|1-E_{p_n}(z/z_n)\big|\) converges uniformly on compact subsets of \(\mathbb C\) (Weierstrass M-test). By Theorem 15.6, the product converges u.o.c.s. of \(\mathbb C\) and has the stated zeros. ∎</p></details>
-<div class="bk thm"><p class="bk-t">Theorem 15.10 (Weierstrass factorization theorem)</p><p>Let \(f\) be entire, \(f\not\equiv0\), \(m=m(f;0)\), and \(z_1,z_2,\dots\) the nonzero zeros of \(f\) (중복도만큼 반복해서 적는다). Then there are nonnegative integers \(p_n\) and an entire \(g\) with</p>
+<div class="bk thm"><p class="bk-t">Theorem 15.10 (Weierstrass factorization theorem)</p><p>Let \(f\) be entire, \(f\not\equiv0\), \(m=m(f;0)\), and \(z_1,z_2,\dots\) the nonzero zeros of \(f\) (multiplicity만큼 반복해서 적는다). Then there are nonnegative integers \(p_n\) and an entire \(g\) with</p>
 <div class="math">\[f(z)=z^me^{g(z)}\prod_{n=1}^\infty E_{p_n}\Big(\frac{z}{z_n}\Big).\]</div>
-<p>(다항식이 아닌 임의의 entire 함수의 인수분해.)</p></div>
+<p>(polynomial이 아닌 임의의 entire function의 factorization.)</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(|z_n|\to\infty\) (otherwise \(f\equiv0\)). Choose \(p_n\) so that \(\prod E_{p_n}(z/z_n)\) is entire with zeros exactly at \(z_1,z_2,\dots\). Then</p>
 <div class="math">\[\frac{f(z)}{z^m\prod_{n}E_{p_n}(z/z_n)}\]</div>
 <p>is entire (\(0\) is removable) and zero free on \(\mathbb C\), which is simply connected. So it equals \(e^{g(z)}\) for some entire \(g\). ∎</p>
-<p>영점이 유한 개면 곱도 유한 곱이다.</p></details>
+<p>zero가 유한 개면 product도 finite product이다.</p></details>
 <div class="bk note"><p class="bk-t">Remark</p><p>The factorization is <strong>not unique</strong>.</p></div>
 <div class="bk thm"><p class="bk-t">A general result</p><p>Let \(A\subset\Omega\) have no limit point in \(\Omega\) (so \(A\) is countable), and to each \(\alpha\in A\) assign a positive integer \(m(\alpha)\). Then there is \(f\in H(\Omega)\) with \(Z(f)=A\) and \(m(f;\alpha)=m(\alpha)\) for all \(\alpha\in A\).</p></div>
 <div class="bk note"><p class="bk-t">참고</p><p>노트에는 증명 없이 결과만 적혀 있다.</p></div>

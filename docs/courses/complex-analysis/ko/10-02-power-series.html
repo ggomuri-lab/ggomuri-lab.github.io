@@ -17,21 +17,21 @@
 <div class="math">\[\sum_{n=0}^{\infty}c_n(z-a)^n,\qquad z\in\mathbb C. \tag{*}\]</div></div>
 <h2>기본 성질</h2>
 <div class="bk thm"><p class="bk-t">(1) Radius of convergence</p><p>다음을 만족하는 \(R\in[0,\infty]\)가 유일하게 존재한다.</p>
-<p>(i) \(R&gt;0\)이면 모든 \(r\in(0,R)\)에 대해 급수는 \(\bar D(a;r)\)에서 absolutely, uniformly converge한다.</p>
-<p>(ii) 급수는 \(\mathbb C\setminus\bar D(a;R)\)에서 diverge한다.</p>
+<p>(i) \(R&gt;0\)이면 모든 \(r\in(0,R)\)에 대해 series는 \(\bar D(a;r)\)에서 absolutely, uniformly converge한다.</p>
+<p>(ii) series는 \(\mathbb C\setminus\bar D(a;R)\)에서 diverge한다.</p>
 <p>\(R\)을 <strong>radius of convergence</strong>라 한다.</p></div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (ii)에는 \(\mathbb C\setminus\bar D(a;r)\)로 적혀 있다. 발산 영역은 반지름 \(R\)의 닫힌 원판 바깥이다.</p></div>
-<details class="bk proof"><summary class="bk-t">Root test (Hadamard formula)</summary><p>급수는 다음일 때 converge한다.</p>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (ii)에는 \(\mathbb C\setminus\bar D(a;r)\)로 적혀 있다. divergence region은 radius \(R\)의 closed disc 바깥이다.</p></div>
+<details class="bk proof"><summary class="bk-t">Root test (Hadamard formula)</summary><p>series는 다음일 때 converge한다.</p>
 <div class="math">\[\limsup_{n\to\infty}\big|c_n(z-a)^n\big|^{1/n}&lt;1
 \;\Longrightarrow\;
 |z-a|\,\limsup_{n\to\infty}|c_n|^{1/n}&lt;1
 \;\Longrightarrow\;
 |z-a|&lt;\frac{1}{\limsup_{n\to\infty}|c_n|^{1/n}}=R .\]</div>
 <p>이것이 <strong>Hadamard formula</strong>이다.</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 절댓값 기호가 생략돼 있다. \(c_n\)과 \(z-a\)는 복소수이므로 \(|c_n|\), \(|z-a|\)로 적어야 부등식이 성립한다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 absolute value 기호가 생략돼 있다. \(c_n\)과 \(z-a\)는 complex number이므로 \(|c_n|\), \(|z-a|\)로 적어야 inequality가 성립한다.</p></div>
 <div class="bk thm"><p class="bk-t">(2) Term-by-term differentiation</p><p>\(z\in D(a;R)\)에서 \(f(z)=\sum_{n=0}^\infty c_n(z-a)^n\)이면</p>
 <div class="math">\[f&#x27;(z)=\sum_{n=1}^{\infty}nc_n(z-a)^{n-1},\qquad z\in D(a;R)\]</div>
-<p>(term-by-term differentiation, \(\because\) 급수가 uniformly converge한다).</p></div>
+<p>(term-by-term differentiation, \(\because\) series가 uniformly converge한다).</p></div>
 <details class="bk proof"><summary class="bk-t">\(f&#x27;\)의 radius of convergence는 같다</summary><p>\(f&#x27;(z)=\sum_{n=0}^{\infty}(n+1)c_{n+1}(z-a)^n\)으로 쓰자. root test에 의해</p>
 <div class="math">\[\limsup_{n\to\infty}\big|(n+1)c_{n+1}(z-a)^n\big|^{1/n}
 =|z-a|\,\limsup_{n\to\infty}\big|(n+1)c_{n+1}\big|^{1/n}&lt;1,\]</div>
@@ -39,11 +39,11 @@
 <div class="math">\[|z-a|&lt;\frac{1}{\limsup\limits_{n\to\infty}\big|(n+1)c_{n+1}\big|^{1/n}}
 =\frac{1}{\limsup\limits_{n\to\infty}|c_{n+1}|^{1/n}}=R,\]</div>
 <p>\(\lim_{n\to\infty}(n+1)^{1/n}=1\)이기 때문이다. 그러므로 \(f&#x27;\)는 \(f\)와 같은 radius of convergence를 갖는다. ∎</p></details>
-<div class="bk thm"><p class="bk-t">(3) Higher derivatives와 계수의 유일성</p><p>(2)의 \(f\)와 \(k=1,2,3,\dots\)에 대해</p>
+<div class="bk thm"><p class="bk-t">(3) Higher derivatives와 coefficient의 유일성</p><p>(2)의 \(f\)와 \(k=1,2,3,\dots\)에 대해</p>
 <div class="math">\[f^{(k)}(z)=\sum_{n=k}^{\infty}n(n-1)\cdots(n-k+1)\,c_n(z-a)^{n-k},\qquad z\in D(a;R).\]</div>
 <p>특히</p>
 <div class="math">\[c_k=\frac{f^{(k)}(a)}{k!},\qquad k=0,1,2,\dots,\]</div>
-<p>따라서 각 \(a\in\Omega\)에 대해 \((*)\)를 만족하는 수열 \(\{c_n\}\)은 <strong>유일</strong>하다.</p></div></article><nav class="turn"><a href="10-01-holomorphic.html">← 10.1 Complex Differentiation and Holomorphic Functions</a><a href="10-03-cauchy-type-integral.html">10.3 Holomorphic Functions Defined by Integrals →</a></nav>
+<p>따라서 각 \(a\in\Omega\)에 대해 \((*)\)를 만족하는 sequence \(\{c_n\}\)은 <strong>유일</strong>하다.</p></div></article><nav class="turn"><a href="10-01-holomorphic.html">← 10.1 Complex Differentiation and Holomorphic Functions</a><a href="10-03-cauchy-type-integral.html">10.3 Holomorphic Functions Defined by Integrals →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../../app.js?v=f8675aa9"></script>

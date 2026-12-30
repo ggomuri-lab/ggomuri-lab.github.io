@@ -21,19 +21,19 @@
 <div class="bk def"><p class="bk-t">Definition (principal part, residue)</p><p>\(f\)가 \(z_0\in A\)에서 pole을 가지고, \(Q\)를 \(z_0\)에서의 <strong>principal part</strong>라 하자. 즉 \(f-Q\)는 \(z_0\) 근처에서 holomorphic이다. \(Q\)는 다음 꼴이다.</p>
 <div class="math">\[Q(z)=\sum_{k=1}^{m}\frac{c_k}{(z-z_0)^k}\qquad(c_m\ne0)\quad(\text{pole of order }m).\]</div>
 <p>\(c_1\)을 \(z_0\)에서 \(f\)의 <strong>residue</strong>라 한다: \(c_1=\operatorname{Res}(f;z_0)\).</p></div>
-<div class="bk note"><p class="bk-t">Note: 적분하면 \(c_1\)만 남는다</p><p>\(\gamma\)를 \(z_0\) 근처의 &quot;작은&quot; closed path라 하자 (다른 pole들과 만나지 않는다). 그러면 \(\int_\gamma(f-Q)\,dz=0\)이므로</p>
+<div class="bk note"><p class="bk-t">Note: integrate하면 \(c_1\)만 남는다</p><p>\(\gamma\)를 \(z_0\) 근처의 &quot;작은&quot; closed path라 하자 (다른 pole들과 만나지 않는다). 그러면 \(\int_\gamma(f-Q)\,dz=0\)이므로</p>
 <div class="math">\[\int_\gamma f\,dz=\int_\gamma Q\,dz=c_1\int_\gamma\frac{dz}{z-z_0}+\sum_{k=2}^{m}c_k\int_\gamma\frac{dz}{(z-z_0)^k}=c_1\,2\pi i\,\operatorname{Ind}_\gamma(z_0).\]</div>
 <p>\(k\ge2\)인 항은 Theorem 10.12의 corollary (closed \(\gamma\), \(n\ne-1\)에서 \(\int_\gamma z^n\,dz=0\))에 의해 사라진다.</p></div>
-<div class="bk thm"><p class="bk-t">10.42 The residue theorem</p><p>\(f\)가 \(\Omega\)에서 meromorphic, \(A\)가 \(f\)의 pole의 집합, \(\Gamma\)가 \(\Omega^c\)에서 \(\operatorname{Ind}_\Gamma=0\)인 \(\Omega\setminus A\) 안의 cycle이라 하자 (안에 구멍이 없다). 그러면 \(\operatorname{Ind}_\Gamma(a)\ne0\)인 \(a\in A\)는 유한 개뿐이고</p>
+<div class="bk thm"><p class="bk-t">10.42 The residue theorem</p><p>\(f\)가 \(\Omega\)에서 meromorphic, \(A\)가 \(f\)의 pole의 set, \(\Gamma\)가 \(\Omega^c\)에서 \(\operatorname{Ind}_\Gamma=0\)인 \(\Omega\setminus A\) 안의 cycle이라 하자 (안에 구멍이 없다). 그러면 \(\operatorname{Ind}_\Gamma(a)\ne0\)인 \(a\in A\)는 유한 개뿐이고</p>
 <div class="math">\[\frac{1}{2\pi i}\int_\Gamma f(z)\,dz=\sum_{a\in A}\operatorname{Res}(f;a)\,\operatorname{Ind}_\Gamma(a).\]</div></div>
-<div class="bk ex"><p class="bk-t">Example</p><p>\(z_1,z_2\)가 \(f\)의 pole이면, 변형 정리로 바깥 경로를 \(z_1\)과 \(z_2\)를 각각 감싸는 작은 원들로 바꿀 수 있다. 겹쳐 지나가는 직선 구간은 방향이 반대라서 서로 지워진다.</p></div>
+<div class="bk ex"><p class="bk-t">Example</p><p>\(z_1,z_2\)가 \(f\)의 pole이면, 변형 theorem으로 바깥 path를 \(z_1\)과 \(z_2\)를 각각 감싸는 작은 circle들로 바꿀 수 있다. 겹쳐 지나가는 line 구간은 방향이 반대라서 서로 지워진다.</p></div>
 <details class="bk proof"><summary class="bk-t">\(B=\{a\in A:\operatorname{Ind}_\Gamma(a)\ne0\}\)는 finite</summary><p>\(W=\mathbb C\setminus\Gamma^*\)라 하자. \(W\)의 unbounded component에서 \(\operatorname{Ind}_\Gamma=0\)이므로 \(B\)는 bounded이다. 다음을 생각하자.</p>
 <div class="math">\[K=\Gamma^*\cup\{z\in W: \ \operatorname{Ind}_\Gamma(z)\ne0\}.\]</div>
 <p>\(\operatorname{Ind}_\Gamma\)는 \(W\)의 각 component에서 constant이므로 \(\{z\in W: \operatorname{Ind}_\Gamma(z)=0\}\)은 open이고, \(K\)는 closed, bounded, 즉 compact이다. \(\Omega^c\)에서 \(\operatorname{Ind}_\Gamma=0\)이고 \(\Gamma^*\subset\Omega\)이므로 \(K\subset\Omega\)이다. \(A\)는 \(\Omega\) 안에 limit point가 없으므로 \(B\subset A\cap K\)는 finite이다.</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(B\)가 무한집합이면 극한점 \(z_0\)가 있고 \(z_0\)를 포함하는 \(W\)의 성분을 잡는다. 극한점이 \(\Gamma^*\) 위에 있을 수 있고, \(z_0\)가 \(A\)에 속한다는 보장도 없다. 위처럼 \(\Omega\) 안의 compact 집합 \(K\)를 쓰면 두 경우가 함께 처리된다.</p></div>
-<details class="bk proof"><summary class="bk-t">유수 공식</summary><p>\(B=\{a_1,\dots,a_N\}\) (서로 다름), \(Q_j\)를 \(a_j\)에서 \(f\)의 principal part라 하자. 그러면</p>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(B\)가 infinite set이면 limit point \(z_0\)가 있고 \(z_0\)를 포함하는 \(W\)의 component를 잡는다. limit point가 \(\Gamma^*\) 위에 있을 수 있고, \(z_0\)가 \(A\)에 속한다는 보장도 없다. 위처럼 \(\Omega\) 안의 compact set \(K\)를 쓰면 두 경우가 함께 처리된다.</p></div>
+<details class="bk proof"><summary class="bk-t">유수 formula</summary><p>\(B=\{a_1,\dots,a_N\}\) (서로 다름), \(Q_j\)를 \(a_j\)에서 \(f\)의 principal part라 하자. 그러면</p>
 <div class="math">\[g=f-(Q_1+\dots+Q_N)\]</div>
-<p>는 (removable singularity를 없애면) \(\Omega\setminus(A\setminus B)\)에서 holomorphic이다. \(B\)의 pole로 생기는 특이점은 다 없앴다. \(\Omega^c\cup(A\setminus B)\)에서 \(\operatorname{Ind}_\Gamma=0\)이므로 Cauchy&#x27;s theorem에 의해 \(\int_\Gamma g\,dz=0\), 즉</p>
+<p>는 (removable singularity를 없애면) \(\Omega\setminus(A\setminus B)\)에서 holomorphic이다. \(B\)의 pole로 생기는 singularity는 다 없앴다. \(\Omega^c\cup(A\setminus B)\)에서 \(\operatorname{Ind}_\Gamma=0\)이므로 Cauchy&#x27;s theorem에 의해 \(\int_\Gamma g\,dz=0\), 즉</p>
 <div class="math">\[\int_\Gamma f\,dz=\sum_{j=1}^{N}\int_\Gamma Q_j\,dz=2\pi i\sum_{j=1}^{N}\operatorname{Res}(f;a_j)\,\operatorname{Ind}_\Gamma(a_j)\quad(\text{by the Note}).\quad∎\]</div></details></article><nav class="turn"><a href="10-17-homotopy.html">← 10.17 Homotopy and the Deformation Theorem</a><a href="10-19-argument-rouche.html">10.19 The Argument Principle and Rouché&#x27;s Theorem →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>

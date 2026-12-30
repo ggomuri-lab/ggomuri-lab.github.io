@@ -29,7 +29,7 @@
 <details class="bk proof"><summary class="bk-t">(2)</summary><p>Choose \(g_k\in C(\mathbb T)\) with \(\|g_k-f\|_p\to0\) and let \(v_k=P[g_k]\). Then</p>
 <div class="math">\[\|u_r-f\|_p\le\|u_r-(v_k)_r\|_p+\|(v_k)_r-g_k\|_p+\|g_k-f\|_p\le2\|f-g_k\|_p+\|(v_k)_r-g_k\|_p\]</div>
 <p>by (1) applied to \(f-g_k\), since \(u_r-(v_k)_r=(P[f-g_k])_r\). Since \(g_k\) is continuous, \((v_k)_r\to g_k\) uniformly as \(r\to1\) (Theorem 11.8), so \(\|(v_k)_r-g_k\|_p\to0\). Hence \(\limsup_{r\to1}\|u_r-f\|_p\le2\|f-g_k\|_p\), and letting \(k\to\infty\) gives the result.</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(\|g_k-f\|_p\to\infty\)로 적었는데 \(\to0\)이다. 또 \(\|(v_k)_r-g_k\|_p\to0\)을 \(g_k(re^{it})\)와 Fubini로 계산한 식은 성립하지 않는다. 11.8의 균등수렴을 쓰면 된다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트는 \(\|g_k-f\|_p\to\infty\)로 적었는데 \(\to0\)이다. 또 \(\|(v_k)_r-g_k\|_p\to0\)을 \(g_k(re^{it})\)와 Fubini로 계산한 식은 성립하지 않는다. 11.8의 uniform convergence를 쓰면 된다.</p></div>
 <details class="bk proof"><summary class="bk-t">(3), (4)</summary><p>(3) Let \(F=f\) on \(\mathbb T\) and \(F=P[f]\) on \(\mathbb D\). By Theorem 11.8, \(F\in C(\bar{\mathbb D})\), so \(F\) is uniformly continuous and \(\|u_r-f\|_\infty\to0\) (and \(\|u_r-f\|_p\le\|u_r-f\|_\infty\)).</p>
 <p>(4) By (2) with \(p=1\): \(P[f]=0\Rightarrow u_r=0\Rightarrow\|f\|_1=0\Rightarrow f=0\) a.e. on \(\mathbb T\). ∎</p></details></article><nav class="turn"><a href="11-09-arzela-ascoli.html">← 11.9 The Arzelà–Ascoli Theorem</a><a href="11-11-hardy-measures.html">11.11 Harmonic Hardy Spaces and Poisson Integrals of Measures →</a></nav>
 </main>

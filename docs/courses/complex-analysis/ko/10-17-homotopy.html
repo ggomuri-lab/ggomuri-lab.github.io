@@ -19,7 +19,7 @@
 <div class="bk thm"><p class="bk-t">Lemma 10.39</p><p>\(\gamma_1,\gamma_2\)를 (\([0,1]\) 위의) closed path, \(\alpha\in\mathbb C\)라 하자. 다음이 성립하면</p>
 <div class="math">\[|\gamma_2(s)-\gamma_1(s)|&lt;|\alpha-\gamma_1(s)|\qquad\forall s\in[0,1],\]</div>
 <p>\(\operatorname{Ind}_{\gamma_1}(\alpha)=\operatorname{Ind}_{\gamma_2}(\alpha)\)이다.</p></div>
-<div class="bk note"><p class="bk-t">그림으로 보면</p><p>\(\alpha\)는 나무, \(\gamma_1\)은 사람, \(\gamma_2\)는 강아지다. 사람과 나무 사이의 거리가 사람과 강아지 사이의 거리보다 (strictly) 크면, 사람이 한 바퀴 돌 때 강아지도 나무에 부딪히거나 꼬이지 않고 같은 횟수를 돈다.</p></div>
+<div class="bk note"><p class="bk-t">그림으로 보면</p><p>\(\alpha\)는 나무, \(\gamma_1\)은 사람, \(\gamma_2\)는 강아지다. 사람과 나무 사이의 distance가 사람과 강아지 사이의 distance보다 (strictly) 크면, 사람이 한 바퀴 돌 때 강아지도 나무에 부딪히거나 꼬이지 않고 같은 횟수를 돈다.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>\(\gamma=\dfrac{\gamma_2-\alpha}{\gamma_1-\alpha}\)라 하자. 그러면</p>
 <div class="math">\[\frac{\gamma&#x27;}{\gamma}=\frac{\gamma_2&#x27;(\gamma_1-\alpha)-\gamma_1&#x27;(\gamma_2-\alpha)}{(\gamma_1-\alpha)(\gamma_2-\alpha)}=\frac{\gamma_2&#x27;}{\gamma_2-\alpha}-\frac{\gamma_1&#x27;}{\gamma_1-\alpha},\]</div>
 <p>그리고</p>
@@ -33,9 +33,9 @@
 <div class="math">\[|H(s,t)-\alpha|&gt;2\varepsilon\qquad\forall s,t\in[0,1].\]</div>
 <p>\(H\)는 uniformly continuous (\([0,1]^2\) compact)이므로 다음을 만족하는 \(n\)이 있다.</p>
 <div class="math">\[|s-s&#x27;|+|t-t&#x27;|\le\tfrac1n\;\Longrightarrow\;|H(s,t)-H(s&#x27;,t&#x27;)|&lt;\tfrac{\varepsilon}{3}.\]</div>
-<p>\(k=0,1,\dots,n\)에 대해 \(\delta_k\)를 다음 closed polygon이라 하자 (경로를 \(n\)개로 나누고 나눈 점을 직선으로 잇는다).</p>
+<p>\(k=0,1,\dots,n\)에 대해 \(\delta_k\)를 다음 closed polygon이라 하자 (path를 \(n\)개로 나누고 나눈 점을 line으로 잇는다).</p>
 <div class="math">\[\delta_k(s)=H\Big(\frac in,\frac kn\Big)(ns+1-i)+H\Big(\frac{i-1}n,\frac kn\Big)(i-ns),\qquad\frac{i-1}{n}\le s\le\frac in,\ i=1,\dots,n .\]</div>
-<p>그러면 \(|\delta_k(s)-H(s,k/n)|&lt;\varepsilon\)이므로 \(|\delta_k(s)-\alpha|&gt;2\varepsilon-\varepsilon=\varepsilon\)이다. 또한 \((k-1)/n\)층과 \(k/n\)층의 꼭짓점을 비교하면</p>
+<p>그러면 \(|\delta_k(s)-H(s,k/n)|&lt;\varepsilon\)이므로 \(|\delta_k(s)-\alpha|&gt;2\varepsilon-\varepsilon=\varepsilon\)이다. 또한 \((k-1)/n\)층과 \(k/n\)층의 vertex를 비교하면</p>
 <div class="math">\[|\delta_{k-1}(s)-\delta_k(s)|&lt;\tfrac{\varepsilon}{3}&lt;\varepsilon&lt;|\delta_k(s)-\alpha| .\]</div>
 <p>Lemma 10.39에 의해 \(k=1,\dots,n\)에서 \(\operatorname{Ind}_{\delta_{k-1}}(\alpha)=\operatorname{Ind}_{\delta_k}(\alpha)\)이므로 \(\operatorname{Ind}_{\delta_0}(\alpha)=\operatorname{Ind}_{\delta_n}(\alpha)\)이다. 마지막으로</p>
 <div class="math">\[|\delta_0-\gamma_1|=|\delta_0-H(\cdot,0)|&lt;\varepsilon&lt;|\alpha-\gamma_1|,\qquad|\delta_n-\gamma_2|=|\delta_n-H(\cdot,1)|&lt;\varepsilon&lt;|\alpha-\gamma_2|,\]</div>

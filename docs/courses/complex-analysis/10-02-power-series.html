@@ -20,7 +20,7 @@
 <p>(i) if \(R&gt;0\), the series converges absolutely and uniformly on \(\bar D(a;r)\) for every \(r\in(0,R)\),</p>
 <p>(ii) the series diverges on \(\mathbb C\setminus\bar D(a;R)\).</p>
 <p>\(R\) is called the <strong>radius of convergence</strong>.</p></div>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (ii)에는 \(\mathbb C\setminus\bar D(a;r)\)로 적혀 있다. 발산 영역은 반지름 \(R\)의 닫힌 원판 바깥이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (ii)에는 \(\mathbb C\setminus\bar D(a;r)\)로 적혀 있다. divergence region은 radius \(R\)의 closed disc 바깥이다.</p></div>
 <details class="bk proof"><summary class="bk-t">Root test (Hadamard formula)</summary><p>The series converges when</p>
 <div class="math">\[\limsup_{n\to\infty}\big|c_n(z-a)^n\big|^{1/n}&lt;1
 \;\Longrightarrow\;
@@ -28,7 +28,7 @@
 \;\Longrightarrow\;
 |z-a|&lt;\frac{1}{\limsup_{n\to\infty}|c_n|^{1/n}}=R .\]</div>
 <p>This is the <strong>Hadamard formula</strong>.</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 절댓값 기호가 생략돼 있다. \(c_n\)과 \(z-a\)는 복소수이므로 \(|c_n|\), \(|z-a|\)로 적어야 부등식이 성립한다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트에는 absolute value 기호가 생략돼 있다. \(c_n\)과 \(z-a\)는 complex number이므로 \(|c_n|\), \(|z-a|\)로 적어야 inequality가 성립한다.</p></div>
 <div class="bk thm"><p class="bk-t">(2) Term-by-term differentiation</p><p>If \(f(z)=\sum_{n=0}^\infty c_n(z-a)^n\) for \(z\in D(a;R)\), then</p>
 <div class="math">\[f&#x27;(z)=\sum_{n=1}^{\infty}nc_n(z-a)^{n-1},\qquad z\in D(a;R)\]</div>
 <p>(term-by-term differentiation, \(\because\) the series converges uniformly).</p></div>

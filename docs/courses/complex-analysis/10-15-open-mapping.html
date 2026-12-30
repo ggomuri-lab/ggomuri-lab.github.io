@@ -33,7 +33,7 @@
 <p>Suppose \(\varphi-\lambda\) has no zero in \(D(a;r)\). By the maximum modulus theorem,</p>
 <div class="math">\[\Big|\frac{1}{\varphi(a)-\lambda}\Big|\le\max_\theta\Big|\frac{1}{\varphi(a+re^{i\theta})-\lambda}\Big|&lt;\frac1c,\]</div>
 <p>so \(|\varphi(a)-\lambda|&gt;c\), contradicting \(\lambda\in D(\varphi(a);c)\). Hence \(\varphi(z&#x27;)=\lambda\) for some \(z&#x27;\in D(a;r)\), i.e. \(D(\varphi(a);c)\subset\varphi(D(a;r))\subset\varphi(V)\). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (a)는 차분몫의 크기를 \(=|\varphi&#x27;(z_0)|\)로 적었지만 가까운 점에서 성립하는 것은 \(\ge\frac12|\varphi&#x27;(z_0)|\)이다. 역함수의 미분 공식은 \(z_0\)가 아니라 \(w\)에서의 식이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 (a)는 차분몫의 크기를 \(=|\varphi&#x27;(z_0)|\)로 적었지만 가까운 점에서 성립하는 것은 \(\ge\frac12|\varphi&#x27;(z_0)|\)이다. inverse function의 derivative formula는 \(z_0\)가 아니라 \(w\)에서의 식이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 10.32 (local mapping property)</p><p>Suppose \(\Omega\) is a region, \(f\in H(\Omega)\) non-constant, \(z_0\in\Omega\), \(w_0=f(z_0)\), and \(m\) the multiplicity of the zero of \(f-w_0\) at \(z_0\). Then there are a neighborhood \(V\) of \(z_0\) in \(\Omega\), \(\varphi\in H(V)\) and a neighborhood \(W\) of \(\varphi(z_0)\) such that</p>
 <p>(a) \(f(z)=w_0+[\varphi(z)]^m\) on \(V\),</p>
 <p>(b) \(\varphi:V\to W\) is bi-holomorphic (\(\varphi\) and \(\varphi^{-1}\) holomorphic).</p></div>
@@ -44,14 +44,14 @@
 <p>\(ge^{-h}=c\) for a constant \(c\ne0\), i.e. \(g=ce^h\). Define</p>
 <div class="math">\[\varphi(z)=(z-z_0)\,\big(c\,e^{h(z)}\big)^{1/m}\]</div>
 <p>(a holomorphic branch: \(c^{1/m}e^{h/m}\)). Then \(\varphi^m(z)=(z-z_0)^m c\,e^{h}=f(z)-w_0\), so (a) holds. Also \(\varphi(z_0)=0\) and \(\varphi&#x27;(z_0)\ne0\), so by the inverse function theorem there is an open \(V\ni z_0\) on which \(\varphi\) has a holomorphic inverse \(\varphi^{-1}:\varphi(V)\to V\). ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정·보충</p><p>노트의 &quot;\(\varphi^m=f\)&quot;는 \(f-w_0\)이고, &quot;\(\varphi&#x27;(z_0)=0\)&quot;은 \(\ne0\)이다(0이면 역함수 정리를 쓸 수 없다). 영역을 원판으로 줄일 수 있는 이유는, 정리가 국소적이고 비상수 정칙함수의 영점은 고립되어 있기 때문이다.</p></div>
+<div class="bk fix"><p class="bk-t">교정·보충</p><p>노트의 &quot;\(\varphi^m=f\)&quot;는 \(f-w_0\)이고, &quot;\(\varphi&#x27;(z_0)=0\)&quot;은 \(\ne0\)이다(0이면 inverse function theorem을 쓸 수 없다). region을 disc로 줄일 수 있는 이유는, theorem이 local이고 비상수 holomorphic function의 zero는 고립되어 있기 때문이다.</p></div>
 <div class="bk thm"><p class="bk-t">Theorem 10.33 (open mapping theorem)</p><p>Suppose \(\Omega\) is a region and \(f\in H(\Omega)\) is non-constant. Then \(f\) is an open mapping.</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>Let \(z_0\in\Omega\) and \(m,V,W,\varphi\) as above. We may assume \(W=D(0;r)\) (어떤 open set은 disc를 품는다). So \(\varphi:V\to D(0;r)\) is bi-holomorphic, \(V\) a neighborhood of \(z_0\), and</p>
 <div class="math">\[f(z_0)\in f(V)=f(z_0)+D(0;r)^m=f(z_0)+D(0;r^m)=D(f(z_0);r^m)\subset f(\Omega)\]</div>
-<p>(\(m\)제곱 사상은 반지름 \(r\) 원판을 반지름 \(r^m\) 원판 위로 보낸다). So \(f(z_0)\) is an interior point of \(f(\Omega)\). Hence \(f(\Omega)\) is open. ∎</p></details>
+<p>(\(m\)제곱 map은 radius \(r\) disc를 radius \(r^m\) disc 위로 보낸다). So \(f(z_0)\) is an interior point of \(f(\Omega)\). Hence \(f(\Omega)\) is open. ∎</p></details>
 <div class="bk thm"><p class="bk-t">Theorem</p><p>If \(f\in H(\Omega)\) is one-to-one on \(\Omega\), then \(f&#x27;(z)\ne0\) for all \(z\in\Omega\).</p></div>
 <details class="bk proof"><summary class="bk-t">Proof</summary><p>Suppose \(f&#x27;(z_0)=0\). \(f\) is non-constant, and \(f-f(z_0)\) has a zero of order \(m\ge2\) at \(z_0\). By 10.32, \(f=f(z_0)+\varphi^m\) near \(z_0\) with \(\varphi\) bi-holomorphic onto a disc \(D(0;r)\). The map \(\zeta\mapsto\zeta^m\) takes the same value at the \(m\ge2\) points \(\zeta e^{2\pi ik/m}\), so \(f\) is not one-to-one — a contradiction. ∎</p></details>
-<div class="bk fix"><p class="bk-t">교정</p><p>노트의 증명은 \(f(z)-f(a)=(z-a)f&#x27;(z_0)\) 꼴의 <strong>평균값 정리</strong>를 쓴다. 평균값 정리는 복소함수에서는 성립하지 않는다(예: \(e^{2\pi iz}\)). 위와 같이 10.32로 증명한다.</p></div></article><nav class="turn"><a href="10-14-uniform-convergence.html">← 10.14 Uniform Convergence on Compact Sets</a><a href="10-16-global-cauchy.html">10.16 The Global Cauchy Theorem →</a></nav>
+<div class="bk fix"><p class="bk-t">교정</p><p>노트의 증명은 \(f(z)-f(a)=(z-a)f&#x27;(z_0)\) 꼴의 <strong>mean value theorem</strong>를 쓴다. mean value theorem은 complex function에서는 성립하지 않는다(예: \(e^{2\pi iz}\)). 위와 같이 10.32로 증명한다.</p></div></article><nav class="turn"><a href="10-14-uniform-convergence.html">← 10.14 Uniform Convergence on Compact Sets</a><a href="10-16-global-cauchy.html">10.16 The Global Cauchy Theorem →</a></nav>
 </main>
 <footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · <a href="https://github.com/qusrud0113/research-notes">GitHub</a></footer>
 <script src="../../app.js?v=f8675aa9"></script>
