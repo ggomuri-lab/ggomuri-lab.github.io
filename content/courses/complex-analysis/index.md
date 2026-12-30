@@ -1,7 +1,7 @@
 ---
 title: Complex Analysis
 cover: cover.svg
-summary: edit-check-1230 전공 수업 강의노트를 옮긴 것. theorem 번호는 Rudin, Real and Complex Analysis를 따른다.
+summary: 전공 수업 강의노트를 옮긴 것. theorem 번호는 Rudin, Real and Complex Analysis를 따른다.
 ---
 ## Notation
 
