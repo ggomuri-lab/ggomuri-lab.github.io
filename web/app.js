@@ -11,6 +11,8 @@ document.getElementById("theme").onclick = () => {
   document.documentElement.dataset.theme = next;
   localStorage.setItem("theme", next);
 };
+// edit and manage links are for the owner; saving still needs the owner's GitHub token
+if (localStorage.getItem("blog-owner") === "1" || localStorage.getItem("blog-token")) document.querySelectorAll(".owner").forEach((e) => { e.hidden = false; });
 const search = document.querySelector("[data-filter]");
 if (search) search.oninput = () => {
   const q = search.value.trim().toLowerCase();

@@ -257,7 +257,7 @@ def layer_map(system: dict, root: str) -> str:
 
 
 # ---- pages -------------------------------------------------------------------------------------------------------------
-NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("courses/index.html", "전공"))
+NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("courses/index.html", "Lecture Notes"))
 
 
 def ordered_nav(settings: dict) -> list:
@@ -490,8 +490,11 @@ def build() -> dict:
             target = docs / "courses" / c["id"] / c["cover"]
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root_courses / c["id"] / c["cover"], target)
-    write("courses/index.html", "전공", "<h1>전공</h1><ul class=\"books\">" + "".join(
-        f'<li>{cover(c, c["id"] + "/")}<div><a href="{c["id"]}/index.html">{esc(c["title"])}</a><p>{inline(c.get("summary", ""))}</p><span>{len(c["sections"])}개 절</span></div></li>' for c in courses) + "</ul>", "전공")
+    # A finished, password-locked page kept in static/ is listed here; only ciphertext is published.
+    locked = ('<li><div><a href="../study.html">Quant Study Book</a><p>Private lecture notes. A password is required.</p><span>locked</span></div></li>'
+              if (pf.WS / "static" / "study.html").is_file() else "")
+    write("courses/index.html", "Lecture Notes", "<h1>Lecture Notes</h1><ul class=\"books\">" + locked + "".join(
+        f'<li>{cover(c, c["id"] + "/")}<div><a href="{c["id"]}/index.html">{esc(c["title"])}</a><p>{inline(c.get("summary", ""))}</p><span>{len(c["sections"])}개 절</span></div></li>' for c in courses) + "</ul>", "Lecture Notes")
     for c in courses:
         # English is the original; a book with a full ko/ folder also gets the same pages in Korean.
         for folder in ["", "ko/"] if c["ko"] else [""]:
@@ -508,14 +511,14 @@ def build() -> dict:
 
             picture = cover(c, "../" if folder else "")
             write(f'courses/{c["id"]}/{folder}index.html', c["title"], f'<h1>{esc(c["title"])}</h1>{picture}<p class="lead">{inline(c.get("summary", ""))}</p>'
-                  + switch("index") + markdown(c["ko"]["index"] if folder else c["body"]) + "<h2>Contents</h2>" + course_toc(c), "전공")
+                  + switch("index") + markdown(c["ko"]["index"] if folder else c["body"]) + "<h2>Contents</h2>" + course_toc(c), "Lecture Notes")
             for n, s in enumerate(c["sections"]):
                 before, after = c["sections"][n - 1] if n else None, c["sections"][n + 1] if n + 1 < len(c["sections"]) else None
                 turn = '<nav class="turn">' + (f'<a href="{before["slug"]}.html">← {inline(before["title"])}</a>' if before else "<span></span>") \
                     + (f'<a href="{after["slug"]}.html">{inline(after["title"])} →</a>' if after else "<span></span>") + "</nav>"
                 write(f'courses/{c["id"]}/{folder}{s["slug"]}.html', s["title"],
                       f'<p class="meta"><a href="index.html">{esc(c["title"])}</a> · {inline(s.get("chapter", ""))}</p><article><h1>{inline(s["title"])}</h1>'
-                      f'{switch(s["slug"])}<details class="side"><summary>Contents</summary>{course_toc(c, s["slug"])}</details>{markdown(body(s))}</article>{turn}', "전공")
+                      f'{switch(s["slug"])}<details class="side"><summary>Contents</summary>{course_toc(c, s["slug"])}</details>{markdown(body(s))}</article>{turn}', "Lecture Notes")
     for name in ("style.css", "app.js"):
         pf.save(docs / name, (pf.WS / "web" / name).read_text(encoding="utf-8"))
     pf.save(docs / ".nojekyll", "")
@@ -604,6 +607,8 @@ def check_links(docs: Path) -> list[str]:
             target, _, anchor = link.partition("#")
             target = target.partition("?")[0]
             resolved = (path.parent / target).resolve() if target else path
+            if not resolved.is_file() and resolved.is_relative_to(docs.resolve()) and (pf.WS / "static" / resolved.relative_to(docs.resolve())).is_file():
+                continue  # copied next to the pages after the build (ci/build.py)
             if not resolved.is_file() or (anchor and resolved in pages and anchor not in pages[resolved].ids):
                 broken.append(f"{name}: {link}")
     return broken

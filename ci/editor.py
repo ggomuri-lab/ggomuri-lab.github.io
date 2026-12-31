@@ -94,6 +94,7 @@ async function enter() {
   $("files").replaceChildren(...paths.map(option));
   $("login").hidden = true;
   $("editor").hidden = false;
+  localStorage.setItem("blog-owner", "1");  // this browser now shows the edit links
   const wanted = new URLSearchParams(location.search).get("file");
   await open(paths.includes(wanted) ? wanted : paths.includes("content/system.json") ? "content/system.json" : paths[0]);
 }
@@ -222,7 +223,7 @@ $("enter").onclick = run(async () => {
   if ($("remember").checked) localStorage.setItem(KEY, token);
   $("token").value = "";
 });
-$("leave").onclick = () => { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); saved = $("text").value; location.reload(); };
+$("leave").onclick = () => { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); localStorage.removeItem("blog-owner"); saved = $("text").value; location.reload(); };
 $("files").onchange = run(async () => {
   if (dirty() && !confirm("저장하지 않은 내용을 버릴까요?")) { $("files").value = file.path; return; }
   $("panel").hidden = true;

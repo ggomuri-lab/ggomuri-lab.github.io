@@ -62,6 +62,7 @@ def manage_page(source: Path, preview: bool) -> str:
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>블로그 관리</title><link rel="stylesheet" href="style.css"><script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script></head>
 <body><header><a class="brand" href="index.html">← 블로그</a></header><main>
+<p id="visitor">이 화면은 블로그 주인용입니다. <a href="{'../edit.html' if preview else 'edit.html'}">로그인</a></p><div class="owner" hidden>
 <h1>블로그 관리</h1><p class="meta">GitHub에 로그인한 저장소 소유자만 저장할 수 있습니다. 저장은 미리보기(preview)에 쌓이고, 게시를 눌러야 공개됩니다.</p>
 <h2>1. 고치기</h2><p><a href="{'../edit.html' if preview else 'edit.html'}"><b>블로그 안에서 바로 고치기</b></a></p><ul><li><a id="daily" href="#">새 일지 쓰기</a></li><li><a id="log" href="#">새 로그 쓰기</a></li>
 <li><a href="{GITHUB}/edit/preview/content/system.json">제목·소개·메뉴·첫 화면·관계도·레이어</a></li>
@@ -71,7 +72,7 @@ def manage_page(source: Path, preview: bool) -> str:
 <h2>2. 미리 보기</h2><ul><li><a href="{'index.html' if preview else 'preview/index.html'}">미리보기 사이트</a> (저장 후 1~3분)</li><li><a href="{GITHUB}/actions">빌드 결과 확인</a></li></ul>
 <h2>3. 게시</h2><ul><li><a href="{GITHUB}/compare/main...preview?expand=1">변경 내용 확인 후 게시</a> (Create pull request → Merge)</li></ul>
 <h2>되돌리기</h2><ul><li><a href="{GITHUB}/pulls?q=is%3Apr+is%3Amerged">지난 게시 목록</a>에서 열고 Revert</li><li><a href="{GITHUB}/commits/main">전체 변경 이력</a></li></ul>
-</main>{script}</body></html>
+</div></main><script>if(localStorage.getItem("blog-owner")==="1"||localStorage.getItem("blog-token")){{document.querySelector(".owner").hidden=false;document.getElementById("visitor").hidden=true}}</script>{script}</body></html>
 """
 
 
@@ -95,7 +96,7 @@ def build(source: Path, out: Path, preview: bool) -> int:
         text = page.read_text(encoding="utf-8")
         if address.startswith(f"{GITHUB}/edit/preview/"):  # a file: open it in the blog's own editor
             address = f"{root}edit.html?file={quote(address.removeprefix(f'{GITHUB}/edit/preview/'))}"
-        text = text.replace("</footer>", f' · <a href="{address}">{label}</a> · <a href="{root}manage.html">관리</a></footer>', 1)
+        text = text.replace("</footer>", f'<span class="owner" hidden> · <a href="{address}">{label}</a> · <a href="{root}manage.html">관리</a></span></footer>', 1)
         if preview:
             banner = (f'<p style="background:#b4452f;color:#fff;text-align:center;margin:0;padding:6px">미리보기 — 아직 게시 전입니다. '
                       f'<a style="color:#fff;text-decoration:underline" href="{GITHUB}/compare/main...preview?expand=1">게시하기</a></p>')
