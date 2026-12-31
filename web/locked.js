@@ -94,6 +94,11 @@
       });
     }
 
+    // notes written in two languages carry .lang-en and .lang-ko blocks; one switch shows either
+    const korean = (on) => { content.classList.toggle("ko", on); keep.set("lang", on ? "ko" : "en"); };
+    korean(keep.get("lang") === "ko");
+    content.addEventListener("click", (e) => { const b = e.target.closest("[data-lang-to]"); if (b) korean(b.dataset.langTo === "ko"); });
+
     async function show(then) {
       const anchor = decodeURIComponent(location.hash.slice(1)), id = owner[anchor] || "";
       if (id !== shown) {
@@ -101,7 +106,7 @@
         const n = order.indexOf(id);
         const side = (i, text) => (order[i] ? '<a href="#' + order[i] + '">' + text(title[order[i]].replace(/</g, "&lt;")) + "</a>" : "<span></span>");
         content.innerHTML = !id ? contents()
-          : '<p class="meta"><a href="#">Quant Study Book</a> · <button type="button" id="mark">북마크</button></p><article>' + book.sections[id] + "</article>"
+          : '<p class="meta"><a href="#">' + (book.name || "Quant Study Book") + '</a> · <button type="button" id="mark">북마크</button></p><article>' + book.sections[id] + "</article>"
             + '<nav class="turn">' + side(n - 1, (t) => "← " + t) + side(n + 1, (t) => t + " →") + "</nav>";
         if (id) {
           keep.set("last", id);
@@ -158,6 +163,7 @@
           show(() => {
             const el = $$("article section h1, article section h2, article section h3, article section p, article section li, article section td", content)[x.i];
             if (!el) return;
+            if (el.closest(".lang-ko, .lang-en")) korean(!!el.closest(".lang-ko"));
             for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
             el.scrollIntoView({ block: "center" });
           });

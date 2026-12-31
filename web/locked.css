@@ -13,6 +13,8 @@ body.has-book header,body.has-book footer{max-width:1200px}
 #toc a.on{font-weight:700;color:var(--fg)}
 #content{flex:1;min-width:0;max-width:860px}
 #menu{display:none}
+#content .lang-ko,#content.ko .lang-en{display:none}#content.ko .lang-ko{display:block}
+#content nav.lang button{margin-right:8px;cursor:pointer}
 #content article h1{margin-top:0}
 #content article{line-height:1.95}#content article p{margin:16px 0}#content article li{margin:8px 0}
 #content mjx-container:not([display]){margin:0 .12em!important}
