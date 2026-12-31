@@ -490,9 +490,22 @@ def build() -> dict:
             target = docs / "courses" / c["id"] / c["cover"]
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root_courses / c["id"] / c["cover"], target)
-    # A finished, password-locked page kept in static/ is listed here; only ciphertext is published.
-    locked = ('<li><div><a href="../study.html">Quant Study Book</a><p>Private lecture notes. A password is required.</p><span>locked</span></div></li>'
-              if (pf.WS / "static" / "study.html").is_file() else "")
+    # A password-locked book: static/locked/<name>.json holds ciphertext only; web/locked.js opens it in the browser.
+    has_locked = (pf.WS / "static" / "locked" / "quant-study.json").is_file()
+    locked = ('<li><div><a href="quant-study/index.html">Quant Study Book</a><p>Private lecture notes. A password is required.</p><span>locked</span></div></li>'
+              if has_locked else "")
+    if has_locked:
+        viewer = (f'<link rel="stylesheet" href="../../locked.css?v={asset("locked.css")}">'
+                  '<div id="locked" data-source="../../locked/quant-study.json"><h1>Quant Study Book</h1>'
+                  '<p>비밀번호를 입력해야 볼 수 있는 강의노트입니다.</p><form><input type="password" autocomplete="current-password" aria-label="비밀번호">'
+                  '<button type="submit">열기</button><output></output></form></div>'
+                  '<div id="book" hidden><aside id="side"><button id="menu" type="button">목차</button>'
+                  '<input id="q" type="search" placeholder="본문 검색" aria-label="본문 검색"><div id="hits"></div><ul id="toc"></ul></aside>'
+                  '<div id="content"></div></div>'
+                  '<script>document.body.classList.add("has-book")</script>'
+                  '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>'
+                  f'<script defer src="../../locked.js?v={asset("locked.js")}"></script>')
+        write("courses/quant-study/index.html", "Quant Study Book", viewer, "Lecture Notes")
     write("courses/index.html", "Lecture Notes", "<h1>Lecture Notes</h1><ul class=\"books\">" + locked + "".join(
         f'<li>{cover(c, c["id"] + "/")}<div><a href="{c["id"]}/index.html">{esc(c["title"])}</a><p>{inline(c.get("summary", ""))}</p><span>{len(c["sections"])}개 절</span></div></li>' for c in courses) + "</ul>", "Lecture Notes")
     for c in courses:
@@ -519,7 +532,7 @@ def build() -> dict:
                 write(f'courses/{c["id"]}/{folder}{s["slug"]}.html', s["title"],
                       f'<p class="meta"><a href="index.html">{esc(c["title"])}</a> · {inline(s.get("chapter", ""))}</p><article><h1>{inline(s["title"])}</h1>'
                       f'{switch(s["slug"])}<details class="side"><summary>Contents</summary>{course_toc(c, s["slug"])}</details>{markdown(body(s))}</article>{turn}', "Lecture Notes")
-    for name in ("style.css", "app.js"):
+    for name in ("style.css", "app.js", *(("locked.js", "locked.css") if has_locked else ())):
         pf.save(docs / name, (pf.WS / "web" / name).read_text(encoding="utf-8"))
     pf.save(docs / ".nojekyll", "")
     pf.save(docs / "notes.json", [{k: n.get(k, "") for k in (*NOTE_FIELDS, "kind", "series", "follows", "version", "commit", "hash")} for n in notes])
@@ -607,8 +620,6 @@ def check_links(docs: Path) -> list[str]:
             target, _, anchor = link.partition("#")
             target = target.partition("?")[0]
             resolved = (path.parent / target).resolve() if target else path
-            if not resolved.is_file() and resolved.is_relative_to(docs.resolve()) and (pf.WS / "static" / resolved.relative_to(docs.resolve())).is_file():
-                continue  # copied next to the pages after the build (ci/build.py)
             if not resolved.is_file() or (anchor and resolved in pages and anchor not in pages[resolved].ids):
                 broken.append(f"{name}: {link}")
     return broken
