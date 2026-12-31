@@ -107,6 +107,7 @@ def build(source: Path, out: Path, preview: bool) -> int:
         shutil.copytree(source / "static", out, dirs_exist_ok=True)
     if not preview:  # one editor, on the published site; it always writes to the preview branch
         (out / "edit.html").write_text(editor.page(REPO, site_build.NAV), encoding="utf-8")
+        (out / "edit-frame.html").write_text(editor.FRAME, encoding="utf-8")
     if preview:  # looking at a preview does not count as a visit
         app = out / "app.js"
         app.write_bytes(app.read_bytes().replace(b"abacus.jasoncameron.dev", b"counter.invalid"))
