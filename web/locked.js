@@ -39,6 +39,20 @@
     if (raw && salt === f.salt) await unlock(await crypto.subtle.importKey("raw", bytes(raw), "AES-GCM", true, ["decrypt"]), f);
   }).catch(() => {});
 
+  // MathJax may still be loading: wait for it, one element after another
+  let queue = Promise.resolve();
+  function typeset(el) {
+    queue = queue.then(async () => {
+      for (let i = 0; i < 200 && !(window.MathJax && MathJax.startup && MathJax.startup.promise); i++) await new Promise((r) => setTimeout(r, 100));
+      if (!(window.MathJax && MathJax.startup && MathJax.startup.promise)) return;
+      await MathJax.startup.promise;
+      await MathJax.typesetPromise([el]);
+    }).catch(() => {});
+    return queue;
+  }
+  // readable text for places where a formula would be cut off (search snippets)
+  const plain = (s) => s.replace(/\\[()[\]]|\$\$/g, "").replace(/\\(operatorname|mathbb|mathcal|text|hat|bar|tilde|widehat)\b/g, "").replace(/\\([A-Za-z]+)/g, "$1").replace(/[{}]/g, "");
+
   function start(book) {
     const calc = new Function("return " + book.calc)();
     const content = $("#content"), toc = $("#toc"), order = book.order;
@@ -50,6 +64,7 @@
       $$("[id]", s).forEach((e) => { owner[e.id] = s.id; });
     });
     toc.innerHTML = book.toc;
+    typeset(toc);
     let shown = null;
 
     function contents() {
@@ -109,7 +124,8 @@
           const pane = $("#side");
           pane.scrollTop = here.offsetTop - pane.clientHeight / 3;
         }
-        if (window.MathJax && MathJax.typesetPromise) await MathJax.typesetPromise([content]);
+        await typeset(content);
+        content.dataset.shown = id || "contents";
       }
       const target = anchor && anchor !== id ? document.getElementById(anchor) : null;
       if (then) then();
@@ -133,7 +149,7 @@
         if (at < 0) continue;
         const a = document.createElement("a");
         a.href = "#" + x.id;
-        a.textContent = title[x.id] + " — " + x.text.slice(Math.max(0, at - 20), at + 40);
+        a.textContent = plain(title[x.id] + " — " + x.text.slice(Math.max(0, at - 20), at + 40));
         a.onclick = (ev) => {
           ev.preventDefault();
           $("#side").classList.remove("open");
