@@ -491,7 +491,8 @@ def build() -> dict:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root_courses / c["id"] / c["cover"], target)
     # Password-locked lecture notes: static/locked/<slug>.json holds ciphertext only; web/locked.js opens it in the browser.
-    notes_locked = [(slug, title) for slug, title in (("quant-study", "Quant Study Book"), ("financial-mathematics-2", "Financial Mathematics (19.4 -)"))
+    notes_locked = [(slug, title) for slug, title in (("quant-study", "Quant Study Book"), ("financial-mathematics-2", "Financial Mathematics (19.4 -)"),
+                                                  ("diffusion-pde", "Diffusion Processes, Random Processes and PDE"))
                     if (pf.WS / "static" / "locked" / f"{slug}.json").is_file()]
     has_locked = bool(notes_locked)
     locked = "".join(f'<li><div><a href="{slug}/index.html">{esc(title)}</a><p>Private lecture notes. A password is required.</p><span>locked</span></div></li>'
