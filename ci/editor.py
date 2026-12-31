@@ -111,6 +111,9 @@ async function request(address, method = "GET", body) {
   if (!response.ok) {
     const error = new Error({ 401: "토큰이 틀렸거나 만료됐습니다.", 403: "이 토큰에 권한이 없습니다.", 404: "찾을 수 없거나 토큰에 이 저장소 권한이 없습니다.",
       409: "그사이 다른 곳에서 바뀌었습니다. 내용을 복사해 두고 다시 여세요." }[response.status] || (data && data.message) || "GitHub 오류 " + response.status);
+    if (response.status === 403)  // say which call was refused and why, or the token cannot be fixed
+      error.message += " [" + method + " " + address.replace("https://api.github.com", "").replace("/repos/" + REPO, "").split("?")[0] + " · " + ((data && data.message) || "403") + "]"
+        + " 토큰의 Resource owner가 " + OWNER + "인지, Contents와 Pull requests가 Read and write인지 확인하세요.";
     error.status = response.status;
     throw error;
   }
