@@ -112,11 +112,11 @@
    "name_en": "News and filing intelligence",
    "category": "뉴스 및 산업 분석",
    "status": "운영 중",
-   "current_phase": "14일 운영 관찰(2026-12-25~2027-01-07)",
+   "current_phase": "수집·식별은 운영 중, 영향 판단과 성과 검증은 연구 중",
    "visibility": "B",
-   "description": "뉴스·SEC 공시를 모아 종목과 사건으로 묶고 요약을 보내는 독립 실행 시스템. 투자 권유 도구가 아니다.",
+   "description": "뉴스와 공시에서 새로 확인된 사실을 골라, 기업과 기존 주주에게 미치는 영향을 연구하는 시스템. 투자 권유 도구가 아니다.",
    "summary_en": "Collects news and SEC filings, groups them into company events. Predictive power is not verified.",
-   "problem": "중복 기사 속에서 기업에 실제로 일어난 일을 놓치지 않고 구분하는 것.",
+   "problem": "반복 기사와 과장된 제목 속에서 새로 확인된 사실과 주주에게 미치는 영향을 가려내는 것.",
    "technologies": [
     "Python",
     "SQLite",
@@ -140,8 +140,9 @@
     "중요도 가중치와 발굴 기준값은 검증되지 않았다"
    ],
    "next": [
-    "서로 다른 사건이 통합되는 문제(NEWS-02)",
-    "관찰 기간 종료 후 규칙 비교"
+    "새 자료에 대한 사람 판정",
+    "선반영 평가 방법",
+    "검증된 신호의 모의 운용 연결"
    ],
    "milestones": [
     {

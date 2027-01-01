@@ -452,7 +452,8 @@ def build() -> dict:
                 + f'<h2>구현 범위</h2>{items(extra["scope"])}<h2>검증</h2>{table(["확인한 것", "결과", "날짜"], extra["tests"])}'
                 + ('' if intro else f'<h2>한계</h2>{items(p["limits"])}')
                 + (f'<h2>채택하지 않은 방법</h2>{table(["방법", "이유"], extra["rejected"])}' if extra["rejected"] else "")
-                + ('' if intro else f'<h2>남은 과제</h2>{items(p["next"])}') + f'<h2>로그</h2>{log_box([r for r in timeline if r[1] == pid], "../", names)}')
+                + ('' if intro else f'<h2>남은 과제</h2>{items(p["next"])}') + (f'<h2>연구 글</h2>{note_list(posts, "../", names)}' if (posts := [n for n in daily if n["project"] == pid]) else "")
+                + '<p class="meta"><a href="../changelog.html">전체 변경 로그</a></p>')
         write(f"projects/{pid}.html", names[pid], body, "프로젝트", p["description"])
 
     areas = sorted({a for p in projects.values() for a in p["research"]})
