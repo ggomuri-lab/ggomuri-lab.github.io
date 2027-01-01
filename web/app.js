@@ -81,18 +81,15 @@ if (location.hostname.endsWith("github.io") && !location.pathname.startsWith("/p
   document.head.appendChild(counter);
 }
 
-// visitors, not page loads: a browser adds one per day (Korea time), after that it only reads
+// The header shows GoatCounter's own numbers; reading them adds nothing (count.js above does the counting).
 const visits = document.querySelector(".visits");
-if (visits && location.hostname.endsWith("github.io")) {  // local previews and checks are not visits
-  const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-  // automated browsers (screenshots, checks) only read the numbers; each fresh profile would look like a new person
-  const counted = navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent) || localStorage.getItem("visited") === day;
-  const count = (key) => fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/kkomul-girok-changgo/${key}`, { referrerPolicy: "no-referrer" })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => j.value);
-  if (!counted) localStorage.setItem("visited", day);  // set before the request: a second tab does not add again
-  Promise.all([count(`day-${day}`), count("total")])
+if (visits && location.hostname.endsWith("github.io")) {
+  const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);  // Korea date
+  const count = (query) => fetch(`https://ggomuri-lab.goatcounter.com/counter/TOTAL.json${query}`, { referrerPolicy: "no-referrer" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => j.count);
+  Promise.all([count(`?start=${day}`), count("")])
     .then(([today, total]) => { visits.textContent = `오늘 ${today} / 전체 ${total}`; })
-    .catch(() => { if (!counted) localStorage.removeItem("visited"); });
+    .catch(() => {});
 }
 
 // Opened inside Telegram: without this the phone's back key closes the whole window instead of going back a page.
