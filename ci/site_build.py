@@ -359,7 +359,7 @@ def page(path: str, title: str, body: str, section: str, system: dict, repositor
             f'{typeset}<link rel="stylesheet" href="{root}style.css?v={asset("style.css")}">\n</head>\n<body>\n<a class="skip" href="#main">본문으로</a>\n'
             f'<header><div class="visits">오늘 - / 전체 -</div>'
             f'<a class="brand" href="{root}index.html">{esc(system["title"])}</a><nav aria-label="주 메뉴">{nav}</nav><button id="theme" type="button" aria-label="밝기 전환">◐</button></header>\n'
-            f'<main id="main">\n{body}\n</main>\n<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다{source}</footer>\n'
+            f'<main id="main">\n{body}\n</main>\n<footer>투자 권유가 아닙니다. 원천 데이터와 비공개 코드는 포함하지 않습니다 · 방문 통계는 GoatCounter로 쿠키 없이 집계합니다{source}</footer>\n'
             f'<script src="{root}app.js?v={asset("app.js")}"></script>\n</body>\n</html>\n')
 
 
