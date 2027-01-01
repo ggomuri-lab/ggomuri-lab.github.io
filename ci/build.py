@@ -30,6 +30,9 @@ def source_of(rel: str, source: Path) -> tuple[str, str]:
     tree = lambda path: f"{GITHUB}/tree/preview/{path}"
     if rel.startswith("notes/") and rel != "notes/index.html":
         return "이 글 편집", edit(f"content/{name}.md")
+    if rel.startswith("papers/"):
+        doc = f"content/{name}.md"
+        return ("이 리뷰 편집", edit(doc)) if (source / doc).is_file() else ("리뷰 원문 목록", tree("content/papers"))
     if rel.startswith("projects/") and rel != "projects/index.html":
         doc = f"content/projects/{name.split('/')[1]}.md"
         return ("이 프로젝트 편집", edit(doc)) if (source / doc).is_file() else ("프로젝트 설정 편집", edit("content/catalog.json"))

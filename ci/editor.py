@@ -91,7 +91,7 @@ __MARKDOWN__
 const REPO = "__REPO__", [OWNER, NAME] = REPO.split("/"), KEY = "blog-token";
 const TABS = __TABS__;
 const PARTS = { journal: "일지", flow: "데이터 흐름", layers: "레이어", projects: "프로젝트", log: "로그" };
-const KINDS = { post: "글", project: "프로젝트", course: "강의노트", setting: "첫 화면·메뉴", raw: "원문 파일" };
+const KINDS = { post: "글", paper: "논문 리뷰", project: "프로젝트", course: "강의노트", setting: "첫 화면·메뉴", raw: "원문 파일" };
 const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || "";
 // docs: the files behind what is on screen; collect(): their new text from the form
@@ -238,6 +238,28 @@ function newPost() {
     + "\nstage: 일지\nverification: -\ntags: \npublic: yes\n---\n## 작업 이름\n\n내용\n"))().then(() => say("새 글입니다. 저장해야 만들어집니다."));
 }
 
+/* ---- one paper review ---- */
+async function openPaper(path) {
+  const file = await load(path), doc = parse(file.text), m = meta(doc);
+  const f = {
+    title: field("제목", m.title), summary: field("한두 문장 설명", m.summary), status: field("구현 상태", m.status,
+      ["Review", "Candidate", "Pending", "Implemented", "Validated"].map(x => [x, x])),
+    public: field("공개 여부", m.public, [["yes", "공개"], ["no", "비공개"]]) };
+  const body = writer(doc.body);
+  $("view").replaceChildren(element("div", { className: "fields" }, ...Object.values(f).map(x => x.node)), element("p", { className: "hint", textContent: path }), body.node);
+  const read = () => Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x.get()]));
+  const start = read();
+  collect = () => {
+    const now = read(), values = {};
+    for (const [k, v] of Object.entries(now)) {
+      if (v === start[k]) continue;
+      if (!v) throw new Error("비워 둘 수 없습니다: " + f[k].node.textContent);
+      values[k] = v;
+    }
+    return { [path]: write(doc, values, body.text.value) };
+  };
+}
+
 /* ---- one project: catalog entry, list name, processing steps and the document ---- */
 async function openProject(id) {
   const catalogFile = await load("content/catalog.json"), systemFile = await load("content/system.json"), pagesFile = await load("content/pages.json");
@@ -380,7 +402,7 @@ async function openRaw(path) {
   collect = () => ({ [path]: body.value });
 }
 
-const OPEN = { post: openPost, project: openProject, course: openSection, raw: openRaw };
+const OPEN = { post: openPost, paper: openPaper, project: openProject, course: openSection, raw: openRaw };
 
 /* ---- save, publish ---- */
 function changes() {
@@ -455,6 +477,12 @@ async function list_(refresh) {
         const m = meta(parse(text));
         return { id: "content/notes/" + name, title: m.title || name, note: m.date + (m.public === "yes" ? "" : " · 비공개") + (m.kind === "daily" ? " · 일지" : ""), order: m.date + name };
       }).sort((a, b) => b.order.localeCompare(a.order));
+    } else if (kind === "paper") {
+      const files = await folder("content/papers");
+      cache[key] = Object.entries(files).filter(([name]) => name.endsWith(".md")).map(([name, text]) => {
+        const m = meta(parse(text));
+        return { id: "content/papers/" + name, title: m.title || name, note: m.date + " · " + m.status + (m.public === "yes" ? "" : " · 비공개") };
+      }).sort((a, b) => b.id.localeCompare(a.id));
     } else if (kind === "project") {
       const catalog = JSON.parse((await folder("content"))["catalog.json"]);
       cache[key] = catalog.projects.map(p => ({ id: p.project_id, title: p.project_name, note: p.status }));
@@ -518,6 +546,7 @@ async function enter(wanted) {
   let next = "post", id = null, m;
   if (wanted && paths.includes(wanted)) {
     if (wanted.startsWith("content/notes/")) [next, id] = ["post", wanted];
+    else if (wanted.startsWith("content/papers/") && wanted.endsWith(".md")) [next, id] = ["paper", wanted];
     else if ((m = wanted.match(/^content\/projects\/(.+)\.md$/))) [next, id] = ["project", m[1]];
     else if ((m = wanted.match(/^content\/courses\/([^/]+)\/(?:ko\/)?([^/]+)$/))) {
       $("course").value = m[1];

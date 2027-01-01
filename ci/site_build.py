@@ -33,6 +33,77 @@ def read_note(path: Path) -> dict:
     return {**meta, "body": body, "hash": hashlib.sha256(re.sub(r"\s+", " ", body).encode()).hexdigest()}
 
 
+PAPER_AREAS = {"Quantitative Finance": "quant", "Asset Allocation & Portfolio": "allocation", "Financial Risk Management": "risk",
+               "Macro Forecasting & Nowcasting": "macro", "Market Regime Detection": "regime", "Econometrics & Time Series": "econometrics",
+               "Financial Machine Learning": "ml", "News Analytics & NLP": "news", "Liquidity & Credit Risk": "credit"}
+PAPER_STATUS = ("Review", "Candidate", "Pending", "Implemented", "Validated")
+PAPER_FIELDS = ("title", "paper_title", "authors", "published", "revised", "venue", "peer_review", "link", "paper_id", "date", "area", "status",
+                "summary", "read", "public")
+PER_DAY = 3
+
+
+def read_papers(folder: Path) -> list[dict]:
+    """One review per file. A paper is reviewed once and a day holds at most PER_DAY of them."""
+    out = []
+    for path in sorted(folder.glob("*.md")):
+        text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        match = re.match(r"\A---\n(.*?)\n---\n(.*)\Z", text, re.S)
+        if not match:
+            raise ValueError(f"{path.name}: front matter missing")
+        meta = {k.strip(): v.strip() for k, _, v in (line.partition(":") for line in match.group(1).split("\n"))}
+        bad = [k for k in PAPER_FIELDS if not meta.get(k)]
+        bad += ["area"] if meta.get("area") not in PAPER_AREAS else []
+        bad += ["status"] if meta.get("status") not in PAPER_STATUS else []
+        bad += ["link"] if not meta.get("link", "").startswith("https://") else []
+        bad += ["file name"] if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9-]{2,60}", path.stem) else []
+        if bad:
+            raise ValueError(f"{path.name}: missing or invalid {bad}")
+        dt.date.fromisoformat(meta["date"])
+        out.append({**meta, "slug": path.stem, "body": match.group(2).strip()})
+    ids = [p["paper_id"] for p in out]
+    if len(ids) != len(set(ids)):
+        raise ValueError("the same paper is reviewed twice")
+    days = [p["date"] for p in out]
+    if any(days.count(d) > PER_DAY for d in days):
+        raise ValueError(f"more than {PER_DAY} reviews on one date")
+    return sorted((p for p in out if p["public"] == "yes"), key=lambda p: (p["date"], p["slug"]), reverse=True)
+
+
+def paper_pages(papers: list, write) -> None:
+    """The list (by date), one list per area, the implementation candidates and the reviews themselves."""
+    areas = [a for a in PAPER_AREAS if any(p["area"] == a for p in papers)]
+
+    def menu(current):
+        links = [("index.html", "전체"), *((f"area-{PAPER_AREAS[a]}.html", a) for a in areas), ("candidates.html", "구현 후보")]
+        return '<nav class="lang" aria-label="분야">' + "".join(
+            f'<a href="{href}"' + (' aria-current="page"' if href == current else "") + f">{esc(label)}</a>" for href, label in links) + "</nav>"
+
+    def listed(rows):
+        out, day = "", None
+        for p in rows:
+            if p["date"] != day:
+                out += ("</ul>" if day else "") + f'<h2>{p["date"]}</h2><ul class="papers">'
+                day = p["date"]
+            out += (f'<li data-find="{esc(p["title"] + " " + p["paper_title"] + " " + p["area"])}"><a href="{p["slug"]}.html">{esc(p["title"])}</a>'
+                    f'<p>{esc(p["summary"])}</p><span>{esc(p["area"])} · {esc(p["status"])}</span></li>')
+        return out + "</ul>" if day else "<p>아직 없습니다.</p>"
+
+    write("papers/index.html", "Paper Reviews", '<h1>Paper Reviews</h1><p class="meta">원문을 읽은 논문만 정리합니다. 읽을 만한 것이 없는 날은 비워 둡니다.</p>'
+          + menu("index.html") + '<input type="search" data-filter placeholder="검색" aria-label="논문 검색">' + listed(papers), "Paper Reviews")
+    for area in areas:
+        name = f"area-{PAPER_AREAS[area]}.html"
+        write(f"papers/{name}", area, f"<h1>{esc(area)}</h1>" + menu(name) + listed([p for p in papers if p["area"] == area]), "Paper Reviews")
+    write("papers/candidates.html", "구현 후보", '<h1>구현 후보</h1><p class="meta">Candidate 계획만 있음 · Pending 보류 · Implemented 구현함 · Validated 검증함</p>'
+          + menu("candidates.html") + listed([p for p in papers if p["status"] != "Review"]), "Paper Reviews")
+    for p in papers:
+        revised = f' · 수정 {p["revised"]}' if p["revised"] != p["published"] else ""
+        write(f"papers/{p['slug']}.html", p["title"],
+              f'<p class="meta"><a href="index.html">Paper Reviews</a> · <a href="area-{PAPER_AREAS[p["area"]]}.html">{esc(p["area"])}</a></p>'
+              f'<article><h1>{esc(p["title"])}</h1><p class="meta"><a href="{esc(p["link"])}">{esc(p["paper_title"])}</a><br>{esc(p["authors"])}<br>'
+              f'최초 공개 {p["published"]}{revised} · {esc(p["venue"])}<br>{esc(p["peer_review"])}<br>읽은 범위: {esc(p["read"])}<br>'
+              f'정리 {p["date"]} · 상태 {esc(p["status"])}</p>{markdown(p["body"])}</article>', "Paper Reviews", p["summary"])
+
+
 def diagram(lines: list[str]) -> str:
     """One chain per line: boxes separated by " > ", "title|detail"; a leading ! is a problem, + a fix, ? a plan."""
     rows = []
@@ -257,7 +328,7 @@ def layer_map(system: dict, root: str) -> str:
 
 
 # ---- pages -------------------------------------------------------------------------------------------------------------
-NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("courses/index.html", "Lecture Notes"))
+NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("papers/index.html", "Paper Reviews"), ("courses/index.html", "Lecture Notes"))
 
 
 def ordered_nav(settings: dict) -> list:
@@ -481,6 +552,8 @@ def build() -> dict:
               f'<article><h1>{esc(n["title"])}</h1><p class="meta"><time>{n["date"]}</time>{updated} · {owner} · {esc(n["stage"])}<br>검증: {esc(n["verification"])}' + (f"<br>태그: {esc(n['tags'])}" if n.get("tags") else "") + '</p>'
               f'{markdown(n["body"])}{related}</article>', "일지", n["title"])
     write("changelog.html", "로그", f'<h1>로그</h1><input type="search" data-filter placeholder="검색" aria-label="로그 검색">{log_box(timeline, "", names, anchors=True)}', "로그")
+
+    paper_pages(read_papers(pf.WS / "content" / "papers"), write)
 
     root_courses = pf.WS / "content" / "courses"
     courses = [read_course(f) for f in sorted(root_courses.glob("*")) if (f / "index.md").is_file()] if root_courses.is_dir() else []
