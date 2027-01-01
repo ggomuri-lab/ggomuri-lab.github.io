@@ -18,6 +18,19 @@ if (search) search.oninput = () => {
   const q = search.value.trim().toLowerCase();
   document.querySelectorAll("[data-find]").forEach((e) => { e.hidden = !e.dataset.find.toLowerCase().includes(q); });
 };
+// first page: one box over everything; the sections stay as they are until something is typed
+const site = document.querySelector("[data-site]");
+if (site) site.oninput = () => {
+  const words = site.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = document.querySelector(".found");
+  let shown = 0;
+  list.querySelectorAll("[data-site-item]").forEach((e) => {
+    e.hidden = !words.every((w) => e.dataset.siteItem.toLowerCase().includes(w));
+    if (!e.hidden) shown += 1;
+  });
+  list.querySelector(".none").hidden = shown > 0;
+  list.hidden = !words.length;
+};
 document.querySelectorAll(".map button[data-col]").forEach((button) => {
   button.onclick = () => {
     const open = button.getAttribute("aria-pressed") !== "true";

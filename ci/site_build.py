@@ -39,7 +39,7 @@ PAPER_AREAS = {"Quantitative Finance": "quant", "Asset Allocation & Portfolio": 
 PAPER_STATUS = ("Review", "Candidate", "Pending", "Implemented", "Validated")
 PAPER_FIELDS = ("title", "paper_title", "authors", "published", "revised", "venue", "peer_review", "link", "paper_id", "date", "area", "status",
                 "summary", "read", "public")
-PER_DAY = 3
+PER_DAY = 5
 
 
 def read_papers(folder: Path) -> list[dict]:
@@ -328,7 +328,8 @@ def layer_map(system: dict, root: str) -> str:
 
 
 # ---- pages -------------------------------------------------------------------------------------------------------------
-NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("changelog.html", "로그"), ("methods.html", "방법론"), ("projects/index.html", "프로젝트"), ("research/index.html", "연구"), ("papers/index.html", "Paper Reviews"), ("courses/index.html", "Lecture Notes"))
+NAV = (("index.html", "홈"), ("notes/index.html", "일지"), ("papers/index.html", "Paper Reviews"), ("projects/index.html", "프로젝트"), ("courses/index.html", "Lecture Notes"), ("research/index.html", "연구"), ("methods.html", "방법론"), ("changelog.html", "로그"))
+HOME = ("guide", "journal", "projects")  # what the first page shows unless the owner chooses otherwise
 
 
 def ordered_nav(settings: dict) -> list:
@@ -491,16 +492,37 @@ def build() -> dict:
         f'<li data-find="{esc(" ".join([p["project_name"], p["description"], *p["technologies"], *p["methods"]]))}"><a href="{root}projects/{pid}.html">{esc(names[pid])}</a>'
         f'<p>{esc(p["description"])}</p><span>{esc(p["status"])} · {started(p)} 시작</span></li>' for pid, p in projects.items()) + "</ul>"
 
-    home = {"journal": lambda: f'<h2>일지</h2>{note_list(daily[:5], "", names)}',
+    papers = read_papers(pf.WS / "content" / "papers")
+    books = pf.WS / "content" / "courses"
+    book_titles = [(read_course(f)["title"], f"courses/{f.name}/index.html") for f in sorted(books.glob("*")) if (f / "index.md").is_file()] if books.is_dir() else []
+    # one search box on the first page over everything that has its own page
+    found = ([("일지", n["date"], n["title"], f"notes/{n['id']}.html", names.get(n["project"], n["project"]) + " " + n.get("tags", "")) for n in daily]
+             + [("논문", p["date"], p["title"], f"papers/{p['slug']}.html", p["paper_title"] + " " + p["area"] + " " + p["summary"]) for p in papers]
+             + [("프로젝트", "", names[pid], f"projects/{pid}.html", p["project_name"] + " " + p["description"]) for pid, p in projects.items()]
+             + [("강의노트", "", title, link, "") for title, link in book_titles]
+             + [("로그", n["date"], n["title"], f"changelog.html#{n['id']}", names.get(n["project"], n["project"])) for n in notes if n not in daily])
+    search = ('<input type="search" data-site placeholder="검색: 일지, 논문, 프로젝트, 강의노트" aria-label="블로그 전체 검색"><ul class="found" hidden>'
+              + "".join(f'<li data-site-item="{esc(title + " " + extra + " " + kind)}"><span>{kind}</span><a href="{link}">{esc(title)}</a><time>{date}</time></li>'
+                        for kind, date, title, link, extra in found) + '<li class="none">찾는 글이 없습니다.</li></ul>')
+    guide = (("papers/index.html", "Paper Reviews", f"읽은 논문과 구현 후보 {len(papers)}편"), ("notes/index.html", "일지", "연구하면서 막힌 것과 고친 것"),
+             ("projects/index.html", "프로젝트", "무엇을 왜 만드는지, 전체 구조"), ("courses/index.html", "Lecture Notes", "공부한 내용을 정리한 강의노트"),
+             ("methods.html", "방법론", "프로젝트에서 쓰는 계산식"), ("changelog.html", "로그", "날짜별 짧은 변경 기록"))
+    recent = lambda title, more, rows: (f'<section><h2>{title}</h2><ul class="recent">' + "".join(
+        f'<li><time>{date}</time><a href="{link}">{esc(text)}</a></li>' for date, text, link in rows) + f'</ul><p class="more"><a href="{more}">전체 보기</a></p></section>')
+
+    home = {"guide": lambda: '<ul class="guide">' + "".join(f'<li><a href="{link}"><b>{label}</b><span>{esc(text)}</span></a></li>' for link, label, text in guide) + "</ul>",
+            "journal": lambda: '<div class="two">' + recent("최근 일지", "notes/index.html", [(n["date"], n["title"], f"notes/{n['id']}.html") for n in daily[:5]])
+            + (recent("최근 논문 리뷰", "papers/index.html", [(p["date"], p["title"], f"papers/{p['slug']}.html") for p in papers[:5]]) if papers else "") + "</div>",
             "flow": lambda: f'<h2>데이터 흐름</h2>{flow_svg(system, "")}',
             "layers": lambda: f'<h2>레이어</h2>{layer_map(system, "")}',
             "projects": lambda: f'<h2>프로젝트</h2>{project_rows("")}',
             "log": lambda: f'<h2>로그</h2>{log_box(timeline[:40], "", names)}'}
     for key, block in system.get("settings", {}).get("blocks", {}).items():  # sections written in the online editor
         home["block:" + key] = lambda block=block: f'<h2>{esc(block.get("title", ""))}</h2>{markdown(block.get("text", ""))}'
-    wanted = system.get("settings", {}).get("home", list(home))  # an empty list means an empty home page
-    write("index.html", system["title"], f'<p class="lead">{esc(system["tagline"])}</p>' + "".join(home[k]() for k in wanted if k in home), "홈")
-    write("projects/index.html", "Projects", f'<h1>프로젝트</h1><input type="search" data-filter placeholder="검색: 방법, 기술, 프로젝트" aria-label="프로젝트 검색">{project_rows("../")}', "프로젝트")
+    wanted = system.get("settings", {}).get("home", list(HOME))  # an empty list means an empty home page
+    write("index.html", system["title"], f'<p class="lead">{esc(system["tagline"])}</p>' + search + "".join(home[k]() for k in wanted if k in home), "홈")
+    write("projects/index.html", "Projects", f'<h1>프로젝트</h1><input type="search" data-filter placeholder="검색: 방법, 기술, 프로젝트" aria-label="프로젝트 검색">{project_rows("../")}'
+          f'<h2>데이터 흐름</h2>{flow_svg(system, "../")}<h2>레이어</h2>{layer_map(system, "../")}', "프로젝트")
 
     for pid, p in projects.items():
         extra = {"pipeline": [], "scope": [], "tests": [], "rejected": [], "as_of": "", **pages.get(pid, {})}
@@ -553,7 +575,7 @@ def build() -> dict:
               f'{markdown(n["body"])}{related}</article>', "일지", n["title"])
     write("changelog.html", "로그", f'<h1>로그</h1><input type="search" data-filter placeholder="검색" aria-label="로그 검색">{log_box(timeline, "", names, anchors=True)}', "로그")
 
-    paper_pages(read_papers(pf.WS / "content" / "papers"), write)
+    paper_pages(papers, write)
 
     root_courses = pf.WS / "content" / "courses"
     courses = [read_course(f) for f in sorted(root_courses.glob("*")) if (f / "index.md").is_file()] if root_courses.is_dir() else []

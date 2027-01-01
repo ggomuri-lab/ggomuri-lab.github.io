@@ -90,7 +90,7 @@ Resource owner <b>__OWNER__</b> · Only select repositories <b>__NAME__</b> · R
 __MARKDOWN__
 const REPO = "__REPO__", [OWNER, NAME] = REPO.split("/"), KEY = "blog-token";
 const TABS = __TABS__;
-const PARTS = { journal: "일지", flow: "데이터 흐름", layers: "레이어", projects: "프로젝트", log: "로그" };
+const PARTS = { guide: "바로가기", journal: "최근 일지·논문", flow: "데이터 흐름", layers: "레이어", projects: "프로젝트", log: "로그" };
 const KINDS = { post: "글", paper: "논문 리뷰", project: "프로젝트", course: "강의노트", setting: "첫 화면·메뉴", raw: "원문 파일" };
 const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || "";
@@ -340,7 +340,7 @@ async function openSettings() {
   const settings = system.settings || {};
   const order = (settings.menu_order || []).filter(h => h in TABS);
   const layout = { order: order.concat(Object.keys(TABS).filter(h => !order.includes(h))), shown: { ...settings.menu },
-                   home: [...(settings.home || Object.keys(PARTS))], blocks: JSON.parse(JSON.stringify(settings.blocks || {})) };
+                   home: [...(settings.home || ["guide", "journal", "projects"])], blocks: JSON.parse(JSON.stringify(settings.blocks || {})) };
   const title = field("블로그 제목", system.title), tagline = field("소개 문구", system.tagline);
   const theme = field("기본 테마", settings.theme || "auto", [["auto", "기기 설정 따름"], ["light", "밝게"], ["dark", "어둡게"]]);
   const menu = element("ul", { className: "order" }), home = element("ul", { className: "order" });
