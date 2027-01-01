@@ -15,7 +15,7 @@ function inline(text) {
 function diagram(lines) {
   const rows = lines.filter(l => l.trim()).map(line => '<div class="chain-row">' + line.split(" > ").map(part => {
     part = part.trim();
-    const kind = { "!": " bad", "+": " good" }[part.slice(0, 1)] || "";
+    const kind = { "!": " bad", "+": " good", "?": " plan" }[part.slice(0, 1)] || "";
     const rest = part.slice(kind ? 1 : 0), at = rest.indexOf("|");
     const title = at < 0 ? rest : rest.slice(0, at), detail = at < 0 ? "" : rest.slice(at + 1);
     return '<span class="bx' + kind + '"><b>' + esc(title.trim()) + "</b>" + (detail ? "<small>" + esc(detail.trim()) + "</small>" : "") + "</span>";

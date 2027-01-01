@@ -71,7 +71,7 @@ article .math{margin:14px 0;font-size:16px}mjx-container{max-width:100%;overflow
 .log time,.log span{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log li:target p{color:var(--acc)}
 .dg{margin:14px 0 22px}.chain-row{display:flex;align-items:stretch;margin:10px 0}
 .bx{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:9px 10px;line-height:1.45}.bx b{display:block;font-size:14px}.bx small{display:block;color:var(--sub);font-size:12px}
-.bx.bad{border-color:#c2503f}.bx.good{border-color:#3f9a68}
+.bx.bad{border-color:#c2503f}.bx.good{border-color:#3f9a68}.bx.plan{border-style:dashed;border-color:var(--sub)}.bx.plan b{color:var(--sub)}
 .chain-row i{flex:0 0 24px;align-self:center;text-align:center;color:var(--sub);font-style:normal}.chain-row i::before{content:'→'}
 @media(max-width:640px){
   .chain-row{display:block}.chain-row i{display:block;height:20px;line-height:20px}.chain-row i::before{content:'↓'}.bx{display:block}

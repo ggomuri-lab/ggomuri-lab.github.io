@@ -34,13 +34,13 @@ def read_note(path: Path) -> dict:
 
 
 def diagram(lines: list[str]) -> str:
-    """One chain per line: boxes separated by " > ", "title|detail"; a leading ! is a problem, + a fix."""
+    """One chain per line: boxes separated by " > ", "title|detail"; a leading ! is a problem, + a fix, ? a plan."""
     rows = []
     for line in filter(str.strip, lines):
         boxes = []
         for part in line.split(" > "):
             part = part.strip()
-            kind = {"!": " bad", "+": " good"}.get(part[:1], "")
+            kind = {"!": " bad", "+": " good", "?": " plan"}.get(part[:1], "")
             title, _, detail = part[1 if kind else 0:].partition("|")
             boxes.append(f'<span class="bx{kind}"><b>{esc(title.strip())}</b>' + (f"<small>{esc(detail.strip())}</small>" if detail else "") + "</span>")
         rows.append('<div class="chain-row">' + '<i aria-hidden="true"></i>'.join(boxes) + "</div>")

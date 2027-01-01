@@ -70,3 +70,23 @@ if (visits && location.hostname.endsWith("github.io")) {  // local previews and 
     .then(([today, total]) => { visits.textContent = `오늘 ${today} / 전체 ${total}`; })
     .catch(() => { if (!counted) localStorage.removeItem("visited"); });
 }
+
+// Opened inside Telegram: without this the phone's back key closes the whole window instead of going back a page.
+if (window.TelegramWebviewProxy || location.hash.includes("tgWebApp") || sessionStorage.getItem("in-telegram")) {
+  sessionStorage.setItem("in-telegram", "1");  // later pages carry no sign of Telegram in their address
+  const wire = () => {
+    const button = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.BackButton;
+    if (!button) return;
+    if (/^\/(index\.html)?$/.test(location.pathname)) { button.hide(); return; }  // first page: back closes, as before
+    button.onClick(() => { if (history.length > 1) history.back(); else location.href = "/"; });
+    button.show();
+  };
+  if (window.Telegram && window.Telegram.WebApp) wire();
+  else {
+    const script = document.createElement("script");
+    script.src = "https://telegram.org/js/telegram-web-app.js";
+    script.onload = wire;
+    document.head.appendChild(script);
+  }
+  window.addEventListener("pageshow", (e) => { if (e.persisted) wire(); });  // restored from the back cache
+}
