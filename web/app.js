@@ -111,3 +111,11 @@ if (window.TelegramWebviewProxy || location.hash.includes("tgWebApp") || session
   }
   window.addEventListener("pageshow", (e) => { if (e.persisted) wire(); });  // restored from the back cache
 }
+// posts are not for copying: no selecting, copying, dragging or context menu (form fields and links keep working)
+document.body.classList.add("nocopy");
+["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach((type) => document.addEventListener(type, (e) => {
+  const el = e.target instanceof Element ? e.target : e.target.parentElement;
+  if (el && el.closest(type === "contextmenu" ? "input, textarea, a[href]" : "input, textarea")) return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true));

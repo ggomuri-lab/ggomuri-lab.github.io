@@ -85,13 +85,6 @@
         c.addEventListener("input", run);
         run();
       });
-      $$("pre", content).forEach((p) => {
-        const code = p.textContent, b = document.createElement("button");
-        b.type = "button"; b.className = "copy"; b.textContent = "복사";
-        b.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
-          .then(() => { b.textContent = "복사됨"; }, () => { b.textContent = "복사 실패"; });
-        p.appendChild(b);
-      });
     }
 
     // notes written in two languages carry .lang-en and .lang-ko blocks; one switch shows either
