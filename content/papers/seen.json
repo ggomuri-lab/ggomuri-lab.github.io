@@ -1,5 +1,5 @@
 {
- "last": "2027-01-01",
+ "last": "2027-01-02",
  "sources": {
   "IMF": {
    "ok": false,
@@ -158,7 +158,7 @@
    "area": "Econometrics & Time Series",
    "score": 7,
    "collected": "2027-01-01",
-   "reviewed": ""
+   "reviewed": "2027-01-01-valuation-gap-predictability"
   },
   "arxiv:2512.00346": {
    "title": "Convergence Rates for Portfolio Turnpikes in Stochastic Factor Models",
@@ -600,7 +600,7 @@
    "area": "Financial Machine Learning",
    "score": 10,
    "collected": "2027-01-01",
-   "reviewed": ""
+   "reviewed": "2027-01-01-llm-variable-rules"
   }
  }
 }
