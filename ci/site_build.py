@@ -97,11 +97,18 @@ def paper_pages(papers: list, write) -> None:
           + menu("candidates.html") + listed([p for p in papers if p["status"] != "Review"]), "Paper Reviews")
     for p in papers:
         revised = f' · 수정 {p["revised"]}' if p["revised"] != p["published"] else ""
+        # the bibliography is small, and follows the opening paragraphs when the review starts with them
+        lead, mark, rest = p["body"].partition("\n## ")
+        if not mark or p["body"].startswith("## "):
+            lead, rest = "", p["body"]
+        else:
+            rest = "## " + rest
+        biblio = (f'<div class="biblio"><a href="{esc(p["link"])}">{esc(p["paper_title"].strip(chr(34)))}</a><br>{esc(p["authors"])} · '
+                  f'최초 공개 {p["published"]}{revised} · {esc(p["venue"])}<br>{esc(p["peer_review"])} · 읽은 범위: {esc(p["read"])}<br>'
+                  f'정리 {p["date"]} · 상태 {esc(p["status"])}</div>')
         write(f"papers/{p['slug']}.html", p["title"],
               f'<p class="meta"><a href="index.html">Paper Reviews</a> · <a href="area-{PAPER_AREAS[p["area"]]}.html">{esc(p["area"])}</a></p>'
-              f'<article><h1>{esc(p["title"])}</h1><p class="meta"><a href="{esc(p["link"])}">{esc(p["paper_title"])}</a><br>{esc(p["authors"])}<br>'
-              f'최초 공개 {p["published"]}{revised} · {esc(p["venue"])}<br>{esc(p["peer_review"])}<br>읽은 범위: {esc(p["read"])}<br>'
-              f'정리 {p["date"]} · 상태 {esc(p["status"])}</p>{markdown(p["body"])}</article>', "Paper Reviews", p["summary"])
+              f'<article class="review"><h1>{esc(p["title"])}</h1>{markdown(lead)}{biblio}{markdown(rest)}</article>', "Paper Reviews", p["summary"])
 
 
 def diagram(lines: list[str]) -> str:
