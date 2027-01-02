@@ -102,3 +102,4 @@ article .math{margin:14px 0;font-size:16px}mjx-container{max-width:100%;overflow
 .biblio a{color:inherit;text-decoration:underline}
 .review td{vertical-align:top;font-variant-numeric:tabular-nums}
 .review td a{overflow-wrap:anywhere}
+.review td:first-child{word-break:keep-all}
